@@ -3,7 +3,7 @@
 
 {
     "name": "Field Service - Kanban Info",
-    "version": "20.0.1.0.3",
+    "version": "20.0.1.0.4",
     "summary": "Display key service information on Field Service Kanban cards.",
     "category": "Field Service",
     "website": "https://github.com/OCA/field-service",
