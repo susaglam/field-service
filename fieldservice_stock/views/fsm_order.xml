@@ -5,7 +5,11 @@
         <field name="inherit_id" ref="fieldservice.fsm_order_form" />
         <field name="arch" type="xml">
             <div class="oe_button_box" position="inside">
-                <field name="picking_ids" invisible="1" />
+                <field
+                    name="picking_ids"
+                    invisible="1"
+                    groups="stock.group_stock_user,fieldservice.group_fsm_dispatcher"
+                />
                 <button
                     type="object"
                     name="action_view_delivery"
@@ -32,7 +36,11 @@
                 </button>
             </div>
             <xpath expr="//notebook/page[1]" position="after">
-                <page string="Inventory" id="stock">
+                <page
+                    string="Inventory"
+                    id="stock"
+                    groups="stock.group_stock_user,fieldservice.group_fsm_dispatcher"
+                >
                     <group groups="stock.group_stock_user">
                         <group id="stock-left">
                             <field
