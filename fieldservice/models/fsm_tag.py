@@ -13,7 +13,11 @@ class FSMTag(models.Model):
         help="Tag label.",
     )
     parent_id = fields.Many2one(
-        "fsm.tag", string="Parent", help="Parent Id. Linked record reference."
+        "fsm.tag",
+        string="Parent",
+        help="Puts this tag under a broader tag, for example Warranty/Leak. The tag "
+        "list then shows the parent name before the tag name. It only changes how the "
+        "tag is listed; orders keep exactly the tags you pick.",
     )
     color = fields.Integer(
         "Color Index",

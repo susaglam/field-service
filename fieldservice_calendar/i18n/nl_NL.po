@@ -20,6 +20,20 @@ msgid "Calendar Event"
 msgstr "Agenda-afspraak"
 
 #. module: fieldservice_calendar
+#: model:ir.model.fields,help:fieldservice_calendar.field_fsm_order__calendar_event_id
+msgid ""
+"Calendar event of this order, created automatically when the order's team "
+"has a Team's calendar and the order has a scheduled start. The team calendar"
+" user and the assigned worker are invited; changes to time, location or "
+"worker are copied to the event, and moving the event moves the order."
+msgstr ""
+"Agenda-afspraak van deze werkbon, automatisch aangemaakt als het team een "
+"Agenda van het team heeft en de werkbon een geplande start. De "
+"agendagebruiker van het team en de toegewezen medewerker worden uitgenodigd;"
+" wijzigingen in tijd, locatie of medewerker gaan mee naar de afspraak, en "
+"een verplaatste afspraak verplaatst de werkbon."
+
+#. module: fieldservice_calendar
 #: model:ir.model,name:fieldservice_calendar.model_fsm_order
 msgid "Field Service Order"
 msgstr "Werkbon"
@@ -159,11 +173,6 @@ msgid "Add calendar to FSM Orders"
 msgstr "Voegt de agenda toe aan werkbonnen"
 
 #. module: fieldservice_calendar
-#: model:ir.model.fields,help:fieldservice_calendar.field_fsm_order__calendar_event_id
-msgid "Calendar Event Id. Linked record reference."
-msgstr "Gekoppeld record: agenda-afspraak."
-
-#. module: fieldservice_calendar
 #: model:ir.model.fields,field_description:fieldservice_calendar.field_calendar_event__display_name
 #: model:ir.model.fields,field_description:fieldservice_calendar.field_fsm_order__display_name
 #: model:ir.model.fields,field_description:fieldservice_calendar.field_fsm_team__display_name
@@ -176,13 +185,19 @@ msgid "Field Service - Calendar"
 msgstr "Buitendienst - Agenda"
 
 #. module: fieldservice_calendar
-#: model:ir.model.fields,help:fieldservice_calendar.field_calendar_event__fsm_order_id
-msgid "Fsm Order Id. Linked record reference."
-msgstr "Gekoppeld record: werkbon."
-
-#. module: fieldservice_calendar
 #: model:ir.model.fields,field_description:fieldservice_calendar.field_calendar_event__id
 #: model:ir.model.fields,field_description:fieldservice_calendar.field_fsm_order__id
 #: model:ir.model.fields,field_description:fieldservice_calendar.field_fsm_team__id
 msgid "ID"
 msgstr "ID"
+
+#. module: fieldservice_calendar
+#: model:ir.model.fields,help:fieldservice_calendar.field_calendar_event__fsm_order_id
+msgid ""
+"Technical: the field service order this event was created for; moving the "
+"event or changing its attendees updates that order's scheduled start, "
+"duration and assigned worker."
+msgstr ""
+"Technisch: de werkbon waarvoor deze afspraak is aangemaakt; als u de "
+"afspraak verplaatst of de deelnemers wijzigt, worden geplande start, duur en"
+" toegewezen medewerker van die werkbon bijgewerkt."

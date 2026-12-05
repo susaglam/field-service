@@ -17,7 +17,9 @@ class FSMEquipment(models.Model):
         delegate=True,
         bypass_search_access=True,
         index=True,
-        help="Maintenance Equipment Id. Linked record reference.",
+        help="Technical: the Maintenance app's equipment record behind this field "
+        "service equipment, created automatically with it; maintenance team, category "
+        "and model are stored there.",
     )
 
     @api.model_create_multi

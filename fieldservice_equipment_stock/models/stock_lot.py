@@ -10,5 +10,8 @@ class StockLot(models.Model):
     fsm_equipment_id = fields.Many2one(
         "fsm.equipment",
         string="Equipment",
-        help="Fsm Equipment Id. Linked record reference.",
+        help="The Field Service equipment record for this serial number, e.g. the "
+        "boiler installed at a customer's location. Set automatically when an "
+        "equipment gets this serial or a transfer creates the equipment; read-only "
+        "here.",
     )

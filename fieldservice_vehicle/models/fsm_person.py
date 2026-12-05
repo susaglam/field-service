@@ -9,5 +9,7 @@ class FSMPerson(models.Model):
     vehicle_id = fields.Many2one(
         "fsm.vehicle",
         string="Default Vehicle",
-        help="Vehicle Id. Linked record reference.",
+        help="Vehicle this worker normally uses, e.g. the van with the tile cutter. "
+        "It is filled in on an order automatically when this worker is assigned to it "
+        "on the form.",
     )

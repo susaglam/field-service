@@ -15,7 +15,10 @@ class MaintenanceRequest(models.Model):
     fsm_order_id = fields.Many2one(
         "fsm.order",
         "Field Service Order",
-        help="Fsm Order Id. Linked record reference.",
+        help="Field service order for this request. Filled automatically when the "
+        "request creates an order (the equipment is field service equipment with a "
+        "location) or when a Maintenance-type order created this request. Shown only "
+        "when set.",
     )
 
     @api.model_create_multi

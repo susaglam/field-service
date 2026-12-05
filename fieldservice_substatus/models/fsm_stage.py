@@ -16,7 +16,9 @@ class FSMStage(models.Model):
         string="Default Sub-Status",
         store=True,
         default=lambda self: self._default_sub_stage(),
-        help="Sub Stage Id. Linked record reference.",
+        help="Sub-status an order gets when it enters this stage; new orders in the "
+        "default stage start with it too. Choosing it resets Potential Sub-Statuses "
+        "to just this one. Applies to order stages only.",
     )
     sub_stage_ids = fields.Many2many(
         "fsm.stage.status",
@@ -24,7 +26,9 @@ class FSMStage(models.Model):
         "fsm_stage_id",
         "sub_stage_id",
         string="Potential Sub-Statuses",
-        help="Sub Stage Ids. Many-to-many / one-to-many relation collection.",
+        help="Sub-statuses users can pick on an order while it is in this stage, "
+        "besides the default one, e.g. Waiting for parts and Customer not home. "
+        "Applies to order stages only.",
     )
 
     @api.onchange("sub_stage_id")

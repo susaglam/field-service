@@ -11,5 +11,7 @@ class AccountAnalyticLine(models.Model):
         comodel_name="fsm.order",
         string="Field Service Order",
         domain=[("project_id", "!=", False)],
-        help="Fsm Order Id. Linked record reference.",
+        help="Field service order this time was spent on; only orders that have a "
+        "project can be chosen. Lets you group timesheets by order, e.g. to see all "
+        "hours spent on one installation visit.",
     )

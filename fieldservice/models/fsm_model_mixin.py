@@ -16,9 +16,16 @@ class FsmModelMixin(models.AbstractModel):
         copy=False,
         group_expand="_read_group_stage_ids",
         default=lambda self: self._default_stage_id(),
-        help="Stage Id. Linked record reference.",
+        help="Lifecycle step of this location, worker or equipment, for example "
+        "Prospect, Active, Retired. Stages per type are set up under Configuration, "
+        "Stages; the Next Stage and Previous Stage buttons step through them in "
+        "sequence order. New records start in the first stage of their type.",
     )
-    hide = fields.Boolean(help="Hide.")
+    hide = fields.Boolean(
+        help="Technical: turned on when a location, worker or equipment is moved to "
+        "the last stage of its type through the form or the stage buttons, and off "
+        "when moved elsewhere. No view or rule reads it."
+    )
 
     @api.model
     def _read_group_stage_ids(self, stages, domain):

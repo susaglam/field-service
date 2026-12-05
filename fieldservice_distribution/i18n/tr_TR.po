@@ -176,21 +176,36 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_distribution
-#: model:ir.model.fields,help:fieldservice_distribution.field_fsm_location__dist_parent_id
-msgid "Dist Parent Id. Linked record reference."
-msgstr "Bağlı kayıt: üst dağıtım konumu."
-
-#. module: fieldservice_distribution
 #: model:ir.module.module,shortdesc:base.module_fieldservice_distribution
 msgid "Field Service - Distribution"
 msgstr "Saha Servis - Dağıtım"
 
 #. module: fieldservice_distribution
-#: model:ir.model.fields,help:fieldservice_distribution.field_fsm_location__is_a_distribution
-msgid "Is A Distribution. Boolean flag — true when the condition holds."
-msgstr "Dağıtım konumu mu: koşul sağlandığında işaretlidir."
-
-#. module: fieldservice_distribution
 #: model:ir.module.module,summary:base.module_fieldservice_distribution
 msgid "Manage your distribution structure"
 msgstr "Dağıtım yapınızı yönetin"
+
+#. module: fieldservice_distribution
+#: model:ir.model.fields,help:fieldservice_distribution.field_fsm_location__dist_parent_id
+msgid ""
+"The distribution location that feeds this one, e.g. the distribution board "
+"that supplies this apartment. Separate from the normal parent location. This"
+" location appears under the parent's Distributed To button only if it is "
+"itself ticked as Is a Distribution."
+msgstr ""
+"Bu konumu besleyen dağıtım konumu, örneğin bu daireyi besleyen dağıtım "
+"panosu. Normal üst konumdan ayrıdır. Bu konum, yalnızca kendisi de Dağıtım "
+"mı? olarak işaretliyse üst konumun Dağıtıldığı Yer düğmesinde görünür."
+
+#. module: fieldservice_distribution
+#: model:ir.model.fields,help:fieldservice_distribution.field_fsm_location__is_a_distribution
+msgid ""
+"Tick for a location that feeds other locations in a distribution network "
+"(water, electricity, gas, telephone, bandwidth), e.g. a street cabinet. Only"
+" ticked locations can be chosen as Distribution Parent, and they get a "
+"Distributed To button."
+msgstr ""
+"Bir dağıtım ağında (su, elektrik, gaz, telefon, bant genişliği) başka "
+"konumları besleyen bir konum için işaretleyin, örneğin bir sokak dağıtım "
+"kutusu. Yalnızca işaretli konumlar Dağıtım Üstü olarak seçilebilir ve "
+"bunlarda Dağıtıldığı Yer düğmesi görünür."

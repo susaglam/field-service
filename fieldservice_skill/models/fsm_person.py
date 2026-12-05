@@ -11,5 +11,7 @@ class FSMPerson(models.Model):
         "fsm.person.skill",
         "person_id",
         string="Skills",
-        help="Skill Ids. Many-to-many / one-to-many relation collection.",
+        help="Skills this worker has, each with a type and level, e.g. Tiling at "
+        "level Expert. Orders that require skills only offer workers who have all of "
+        "them, and the Worker Skills report summarises them per worker.",
     )

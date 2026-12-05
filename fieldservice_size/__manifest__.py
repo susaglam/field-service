@@ -3,7 +3,7 @@
 {
     "name": "Field Service Sizes",
     "summary": "Manage Sizes for Field Service Locations and Orders",
-    "version": "20.0.1.0.2",
+    "version": "20.0.1.0.3",
     "category": "Field Service",
     "author": "Brian McMaster, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/field-service",

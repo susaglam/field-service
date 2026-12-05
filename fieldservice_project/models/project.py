@@ -11,12 +11,17 @@ class Project(models.Model):
         "fsm.order",
         "project_id",
         string="Service Orders",
-        help="Fsm Order Ids. Many-to-many / one-to-many relation collection.",
+        help="Field service orders linked to this project, i.e. orders whose Project "
+        "is this one. Create FSM Order on this tab opens a new order with this "
+        "project and the project's FSM location already filled in.",
     )
     fsm_location_id = fields.Many2one(
         "fsm.location",
         string="FSM Location",
-        help="Fsm Location Id. Linked record reference.",
+        help="Field service location where this project's work takes place, e.g. the "
+        "customer's house for a bathroom renovation. Orders created from the project "
+        "or its tasks start with this location, and the location's Projects button "
+        "lists the projects that point to it.",
     )
 
     def action_create_order(self):

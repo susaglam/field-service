@@ -98,6 +98,15 @@ msgid "Location Sizes"
 msgstr "Tamaños de Ubicación"
 
 #. module: fieldservice_size
+#: model:ir.model.fields,help:fieldservice_size.field_fsm_location__location_size_ids
+msgid ""
+"Measurements of this location, one line per size, e.g. Bathroom floor area "
+"6.5 m² or Radiators 4. A work order at this location copies the quantity of "
+"the size set on the order (by default its order type's size) into Order "
+"Size."
+msgstr ""
+
+#. module: fieldservice_size
 #: model:ir.model.fields,field_description:fieldservice_size.field_fsm_size__name
 msgid "Name"
 msgstr "Nombre"
@@ -112,6 +121,14 @@ msgstr "Sólo se permite por defecto un tamaño de pedido por tipo."
 #: model:ir.model.constraint,message:fieldservice_size.constraint_fsm_location_size_one_size_per_location
 msgid "Only one size of same type allowed per location"
 msgstr "Solo se permite un tamaño del mismo tipo por ubicación"
+
+#. module: fieldservice_size
+#: model:ir.model.fields,help:fieldservice_size.field_fsm_size__parent_id
+msgid ""
+"Optional broader size this one belongs under, to keep a long list of sizes "
+"organised, e.g. Wall tiles under Bathroom. For structure only: no "
+"calculation uses it."
+msgstr ""
 
 #. module: fieldservice_size
 #: model:ir.model.fields,field_description:fieldservice_size.field_fsm_order__size_value
@@ -158,9 +175,30 @@ msgid "Sizes"
 msgstr "Tamaños"
 
 #. module: fieldservice_size
+#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__location_id
+msgid "Technical: the location whose Sizes tab holds this measurement."
+msgstr ""
+
+#. module: fieldservice_size
 #: model:ir.model.fields,help:fieldservice_size.field_fsm_size__is_order_size
 msgid "The default size for orders of this type"
 msgstr "El tamaño predeterminado para pedidos de este tipo"
+
+#. module: fieldservice_size
+#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__quantity
+msgid ""
+"The measured value at this location, in the size's unit, e.g. 6.5 for a "
+"floor area in m². Work orders at this location that use this size take it as"
+" their Order Size."
+msgstr ""
+
+#. module: fieldservice_size
+#: model:ir.model.fields,help:fieldservice_size.field_fsm_size__type_id
+msgid ""
+"The order type this size applies to, e.g. Floor area for the type Tiling. "
+"Work orders can only pick sizes of their own type, and the size marked Is "
+"the Order Size is filled in automatically."
+msgstr ""
 
 #. module: fieldservice_size
 #: model:ir.model.fields,field_description:fieldservice_size.field_fsm_location_size__uom_id
@@ -317,43 +355,32 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_size
-#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__location_id
-msgid "Location Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_size
-#: model:ir.model.fields,help:fieldservice_size.field_fsm_location__location_size_ids
-msgid "Location Size Ids. Many-to-many / one-to-many relation collection."
-msgstr ""
-
-#. module: fieldservice_size
 #: model:ir.module.module,summary:base.module_fieldservice_size
 msgid "Manage Sizes for Field Service Locations and Orders"
 msgstr ""
 
 #. module: fieldservice_size
-#: model:ir.model.fields,help:fieldservice_size.field_fsm_size__parent_id
-msgid "Parent Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_size
-#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__quantity
-msgid "Quantity."
-msgstr ""
-
-#. module: fieldservice_size
-#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__size_id
-msgid "Size Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_size
 #: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__type_id
-#: model:ir.model.fields,help:fieldservice_size.field_fsm_size__type_id
 msgid "Type Id. Linked record reference."
 msgstr ""
 
 #. module: fieldservice_size
-#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__uom_id
 #: model:ir.model.fields,help:fieldservice_size.field_fsm_size__uom_id
+msgid ""
+"Unit the size is measured in, e.g. m² for an area or Units for a count. It "
+"is shown next to the quantity on the location and preset as the unit of the "
+"Order Size on work orders."
+msgstr ""
+
+#. module: fieldservice_size
+#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__uom_id
 msgid "Uom Id. Linked record reference."
+msgstr ""
+
+#. module: fieldservice_size
+#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__size_id
+msgid ""
+"Which size this line measures, chosen from Configuration, Sizes; its unit "
+"and order type come from that size. Each size can appear only once per "
+"location."
 msgstr ""

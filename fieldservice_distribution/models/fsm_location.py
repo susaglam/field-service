@@ -9,12 +9,18 @@ class FSMLocation(models.Model):
 
     is_a_distribution = fields.Boolean(
         string="Is a Distribution",
-        help="Is A Distribution. Boolean flag — true when the condition holds.",
+        help="Tick for a location that feeds other locations in a distribution "
+        "network (water, electricity, gas, telephone, bandwidth), e.g. a street "
+        "cabinet. Only ticked locations can be chosen as Distribution Parent, and "
+        "they get a Distributed To button.",
     )
     dist_parent_id = fields.Many2one(
         "fsm.location",
         string="Distribution Parent",
-        help="Dist Parent Id. Linked record reference.",
+        help="The distribution location that feeds this one, e.g. the distribution "
+        "board that supplies this apartment. Separate from the normal parent "
+        "location. This location appears under the parent's Distributed To button "
+        "only if it is itself ticked as Is a Distribution.",
     )
 
     distrib_count = fields.Integer(

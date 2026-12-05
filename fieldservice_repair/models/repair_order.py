@@ -10,5 +10,6 @@ class RepairOrder(models.Model):
     fsm_order_id = fields.Many2one(
         "fsm.order",
         string="Field Service Order",
-        help="Fsm Order Id. Linked record reference.",
+        help="Technical: the work order that created this repair order. The Repair "
+        "Orders button and list on the work order are based on it.",
     )

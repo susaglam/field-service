@@ -15,16 +15,24 @@ class FSMPersonCalendarFilter(models.Model):
         required=True,
         default=lambda self: self.env.user,
         ondelete="cascade",
-        help="User Id. Linked record reference.",
+        help="Technical: the user whose orders calendar lists this worker in its side "
+        "panel. Each user keeps their own list of workers there.",
     )
     person_id = fields.Many2one(
         "fsm.person",
         "FSM Worker",
         required=True,
-        help="Person Id. Linked record reference.",
+        help="Technical: a worker the user added to the side panel of the orders "
+        "calendar, so the orders assigned to that worker can be shown or hidden with "
+        "one click. Each worker can be added only once per user.",
     )
     active = fields.Boolean(default=True)
-    person_checked = fields.Boolean(default=True, help="Person Checked.")
+    person_checked = fields.Boolean(
+        default=True,
+        help="Technical: whether this worker's checkbox in the orders calendar side "
+        "panel is ticked, meaning their orders are shown. Odoo saves it so the choice "
+        "is kept on the next visit.",
+    )
 
     _user_id_fsm_person_id_unique = models.Constraint(
         "UNIQUE(user_id,person_id)",

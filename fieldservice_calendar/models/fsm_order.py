@@ -11,7 +11,10 @@ class FSMOrder(models.Model):
         "calendar.event",
         string="Meeting",
         readonly=True,
-        help="Calendar Event Id. Linked record reference.",
+        help="Calendar event of this order, created automatically when the order's "
+        "team has a Team's calendar and the order has a scheduled start. The team "
+        "calendar user and the assigned worker are invited; changes to time, location "
+        "or worker are copied to the event, and moving the event moves the order.",
     )
 
     @api.model_create_multi

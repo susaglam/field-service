@@ -11,7 +11,9 @@ class ProjectTask(models.Model):
         "fsm.order",
         "project_task_id",
         string="Service Orders",
-        help="Fsm Order Ids. Many-to-many / one-to-many relation collection.",
+        help="Field service orders created for this task, i.e. orders whose Project "
+        "Task is this one. Create FSM Order on this tab opens a new order with this "
+        "task, its project and the project's FSM location already filled in.",
     )
 
     def action_create_order(self):

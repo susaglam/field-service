@@ -10,7 +10,11 @@ class SaleOrderLine(models.Model):
     qty_delivered_method = fields.Selection(
         selection_add=[("field_service", "Field Service Order")],
         ondelete={"field_service": "cascade"},
-        help="Qty Delivered Method. Quantity value.",
+        help="Set from the product: how the line's delivered quantity is updated. "
+        "Manual: typed in. Analytic: from posted expenses. Timesheets: hours on "
+        "linked tasks. Stock Moves: from transfers. Field Service Order: the full "
+        "quantity counts as delivered once the line's field service order reaches "
+        "Completed.",
     )
     fsm_order_id = fields.Many2one(
         "fsm.order",

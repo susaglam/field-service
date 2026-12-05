@@ -11,13 +11,19 @@ class FSMOrder(models.Model):
         "project.project",
         string="Project",
         tracking=True,
-        help="Project Id. Linked record reference.",
+        help="Project this order belongs to; the order then shows on the project's "
+        "Service Orders tab. Filled with the team's project when you pick a team, and "
+        "when the order is created from a project or task. If timesheets are used, "
+        "the Timesheets tab only appears when a project is set.",
     )
     project_task_id = fields.Many2one(
         "project.task",
         string="Project Task",
         tracking=True,
-        help="Project Task Id. Linked record reference.",
+        help="Project task this order carries out, e.g. the task Install shower in a "
+        "bathroom renovation project. Set when the order is created from the task, "
+        "and the order then shows on the task's Service Orders tab. Timesheet lines "
+        "added on the order default to this task.",
     )
 
     def action_view_order(self):

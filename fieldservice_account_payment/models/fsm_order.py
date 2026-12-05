@@ -13,7 +13,9 @@ class FSMOrder(models.Model):
         "fsm_order_id",
         "payment_id",
         string="Payments",
-        help="Payment Ids. Many-to-many / one-to-many relation collection.",
+        help="Customer payments for this order. A payment registered on an invoice of "
+        "this order is linked here automatically; the Payments button on the order "
+        "opens them.",
     )
     payment_count = fields.Integer(compute="_compute_account_payment_count")
 

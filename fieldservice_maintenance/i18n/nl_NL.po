@@ -92,6 +92,18 @@ msgid "Field Service Order Type"
 msgstr "Field Service-ordertype"
 
 #. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_maintenance_request__fsm_order_id
+msgid ""
+"Field service order for this request. Filled automatically when the request "
+"creates an order (the equipment is field service equipment with a location) "
+"or when a Maintenance-type order created this request. Shown only when set."
+msgstr ""
+"Werkbon voor dit verzoek. Wordt automatisch gevuld als het verzoek een "
+"werkbon aanmaakt (het apparaat is buitendienstapparatuur met een locatie) of"
+" als een werkbon van het type Onderhoud dit verzoek heeft aangemaakt. Alleen"
+" zichtbaar als het gevuld is."
+
+#. module: fieldservice_maintenance
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__id
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_order__id
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_order_type__id
@@ -160,6 +172,20 @@ msgid "Maintenance Team"
 msgstr "Onderhoudsteam"
 
 #. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_order__request_id
+msgid ""
+"Maintenance request linked to this order, shown on Maintenance-type orders. "
+"Filled automatically: a request on field service equipment creates this "
+"order, or a new Maintenance order raises a corrective request per equipment "
+"(this field holds the first; the others point back to the order)."
+msgstr ""
+"Onderhoudsverzoek dat aan deze werkbon gekoppeld is, zichtbaar bij "
+"werkbonnen van het type Onderhoud. Wordt automatisch gevuld: een verzoek "
+"voor buitendienstapparatuur maakt deze werkbon aan, of een nieuwe "
+"onderhoudswerkbon maakt per apparaat een correctief verzoek (dit veld bevat "
+"het eerste; de andere verwijzen terug naar de werkbon)."
+
+#. module: fieldservice_maintenance
 #: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__mtbf
 msgid ""
 "Mean Time Between Failure, computed based on done corrective maintenances."
@@ -218,6 +244,30 @@ msgstr "Sloopdatum"
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__serial_no
 msgid "Serial Number"
 msgstr "Serienummer"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_maintenance_equipment__is_fsm_equipment
+msgid ""
+"Set automatically when field service equipment is created for this "
+"equipment, cleared when that field service equipment is deleted. While set, "
+"a new maintenance request for it creates a field service order at the "
+"equipment's current location, if it has one."
+msgstr ""
+"Wordt automatisch aangezet als er buitendienstapparatuur voor dit apparaat "
+"wordt aangemaakt, en uitgezet als die wordt verwijderd. Zolang het aan "
+"staat, maakt een nieuw onderhoudsverzoek ervoor een werkbon aan op de "
+"huidige locatie van het apparaat, als die bekend is."
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__maintenance_equipment_id
+msgid ""
+"Technical: the Maintenance app's equipment record behind this field service "
+"equipment, created automatically with it; maintenance team, category and "
+"model are stored there."
+msgstr ""
+"Technisch: het apparaat in de app Onderhoud achter deze "
+"buitendienstapparatuur, er automatisch mee aangemaakt; onderhoudsteam, "
+"categorie en model worden daar opgeslagen."
 
 #. module: fieldservice_maintenance
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__technician_user_id
@@ -418,37 +468,16 @@ msgid "Field Service - Maintenance"
 msgstr "Buitendienst - Onderhoud"
 
 #. module: fieldservice_maintenance
-#: model:ir.model.fields,help:fieldservice_maintenance.field_maintenance_request__fsm_order_id
-msgid "Fsm Order Id. Linked record reference."
-msgstr "Gekoppeld record: werkbon."
-
-#. module: fieldservice_maintenance
 #: model:ir.module.module,summary:base.module_fieldservice_maintenance
 msgid "Integrate Field Service orders with maintenance requests"
 msgstr "Koppel werkbonnen aan onderhoudsverzoeken"
 
 #. module: fieldservice_maintenance
-#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_order_type__internal_type
-msgid "Internal Type."
-msgstr "Intern type."
-
-#. module: fieldservice_maintenance
 #: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__is_fsm_equipment
-#: model:ir.model.fields,help:fieldservice_maintenance.field_maintenance_equipment__is_fsm_equipment
 msgid "Is Fsm Equipment. Boolean flag — true when the condition holds."
 msgstr "Is buitendienstapparatuur: aangevinkt als de voorwaarde geldt."
-
-#. module: fieldservice_maintenance
-#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__maintenance_equipment_id
-msgid "Maintenance Equipment Id. Linked record reference."
-msgstr "Gekoppeld record: onderhoudsapparatuur."
 
 #. module: fieldservice_maintenance
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__equipment_req_properties_definition
 msgid "Maintenance Request Properties"
 msgstr "Eigenschappen onderhoudsverzoek"
-
-#. module: fieldservice_maintenance
-#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_order__request_id
-msgid "Request Id. Linked record reference."
-msgstr "Gekoppeld record: onderhoudsverzoek."

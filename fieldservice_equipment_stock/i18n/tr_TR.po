@@ -269,21 +269,43 @@ msgid "Field Service - Stock Equipment"
 msgstr "Saha Servis - Stok Ekipmanı"
 
 #. module: fieldservice_equipment_stock
-#: model:ir.model.fields,help:fieldservice_equipment_stock.field_stock_lot__fsm_equipment_id
-msgid "Fsm Equipment Id. Linked record reference."
-msgstr "Bağlı kayıt: ekipman."
-
-#. module: fieldservice_equipment_stock
 #: model:ir.module.module,summary:base.module_fieldservice_equipment_stock
 msgid "Integrate stock operations with your field service equipments"
 msgstr "Stok işlemlerini saha servis ekipmanlarınızla bütünleştirin"
 
 #. module: fieldservice_equipment_stock
+#: model:ir.model.fields,help:fieldservice_equipment_stock.field_stock_lot__fsm_equipment_id
+msgid ""
+"The Field Service equipment record for this serial number, e.g. the boiler "
+"installed at a customer's location. Set automatically when an equipment gets"
+" this serial or a transfer creates the equipment; read-only here."
+msgstr ""
+"Bu seri numarasına ait saha servis ekipmanı kaydı, örneğin bir müşterinin "
+"konumuna takılmış kombi. Bir ekipmana bu seri numarası verildiğinde veya "
+"ekipman bir transferle oluşturulduğunda otomatik doldurulur; burada salt "
+"okunurdur."
+
+#. module: fieldservice_equipment_stock
 #: model:ir.model.fields,help:fieldservice_equipment_stock.field_fsm_equipment__lot_id
-msgid "Lot Id. Linked record reference."
-msgstr "Bağlı kayıt: lot/seri numarası."
+msgid ""
+"The serial number of this unit in Inventory. Saving it links both ways: "
+"Current Inventory Location shows where that serial is in stock now, and the "
+"serial's form shows this equipment. Only serials of the chosen product can "
+"be picked."
+msgstr ""
+"Bu ünitenin Envanterdeki seri numarası. Kaydedince bağlantı iki yönlü "
+"kurulur: Geçerli Envanter Konumu bu seri numarasının şu an stokta nerede "
+"olduğunu gösterir, seri numarası formu da bu ekipmanı gösterir. Yalnızca "
+"seçilen ürünün seri numaraları seçilebilir."
 
 #. module: fieldservice_equipment_stock
 #: model:ir.model.fields,help:fieldservice_equipment_stock.field_fsm_equipment__product_id
-msgid "Product Id. Linked record reference."
-msgstr "Bağlı kayıt: ürün."
+msgid ""
+"The stock product this piece of equipment is, e.g. a specific boiler model. "
+"Required on the form; it limits the Serial # choice to serials of this "
+"product. Filled in automatically when a stock transfer creates the "
+"equipment."
+msgstr ""
+"Bu ekipmanın karşılığı olan stok ürünü, örneğin belirli bir kombi modeli. "
+"Formda zorunludur; Seri No seçimini bu ürünün seri numaralarıyla sınırlar. "
+"Ekipman bir stok transferiyle oluşturulduğunda otomatik doldurulur."

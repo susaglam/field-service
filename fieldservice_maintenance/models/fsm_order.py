@@ -10,7 +10,10 @@ class FSMOrder(models.Model):
     request_id = fields.Many2one(
         "maintenance.request",
         string="Maintenance Request",
-        help="Request Id. Linked record reference.",
+        help="Maintenance request linked to this order, shown on Maintenance-type "
+        "orders. Filled automatically: a request on field service equipment creates "
+        "this order, or a new Maintenance order raises a corrective request per "
+        "equipment (this field holds the first; the others point back to the order).",
     )
 
     @api.model_create_multi

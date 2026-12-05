@@ -107,6 +107,18 @@ msgid "By Position"
 msgstr "Op positie"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__month_day
+msgid ""
+"Calendar day, 1 to 31, on which the order falls when Use Day of Month is on."
+" Example: 15 with a Monthly rule gives the 15th of every month. Months that "
+"lack the day are skipped, so 31 skips April."
+msgstr ""
+"Kalenderdag, 1 tot en met 31, waarop de werkbon valt als Dag van de maand "
+"gebruiken aan staat. Voorbeeld: 15 met een maandelijkse regel geeft elke 15e"
+" van de maand. Maanden zonder die dag worden overgeslagen, dus 31 slaat "
+"april over."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__is_exclusive
 msgid ""
 "Checking this box will make this an exclusive rule. Exclusive\n"
@@ -127,6 +139,28 @@ msgstr "Gesloten"
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring_template__company_id
 msgid "Company"
 msgstr "Bedrijf"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring_template__company_id
+msgid ""
+"Company that can use this template; leave empty to share it with all "
+"companies. When the template is chosen, its company is copied to the "
+"recurring order, where an empty company must then be filled in."
+msgstr ""
+"Bedrijf dat dit sjabloon kan gebruiken; laat leeg om het met alle bedrijven "
+"te delen. Bij het kiezen van het sjabloon wordt het bedrijf overgenomen in "
+"de terugkerende order, waar een leeg bedrijf dan nog moet worden ingevuld."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__company_id
+msgid ""
+"Company this recurring order belongs to; every generated order gets the same"
+" company. Defaults to your current company and is overwritten by the "
+"template's company when a recurring template is chosen."
+msgstr ""
+"Bedrijf waartoe deze terugkerende order behoort; elke aangemaakte werkbon "
+"krijgt hetzelfde bedrijf. Standaard uw huidige bedrijf; wordt overschreven "
+"door het bedrijf van het sjabloon als u een terugkerend sjabloon kiest."
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__create_uid
@@ -150,6 +184,17 @@ msgid "Daily"
 msgstr "Dagelijks"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__start_date
+msgid ""
+"Date and time the schedule counts from; generated orders also take its time "
+"of day. Left empty, it is set to the moment you press Start. Later runs "
+"continue from the last generated order that was not cancelled."
+msgstr ""
+"Datum en tijd vanaf waar de planning telt; aangemaakte werkbonnen nemen ook "
+"dit tijdstip over. Leeg gelaten wordt het het moment waarop u op Start "
+"drukt. Latere rondes gaan verder vanaf de laatste niet-geannuleerde werkbon."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__month_day
 msgid "Day of Month"
 msgstr "Dag van de maand"
@@ -163,6 +208,28 @@ msgstr "Dagen vooruit te plannen"
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__dec
 msgid "December"
 msgstr "December"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring_template__description
+msgid ""
+"Default description for recurring orders made from this template. It is "
+"copied into the recurring order when the template is chosen, and from there "
+"into each order it generates."
+msgstr ""
+"Standaardomschrijving voor terugkerende orders op basis van dit sjabloon. "
+"Wordt bij het kiezen van het sjabloon in de terugkerende order overgenomen, "
+"en van daaruit in elke werkbon die deze aanmaakt."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring_template__fsm_frequency_set_id
+msgid ""
+"Default schedule for recurring orders made from this template, e.g. every 12"
+" months. Copied into the recurring order when the template is chosen; it can"
+" still be changed there."
+msgstr ""
+"Standaardplanning voor terugkerende orders op basis van dit sjabloon, "
+"bijvoorbeeld elke 12 maanden. Wordt bij het kiezen van het sjabloon in de "
+"terugkerende order overgenomen; daar kunt u hem nog wijzigen."
 
 #. module: fieldservice_recurring
 #: model_terms:ir.actions.act_window,help:fieldservice_recurring.action_fsm_frequency_set
@@ -219,6 +286,17 @@ msgstr "Einddatum"
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__equipment_ids
 msgid "Equipment"
 msgstr "Apparatuur"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__equipment_ids
+msgid ""
+"Equipment at the location that the generated orders are about; each new "
+"order gets this equipment list. Example: the boiler and the water heater "
+"serviced every year."
+msgstr ""
+"Apparatuur op de locatie waar de aangemaakte werkbonnen over gaan; elke "
+"nieuwe werkbon krijgt deze lijst. Voorbeeld: de ketel en de boiler die elk "
+"jaar onderhoud krijgen."
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__is_exclusive
@@ -422,6 +500,18 @@ msgid "June"
 msgstr "Juni"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__use_setpos
+msgid ""
+"Keep only one occurrence per period instead of all, chosen with By Position."
+" Example: Monthly with Monday to Friday ticked and position -1 gives the "
+"last working day of each month; position 1 gives the first."
+msgstr ""
+"Houd per periode slechts één datum over in plaats van alle, gekozen met Op "
+"positie. Voorbeeld: maandelijks met maandag tot en met vrijdag aangevinkt en"
+" positie -1 geeft de laatste werkdag van elke maand; positie 1 geeft de "
+"eerste."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__write_uid
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency_set__write_uid
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__write_uid
@@ -441,6 +531,19 @@ msgstr "Laatst bijgewerkt op"
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency_set__buffer_late
 msgid "Late Buffer"
 msgstr "Late buffer"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__use_bymonth
+msgid ""
+"Limit this rule to the months ticked below; dates in other months are "
+"skipped. In an exclusive rule the ticked months are left out instead. "
+"Example: a Weekly rule with April to September ticked plans outdoor work in "
+"those months only."
+msgstr ""
+"Beperk deze regel tot de hieronder aangevinkte maanden; datums in andere "
+"maanden worden overgeslagen. Bij een exclusieve regel worden de aangevinkte "
+"maanden juist uitgesloten. Voorbeeld: een wekelijkse regel met april tot en "
+"met september aangevinkt plant buitenwerk alleen in die maanden."
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__location_id
@@ -600,6 +703,20 @@ msgid "Orders Count"
 msgstr "Aantal orders"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__fsm_order_ids
+msgid ""
+"Orders generated by this recurring order. They are created when you press "
+"Start and then daily by the scheduler, up to the frequency set's days ahead."
+" Cancelled orders do not count toward Maximum Orders, and Suspend cancels "
+"the ones not yet closed."
+msgstr ""
+"Werkbonnen die door deze terugkerende order zijn aangemaakt. Ze ontstaan "
+"wanneer u op Start drukt en daarna dagelijks via de planner, tot het aantal "
+"dagen vooruit van de frequentieset. Geannuleerde werkbonnen tellen niet mee "
+"voor Maximum orders, en Opschorten annuleert de nog niet afgesloten "
+"werkbonnen."
+
+#. module: fieldservice_recurring
 #. odoo-python
 #: code:addons/fieldservice_recurring/models/fsm_frequency.py:0
 msgid "Position must be between -366 and 366"
@@ -655,6 +772,18 @@ msgid "Recurring in draft"
 msgstr "Terugkerend in concept"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_order__fsm_recurring_id
+msgid ""
+"Recurring order that generated this order; set automatically and read-only. "
+"Open it with the Recurring Order button. The frequency set's early and late "
+"buffers set this order's earliest and latest request dates."
+msgstr ""
+"Terugkerende order die deze werkbon heeft aangemaakt; wordt automatisch "
+"ingevuld en is alleen-lezen. Open hem met de knop Terugkerende order. De "
+"vroege en late buffer van de frequentieset bepalen de vroegst en laatst "
+"verzochte datum van deze werkbon."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__end_date
 msgid "Recurring orders will not be made after this date"
 msgstr "Terugkerende orders worden na deze datum niet meer aangemaakt"
@@ -670,6 +799,18 @@ msgid "Responsible User"
 msgstr "Verantwoordelijke gebruiker"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency_set__fsm_frequency_ids
+msgid ""
+"Rules this set combines. Dates from all normal rules are added together, "
+"then dates matching an exclusive rule are removed. Example: a weekly Monday "
+"rule plus an exclusive rule for July gives every Monday except in July."
+msgstr ""
+"Regels die deze set combineert. De datums van alle gewone regels worden "
+"samengevoegd, daarna worden datums die onder een exclusieve regel vallen "
+"verwijderd. Voorbeeld: een wekelijkse maandagregel plus een exclusieve regel"
+" voor juli geeft elke maandag behalve in juli."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__message_has_sms_error
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency_set__message_has_sms_error
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__message_has_sms_error
@@ -681,6 +822,19 @@ msgstr "SMS-bezorgfout"
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__sa
 msgid "Saturday"
 msgstr "Zaterdag"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__fsm_frequency_set_id
+msgid ""
+"Schedule of this recurring order: the frequency rules that decide on which "
+"dates orders are created, how many days ahead they are made and the early "
+"and late buffers. Without a frequency set no orders are generated. Example: "
+"every 6 months on a weekday."
+msgstr ""
+"Planning van deze terugkerende order: de frequentieregels die bepalen op "
+"welke datums werkbonnen worden aangemaakt, hoeveel dagen vooruit dat gebeurt"
+" en de vroege en late buffer. Zonder frequentieset worden geen werkbonnen "
+"aangemaakt. Voorbeeld: elke 6 maanden op een werkdag."
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__scheduled_duration
@@ -764,6 +918,29 @@ msgid "Team"
 msgstr "Team"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__team_id
+msgid ""
+"Team that handles the generated orders: each new order is created in this "
+"team, unless its order template sets its own team. Defaults to the first "
+"team available to your company; the team's dashboard card links to its "
+"recurring orders."
+msgstr ""
+"Team dat de aangemaakte werkbonnen uitvoert: elke nieuwe werkbon komt in dit"
+" team, tenzij het order-sjabloon een eigen team heeft. Standaard het eerste "
+"team dat voor uw bedrijf beschikbaar is; de teamkaart op het dashboard linkt"
+" naar zijn terugkerende orders."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__company_id
+msgid ""
+"Technical: company this frequency rule belongs to; with several companies, "
+"users only see rules of their own companies or rules without a company."
+msgstr ""
+"Technisch: bedrijf waartoe deze frequentieregel behoort; bij meerdere "
+"bedrijven zien gebruikers alleen regels van hun eigen bedrijven of regels "
+"zonder bedrijf."
+
+#. module: fieldservice_recurring
 #: model_terms:ir.ui.view,arch_db:fieldservice_recurring.fsm_recurring_template_form_view
 msgid "Template Description"
 msgstr "Sjabloon-omschrijving"
@@ -772,6 +949,30 @@ msgstr "Sjabloon-omschrijving"
 #: model_terms:ir.ui.view,arch_db:fieldservice_recurring.fsm_recurring_template_form_view
 msgid "Template Name"
 msgstr "Sjabloonnaam"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__fsm_recurring_template_id
+msgid ""
+"Template to start from: choosing it fills in the frequency set, maximum "
+"orders, description, order template, scheduled duration and company. It can "
+"only be changed while the recurring order is in Draft. Example: Annual "
+"boiler maintenance."
+msgstr ""
+"Sjabloon om mee te beginnen: kiezen vult de frequentieset, het maximum "
+"aantal orders, de omschrijving, het order-sjabloon, de geplande duur en het "
+"bedrijf in. Alleen te wijzigen zolang de terugkerende order in Concept "
+"staat. Voorbeeld: Jaarlijks ketelonderhoud."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__description
+msgid ""
+"Text copied into the description of every order this recurring order "
+"generates, e.g. Service the boiler and descale the shower head. Filled from "
+"the recurring template when one is chosen."
+msgstr ""
+"Tekst die in de omschrijving van elke aangemaakte werkbon wordt overgenomen,"
+" bijvoorbeeld Ketel onderhouden en douchekop ontkalken. Wordt ingevuld "
+"vanuit het terugkerend sjabloon als u er een kiest."
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency_set__buffer_late
@@ -827,6 +1028,18 @@ msgid "Type of the exception activity on record."
 msgstr "Type van de uitzonderingsactiviteit op record."
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__interval_type
+msgid ""
+"Unit in which this rule repeats: Daily, Weekly, Monthly or Yearly. Together "
+"with Repeat Every it sets the rhythm, e.g. Repeat Every 2 with Weekly gives "
+"a visit every two weeks, and 1 with Yearly an annual boiler service."
+msgstr ""
+"Eenheid waarin deze regel zich herhaalt: Dagelijks, Wekelijks, Maandelijks "
+"of Jaarlijks. Samen met Herhalen elke bepaalt dit het ritme, bijvoorbeeld "
+"Herhalen elke 2 met Wekelijks geeft om de twee weken een bezoek, en 1 met "
+"Jaarlijks een jaarlijks ketelonderhoud."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__use_bymonthday
 msgid "Use Day of Month"
 msgstr "Dag van de maand gebruiken"
@@ -857,6 +1070,258 @@ msgid "Weekly"
 msgstr "Wekelijks"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__fr
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Fridays; in "
+"an exclusive rule, Fridays are left out instead. Example: Monthly with "
+"Friday ticked and position -1 gives the last Friday of each month."
+msgstr ""
+"Als Dagen van de week gebruiken aan staat, vinkt u dit aan zodat de regel op"
+" vrijdag kan vallen; bij een exclusieve regel wordt vrijdag juist "
+"uitgesloten. Voorbeeld: maandelijks met vrijdag aangevinkt en positie -1 "
+"geeft de laatste vrijdag van elke maand."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__mo
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Mondays; in "
+"an exclusive rule, Mondays are left out instead. Example: Weekly with Monday"
+" and Thursday ticked gives two visits every week."
+msgstr ""
+"Als Dagen van de week gebruiken aan staat, vinkt u dit aan zodat de regel op"
+" maandag kan vallen; bij een exclusieve regel wordt maandag juist "
+"uitgesloten. Voorbeeld: wekelijks met maandag en donderdag aangevinkt geeft "
+"twee bezoeken per week."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__sa
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Saturdays; in"
+" an exclusive rule, Saturdays are left out instead. Example: an exclusive "
+"Daily rule with Saturday and Sunday ticked drops orders that would fall in "
+"the weekend."
+msgstr ""
+"Als Dagen van de week gebruiken aan staat, vinkt u dit aan zodat de regel op"
+" zaterdag kan vallen; bij een exclusieve regel wordt zaterdag juist "
+"uitgesloten. Voorbeeld: een exclusieve dagelijkse regel met zaterdag en "
+"zondag aangevinkt schrapt werkbonnen die in het weekend zouden vallen."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__su
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Sundays; in "
+"an exclusive rule, Sundays are left out instead. Example: an exclusive Daily"
+" rule with Saturday and Sunday ticked drops orders that would fall in the "
+"weekend."
+msgstr ""
+"Als Dagen van de week gebruiken aan staat, vinkt u dit aan zodat de regel op"
+" zondag kan vallen; bij een exclusieve regel wordt zondag juist uitgesloten."
+" Voorbeeld: een exclusieve dagelijkse regel met zaterdag en zondag "
+"aangevinkt schrapt werkbonnen die in het weekend zouden vallen."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__th
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Thursdays; in"
+" an exclusive rule, Thursdays are left out instead. Example: Weekly with "
+"Monday and Thursday ticked gives two visits every week."
+msgstr ""
+"Als Dagen van de week gebruiken aan staat, vinkt u dit aan zodat de regel op"
+" donderdag kan vallen; bij een exclusieve regel wordt donderdag juist "
+"uitgesloten. Voorbeeld: wekelijks met maandag en donderdag aangevinkt geeft "
+"twee bezoeken per week."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__tu
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Tuesdays; in "
+"an exclusive rule, Tuesdays are left out instead. Example: Monthly with "
+"Tuesday ticked and position 1 gives the first Tuesday of each month."
+msgstr ""
+"Als Dagen van de week gebruiken aan staat, vinkt u dit aan zodat de regel op"
+" dinsdag kan vallen; bij een exclusieve regel wordt dinsdag juist "
+"uitgesloten. Voorbeeld: maandelijks met dinsdag aangevinkt en positie 1 "
+"geeft de eerste dinsdag van elke maand."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__we
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Wednesdays; "
+"in an exclusive rule, Wednesdays are left out instead. Example: Repeat Every"
+" 2, Weekly, with Wednesday ticked gives a visit every other Wednesday."
+msgstr ""
+"Als Dagen van de week gebruiken aan staat, vinkt u dit aan zodat de regel op"
+" woensdag kan vallen; bij een exclusieve regel wordt woensdag juist "
+"uitgesloten. Voorbeeld: Herhalen elke 2, wekelijks, met woensdag aangevinkt "
+"geeft om de week een bezoek op woensdag."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__apr
+msgid ""
+"When Use Months is on, tick this to let the rule fall in April; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Weekly with April to September ticked plans outdoor work "
+"in those months only."
+msgstr ""
+"Als Maanden gebruiken aan staat, vinkt u dit aan zodat de regel in april kan"
+" vallen; niet aangevinkte maanden worden overgeslagen, en bij een exclusieve"
+" regel worden aangevinkte maanden juist uitgesloten. Voorbeeld: wekelijks "
+"met april tot en met september aangevinkt plant buitenwerk alleen in die "
+"maanden."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__aug
+msgid ""
+"When Use Months is on, tick this to let the rule fall in August; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: an exclusive Daily rule with July and August ticked pauses"
+" visits during the summer shutdown."
+msgstr ""
+"Als Maanden gebruiken aan staat, vinkt u dit aan zodat de regel in augustus "
+"kan vallen; niet aangevinkte maanden worden overgeslagen, en bij een "
+"exclusieve regel worden aangevinkte maanden juist uitgesloten. Voorbeeld: "
+"een exclusieve dagelijkse regel met juli en augustus aangevinkt zet bezoeken"
+" stil tijdens de zomerstop."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__dec
+msgid ""
+"When Use Months is on, tick this to let the rule fall in December; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: an exclusive Daily rule with only December ticked pauses "
+"visits in December."
+msgstr ""
+"Als Maanden gebruiken aan staat, vinkt u dit aan zodat de regel in december "
+"kan vallen; niet aangevinkte maanden worden overgeslagen, en bij een "
+"exclusieve regel worden aangevinkte maanden juist uitgesloten. Voorbeeld: "
+"een exclusieve dagelijkse regel met alleen december aangevinkt zet bezoeken "
+"in december stil."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__feb
+msgid ""
+"When Use Months is on, tick this to let the rule fall in February; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Yearly with only February ticked gives one visit each "
+"February."
+msgstr ""
+"Als Maanden gebruiken aan staat, vinkt u dit aan zodat de regel in februari "
+"kan vallen; niet aangevinkte maanden worden overgeslagen, en bij een "
+"exclusieve regel worden aangevinkte maanden juist uitgesloten. Voorbeeld: "
+"jaarlijks met alleen februari aangevinkt geeft elk jaar één bezoek in "
+"februari."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__jan
+msgid ""
+"When Use Months is on, tick this to let the rule fall in January; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: an exclusive Daily rule with only January ticked pauses "
+"visits in January."
+msgstr ""
+"Als Maanden gebruiken aan staat, vinkt u dit aan zodat de regel in januari "
+"kan vallen; niet aangevinkte maanden worden overgeslagen, en bij een "
+"exclusieve regel worden aangevinkte maanden juist uitgesloten. Voorbeeld: "
+"een exclusieve dagelijkse regel met alleen januari aangevinkt zet bezoeken "
+"in januari stil."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__jul
+msgid ""
+"When Use Months is on, tick this to let the rule fall in July; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: an exclusive Daily rule with July and August ticked pauses"
+" visits during the summer shutdown."
+msgstr ""
+"Als Maanden gebruiken aan staat, vinkt u dit aan zodat de regel in juli kan "
+"vallen; niet aangevinkte maanden worden overgeslagen, en bij een exclusieve "
+"regel worden aangevinkte maanden juist uitgesloten. Voorbeeld: een "
+"exclusieve dagelijkse regel met juli en augustus aangevinkt zet bezoeken "
+"stil tijdens de zomerstop."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__jun
+msgid ""
+"When Use Months is on, tick this to let the rule fall in June; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Weekly with April to September ticked plans outdoor work "
+"in those months only."
+msgstr ""
+"Als Maanden gebruiken aan staat, vinkt u dit aan zodat de regel in juni kan "
+"vallen; niet aangevinkte maanden worden overgeslagen, en bij een exclusieve "
+"regel worden aangevinkte maanden juist uitgesloten. Voorbeeld: wekelijks met"
+" april tot en met september aangevinkt plant buitenwerk alleen in die "
+"maanden."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__mar
+msgid ""
+"When Use Months is on, tick this to let the rule fall in March; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Yearly with only March ticked plans the annual boiler "
+"service each March."
+msgstr ""
+"Als Maanden gebruiken aan staat, vinkt u dit aan zodat de regel in maart kan"
+" vallen; niet aangevinkte maanden worden overgeslagen, en bij een exclusieve"
+" regel worden aangevinkte maanden juist uitgesloten. Voorbeeld: jaarlijks "
+"met alleen maart aangevinkt plant het jaarlijkse ketelonderhoud elk jaar in "
+"maart."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__may
+msgid ""
+"When Use Months is on, tick this to let the rule fall in May; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Yearly with May and November ticked gives two visits a "
+"year."
+msgstr ""
+"Als Maanden gebruiken aan staat, vinkt u dit aan zodat de regel in mei kan "
+"vallen; niet aangevinkte maanden worden overgeslagen, en bij een exclusieve "
+"regel worden aangevinkte maanden juist uitgesloten. Voorbeeld: jaarlijks met"
+" mei en november aangevinkt geeft twee bezoeken per jaar."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__nov
+msgid ""
+"When Use Months is on, tick this to let the rule fall in November; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Yearly with May and November ticked gives two visits a "
+"year."
+msgstr ""
+"Als Maanden gebruiken aan staat, vinkt u dit aan zodat de regel in november "
+"kan vallen; niet aangevinkte maanden worden overgeslagen, en bij een "
+"exclusieve regel worden aangevinkte maanden juist uitgesloten. Voorbeeld: "
+"jaarlijks met mei en november aangevinkt geeft twee bezoeken per jaar."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__oct
+msgid ""
+"When Use Months is on, tick this to let the rule fall in October; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Yearly with only October ticked plans a heating check "
+"before winter."
+msgstr ""
+"Als Maanden gebruiken aan staat, vinkt u dit aan zodat de regel in oktober "
+"kan vallen; niet aangevinkte maanden worden overgeslagen, en bij een "
+"exclusieve regel worden aangevinkte maanden juist uitgesloten. Voorbeeld: "
+"jaarlijks met alleen oktober aangevinkt plant een cv-controle voor de "
+"winter."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__sep
+msgid ""
+"When Use Months is on, tick this to let the rule fall in September; unticked"
+" months are skipped, and in an exclusive rule the ticked months are left out"
+" instead. Example: Yearly with only September ticked plans a heating check "
+"before winter."
+msgstr ""
+"Als Maanden gebruiken aan staat, vinkt u dit aan zodat de regel in september"
+" kan vallen; niet aangevinkte maanden worden overgeslagen, en bij een "
+"exclusieve regel worden aangevinkte maanden juist uitgesloten. Voorbeeld: "
+"jaarlijks met alleen september aangevinkt plant een cv-controle voor de "
+"winter."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__use_byweekday
 msgid ""
 "When selected you will be able to choose which days of the\n"
@@ -873,6 +1338,28 @@ msgid ""
 msgstr ""
 "Indien geselecteerd kunt u opgeven op welke kalenderdag van\n"
 "            de maand de gebeurtenis plaatsvindt"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__location_id
+msgid ""
+"Where the work takes place. Every order this recurring order generates is "
+"created for this location, e.g. the customer's house for a yearly boiler "
+"service."
+msgstr ""
+"Plaats waar het werk gebeurt. Elke werkbon die deze terugkerende order "
+"aanmaakt, krijgt deze locatie, bijvoorbeeld het huis van de klant bij een "
+"jaarlijks ketelonderhoud."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__person_id
+msgid ""
+"Worker assigned to every order this recurring order generates, e.g. the "
+"fitter who always maintains this customer's installation. Leave empty to "
+"assign each order by hand later."
+msgstr ""
+"Medewerker die aan elke aangemaakte werkbon wordt toegewezen, bijvoorbeeld "
+"de monteur die de installatie van deze klant altijd onderhoudt. Laat leeg om"
+" elke werkbon later met de hand toe te wijzen."
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields.selection,name:fieldservice_recurring.selection__fsm_frequency__interval_type__yearly
@@ -1058,103 +1545,9 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__apr
-msgid "Apr."
-msgstr "Apr."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__aug
-msgid "Aug."
-msgstr "Aug."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__company_id
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__company_id
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring_template__company_id
-msgid "Company Id. Linked record reference."
-msgstr "Bedrijf. Verwijzing naar het gekoppelde record."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__dec
-msgid "Dec."
-msgstr "Dec."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__description
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring_template__description
-msgid "Description."
-msgstr "Omschrijving."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__equipment_ids
-msgid "Equipment Ids. Many-to-many / one-to-many relation collection."
-msgstr "Apparatuur. Verzameling gekoppelde records."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__feb
-msgid "Feb."
-msgstr "Feb."
-
-#. module: fieldservice_recurring
 #: model:ir.module.module,shortdesc:base.module_fieldservice_recurring
 msgid "Field Service Recurring Work Orders"
 msgstr "Buitendienst terugkerende werkbonnen"
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__fr
-msgid "Fr."
-msgstr "Vr."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency_set__fsm_frequency_ids
-msgid "Fsm Frequency Ids. Many-to-many / one-to-many relation collection."
-msgstr "Frequenties. Verzameling gekoppelde records."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__fsm_frequency_set_id
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring_template__fsm_frequency_set_id
-msgid "Fsm Frequency Set Id. Linked record reference."
-msgstr "Frequentieset. Verwijzing naar het gekoppelde record."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__fsm_order_ids
-msgid "Fsm Order Ids. Many-to-many / one-to-many relation collection."
-msgstr "Werkbonnen. Verzameling gekoppelde records."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_order__fsm_recurring_id
-msgid "Fsm Recurring Id. Linked record reference."
-msgstr "Terugkerende order. Verwijzing naar het gekoppelde record."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__fsm_recurring_template_id
-msgid "Fsm Recurring Template Id. Linked record reference."
-msgstr "Terugkerend sjabloon. Verwijzing naar het gekoppelde record."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__interval_type
-msgid "Interval Type."
-msgstr "Intervaltype."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__jan
-msgid "Jan."
-msgstr "Jan."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__jul
-msgid "Jul."
-msgstr "Jul."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__jun
-msgid "Jun."
-msgstr "Jun."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__location_id
-msgid "Location Id. Linked record reference."
-msgstr "Locatie. Verwijzing naar het gekoppelde record."
 
 #. module: fieldservice_recurring
 #: model:ir.module.module,summary:base.module_fieldservice_recurring
@@ -1162,96 +1555,11 @@ msgid "Manage recurring Field Service orders"
 msgstr "Beheer terugkerende buitendienstorders"
 
 #. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__mar
-msgid "Mar."
-msgstr "Mrt."
-
-#. module: fieldservice_recurring
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "Material Symbols-icoon, bijv. checklist"
 
 #. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__may
-msgid "May."
-msgstr "Mei."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__mo
-msgid "Mo."
-msgstr "Ma."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__month_day
-msgid "Month Day."
-msgstr "Dag van de maand."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__nov
-msgid "Nov."
-msgstr "Nov."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__oct
-msgid "Oct."
-msgstr "Okt."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__person_id
-msgid "Person Id. Linked record reference."
-msgstr "Medewerker. Verwijzing naar het gekoppelde record."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__sa
-msgid "Sa."
-msgstr "Za."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__sep
-msgid "Sep."
-msgstr "Sep."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__start_date
-msgid "Start Date. Date value."
-msgstr "Startdatum. Datumwaarde."
-
-#. module: fieldservice_recurring
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__state
 msgid "State. Current state of the record."
 msgstr "Status. Huidige status van het record."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__su
-msgid "Su."
-msgstr "Zo."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__team_id
-msgid "Team Id. Linked record reference."
-msgstr "Team. Verwijzing naar het gekoppelde record."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__th
-msgid "Th."
-msgstr "Do."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__tu
-msgid "Tu."
-msgstr "Di."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__use_bymonth
-msgid "Use Bymonth. Toggle that enables the related behaviour."
-msgstr "Maanden gebruiken. Schakelaar die het bijbehorende gedrag inschakelt."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__use_setpos
-msgid "Use Setpos. Toggle that enables the related behaviour."
-msgstr "Positie gebruiken. Schakelaar die het bijbehorende gedrag inschakelt."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__we
-msgid "We."
-msgstr "Wo."

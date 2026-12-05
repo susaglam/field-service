@@ -15,7 +15,10 @@ class FSMOrder(models.Model):
         tracking=True,
         default=lambda self: self._default_stage_id().sub_stage_id,
         init_storage="_init_sub_stage_id",
-        help="Sub Stage Id. Linked record reference.",
+        help="Finer status within the order's stage, e.g. Waiting for parts or "
+        "Customer not home. Moving the order to another stage sets that stage's "
+        "default sub-status; the list offers only the sub-statuses allowed for the "
+        "current stage. Changes are logged in the chatter.",
     )
 
     def _init_sub_stage_id(self):

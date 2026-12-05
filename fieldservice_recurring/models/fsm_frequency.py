@@ -50,7 +50,10 @@ class FSMFrequency(models.Model):
         FREQUENCY_SELECT,
         required=True,
         tracking=True,
-        help="Interval Type.",
+        help="Unit in which this rule repeats: Daily, Weekly, Monthly or Yearly. "
+        "Together with Repeat Every it sets the rhythm, e.g. Repeat Every 2 with "
+        "Weekly gives a visit every two weeks, and 1 with Yearly an annual boiler "
+        "service.",
     )
     is_exclusive = fields.Boolean(
         string="Exclusive Rule?",
@@ -58,48 +61,173 @@ class FSMFrequency(models.Model):
             rules prevent the configured days from being a schedule option""",
     )
     company_id = fields.Many2one(
-        "res.company", "Company", help="Company Id. Linked record reference."
+        "res.company",
+        "Company",
+        help="Technical: company this frequency rule belongs to; with several "
+        "companies, users only see rules of their own companies or rules without a "
+        "company.",
     )
     use_bymonthday = fields.Boolean(
         string="Use Day of Month",
         help="""When selected you will be able to specify which calendar day
             of the month the event occurs on""",
     )
-    month_day = fields.Integer(string="Day of Month", tracking=True, help="Month Day.")
+    month_day = fields.Integer(
+        string="Day of Month",
+        tracking=True,
+        help="Calendar day, 1 to 31, on which the order falls when Use Day of Month "
+        "is on. Example: 15 with a Monthly rule gives the 15th of every month. Months "
+        "that lack the day are skipped, so 31 skips April.",
+    )
 
     use_byweekday = fields.Boolean(
         string="Use Days of Week",
         help="""When selected you will be able to choose which days of the
             week the scheduler will include (or exclude if Exclusive rule)""",
     )
-    mo = fields.Boolean("Monday", help="Mo.")
-    tu = fields.Boolean("Tuesday", help="Tu.")
-    we = fields.Boolean("Wednesday", help="We.")
-    th = fields.Boolean("Thursday", help="Th.")
-    fr = fields.Boolean("Friday", help="Fr.")
-    sa = fields.Boolean("Saturday", help="Sa.")
-    su = fields.Boolean("Sunday", help="Su.")
+    mo = fields.Boolean(
+        "Monday",
+        help="When Use Days of Week is on, tick this to let the rule fall on Mondays; "
+        "in an exclusive rule, Mondays are left out instead. Example: Weekly with "
+        "Monday and Thursday ticked gives two visits every week.",
+    )
+    tu = fields.Boolean(
+        "Tuesday",
+        help="When Use Days of Week is on, tick this to let the rule fall on "
+        "Tuesdays; in an exclusive rule, Tuesdays are left out instead. Example: "
+        "Monthly with Tuesday ticked and position 1 gives the first Tuesday of each "
+        "month.",
+    )
+    we = fields.Boolean(
+        "Wednesday",
+        help="When Use Days of Week is on, tick this to let the rule fall on "
+        "Wednesdays; in an exclusive rule, Wednesdays are left out instead. Example: "
+        "Repeat Every 2, Weekly, with Wednesday ticked gives a visit every other "
+        "Wednesday.",
+    )
+    th = fields.Boolean(
+        "Thursday",
+        help="When Use Days of Week is on, tick this to let the rule fall on "
+        "Thursdays; in an exclusive rule, Thursdays are left out instead. Example: "
+        "Weekly with Monday and Thursday ticked gives two visits every week.",
+    )
+    fr = fields.Boolean(
+        "Friday",
+        help="When Use Days of Week is on, tick this to let the rule fall on Fridays; "
+        "in an exclusive rule, Fridays are left out instead. Example: Monthly with "
+        "Friday ticked and position -1 gives the last Friday of each month.",
+    )
+    sa = fields.Boolean(
+        "Saturday",
+        help="When Use Days of Week is on, tick this to let the rule fall on "
+        "Saturdays; in an exclusive rule, Saturdays are left out instead. Example: an "
+        "exclusive Daily rule with Saturday and Sunday ticked drops orders that would "
+        "fall in the weekend.",
+    )
+    su = fields.Boolean(
+        "Sunday",
+        help="When Use Days of Week is on, tick this to let the rule fall on Sundays; "
+        "in an exclusive rule, Sundays are left out instead. Example: an exclusive "
+        "Daily rule with Saturday and Sunday ticked drops orders that would fall in "
+        "the weekend.",
+    )
 
     use_bymonth = fields.Boolean(
         string="Use Months",
-        help="Use Bymonth. Toggle that enables the related behaviour.",
+        help="Limit this rule to the months ticked below; dates in other months are "
+        "skipped. In an exclusive rule the ticked months are left out instead. "
+        "Example: a Weekly rule with April to September ticked plans outdoor work in "
+        "those months only.",
     )
-    jan = fields.Boolean("January", help="Jan.")
-    feb = fields.Boolean("February", help="Feb.")
-    mar = fields.Boolean("March", help="Mar.")
-    apr = fields.Boolean("April", help="Apr.")
-    may = fields.Boolean(help="May.")
-    jun = fields.Boolean("June", help="Jun.")
-    jul = fields.Boolean("July", help="Jul.")
-    aug = fields.Boolean("August", help="Aug.")
-    sep = fields.Boolean("September", help="Sep.")
-    oct = fields.Boolean("October", help="Oct.")
-    nov = fields.Boolean("November", help="Nov.")
-    dec = fields.Boolean("December", help="Dec.")
+    jan = fields.Boolean(
+        "January",
+        help="When Use Months is on, tick this to let the rule fall in January; "
+        "unticked months are skipped, and in an exclusive rule the ticked months are "
+        "left out instead. Example: an exclusive Daily rule with only January ticked "
+        "pauses visits in January.",
+    )
+    feb = fields.Boolean(
+        "February",
+        help="When Use Months is on, tick this to let the rule fall in February; "
+        "unticked months are skipped, and in an exclusive rule the ticked months are "
+        "left out instead. Example: Yearly with only February ticked gives one visit "
+        "each February.",
+    )
+    mar = fields.Boolean(
+        "March",
+        help="When Use Months is on, tick this to let the rule fall in March; "
+        "unticked months are skipped, and in an exclusive rule the ticked months are "
+        "left out instead. Example: Yearly with only March ticked plans the annual "
+        "boiler service each March.",
+    )
+    apr = fields.Boolean(
+        "April",
+        help="When Use Months is on, tick this to let the rule fall in April; "
+        "unticked months are skipped, and in an exclusive rule the ticked months are "
+        "left out instead. Example: Weekly with April to September ticked plans "
+        "outdoor work in those months only.",
+    )
+    may = fields.Boolean(
+        help="When Use Months is on, tick this to let the rule fall in May; unticked "
+        "months are skipped, and in an exclusive rule the ticked months are left out "
+        "instead. Example: Yearly with May and November ticked gives two visits a "
+        "year."
+    )
+    jun = fields.Boolean(
+        "June",
+        help="When Use Months is on, tick this to let the rule fall in June; unticked "
+        "months are skipped, and in an exclusive rule the ticked months are left out "
+        "instead. Example: Weekly with April to September ticked plans outdoor work "
+        "in those months only.",
+    )
+    jul = fields.Boolean(
+        "July",
+        help="When Use Months is on, tick this to let the rule fall in July; unticked "
+        "months are skipped, and in an exclusive rule the ticked months are left out "
+        "instead. Example: an exclusive Daily rule with July and August ticked pauses "
+        "visits during the summer shutdown.",
+    )
+    aug = fields.Boolean(
+        "August",
+        help="When Use Months is on, tick this to let the rule fall in August; "
+        "unticked months are skipped, and in an exclusive rule the ticked months are "
+        "left out instead. Example: an exclusive Daily rule with July and August "
+        "ticked pauses visits during the summer shutdown.",
+    )
+    sep = fields.Boolean(
+        "September",
+        help="When Use Months is on, tick this to let the rule fall in September; "
+        "unticked months are skipped, and in an exclusive rule the ticked months are "
+        "left out instead. Example: Yearly with only September ticked plans a heating "
+        "check before winter.",
+    )
+    oct = fields.Boolean(
+        "October",
+        help="When Use Months is on, tick this to let the rule fall in October; "
+        "unticked months are skipped, and in an exclusive rule the ticked months are "
+        "left out instead. Example: Yearly with only October ticked plans a heating "
+        "check before winter.",
+    )
+    nov = fields.Boolean(
+        "November",
+        help="When Use Months is on, tick this to let the rule fall in November; "
+        "unticked months are skipped, and in an exclusive rule the ticked months are "
+        "left out instead. Example: Yearly with May and November ticked gives two "
+        "visits a year.",
+    )
+    dec = fields.Boolean(
+        "December",
+        help="When Use Months is on, tick this to let the rule fall in December; "
+        "unticked months are skipped, and in an exclusive rule the ticked months are "
+        "left out instead. Example: an exclusive Daily rule with only December ticked "
+        "pauses visits in December.",
+    )
 
     use_setpos = fields.Boolean(
         string="Use Position",
-        help="Use Setpos. Toggle that enables the related behaviour.",
+        help="Keep only one occurrence per period instead of all, chosen with By "
+        "Position. Example: Monthly with Monday to Friday ticked and position -1 "
+        "gives the last working day of each month; position 1 gives the first.",
     )
     set_pos = fields.Integer(
         string="By Position",

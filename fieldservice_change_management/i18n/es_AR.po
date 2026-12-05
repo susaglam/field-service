@@ -52,6 +52,14 @@ msgid "Activity Type Icon"
 msgstr "Icono de Tipo de Actividad"
 
 #. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_fsm_location__change_log_ids
+msgid ""
+"All change logs recorded for this location. They are printed in the "
+"location's Change Logs report; on screen, open them with the Change Logs "
+"button."
+msgstr ""
+
+#. module: fieldservice_change_management
 #: model_terms:ir.ui.view,arch_db:fieldservice_change_management.change_log_view_search
 msgid "Archived"
 msgstr "Archivado"
@@ -202,6 +210,38 @@ msgid "Engineering tag"
 msgstr "Etiqueta de ingeniería"
 
 #. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__description
+msgid ""
+"Explains what this stage means, so everyone moves change logs to it at the "
+"same point. Example: Active means the change is live at the location. Shown "
+"in the stage configuration only, not on the change log."
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_impact__description
+msgid ""
+"Explains when to choose this impact level, so everyone rates changes the "
+"same way. Example for High: the customer cannot use the bathroom while the "
+"work is done. Not shown on the change log itself."
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_tag__description
+msgid ""
+"Explains when to use this tag, so the team tags changes consistently. "
+"Example for Warranty: the change was done free of charge under warranty. "
+"Shown in the tag configuration only."
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_type__description
+msgid ""
+"Explains which changes belong to this type, so everyone picks the same one. "
+"Example for Installation: new equipment placed, such as low-temperature "
+"radiators. Shown in the type configuration only."
+msgstr ""
+
+#. module: fieldservice_change_management
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log__location_id
 msgid "FSM Location"
 msgstr "Ubicación del FSM"
@@ -217,6 +257,14 @@ msgid "Folded"
 msgstr "Plegado"
 
 #. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__fold
+msgid ""
+"Folded stages are not shown as a step in the status bar of a change log but "
+"in the dropdown at its end, unless the log is in that stage. Use it for "
+"stages you rarely pick, e.g. Cancelled."
+msgstr ""
+
+#. module: fieldservice_change_management
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log__message_follower_ids
 msgid "Followers"
 msgstr "Seguidores"
@@ -227,9 +275,25 @@ msgid "Followers (Partners)"
 msgstr "Seguidores (Socios)"
 
 #. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__tag_ids
+msgid ""
+"Free labels to group and find change logs, e.g. Plumbing, Electrical or "
+"Warranty. Only existing tags can be picked here; create them under Change "
+"Logs, Configuration, Tags."
+msgstr ""
+
+#. module: fieldservice_change_management
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log__has_message
 msgid "Has Message"
 msgstr "Tiene un Mensaje"
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__impact_id
+msgid ""
+"How much the change affects the location or the customer, e.g. Low, Medium "
+"or High (shipped as examples). Required. Use it to group or filter the "
+"change history; levels are kept under Change Logs, Configuration, Impacts."
+msgstr ""
 
 #. module: fieldservice_change_management
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log__id
@@ -323,6 +387,14 @@ msgid "Manager"
 msgstr "Gerente"
 
 #. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__is_close
+msgid ""
+"Marks a stage that means the change is finished, for example Implemented. "
+"For your own filters and reports only: nothing in this module acts on it "
+"automatically."
+msgstr ""
+
+#. module: fieldservice_change_management
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log__message_has_error
 msgid "Message Delivery error"
 msgstr "Error de Mensaje de Entrega"
@@ -388,6 +460,30 @@ msgid "Number of messages with delivery error"
 msgstr "Número de mensajes con error de entrega"
 
 #. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_impact__log_impact_sequence
+msgid ""
+"Position of this impact level in the Impacts list and in the Impact dropdown"
+" of a change log; lower numbers come first. Change it by dragging the handle"
+" in the Impacts list."
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__stage_sequence
+msgid ""
+"Position of this stage in the status bar of a change log and in the Stages "
+"list; lower numbers come first. Change it by dragging the handle in the "
+"Stages list."
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_type__log_type_sequence
+msgid ""
+"Position of this type in the Types list and in the Type dropdown of a change"
+" log; lower numbers come first. Change it by dragging the handle in the "
+"Types list."
+msgstr ""
+
+#. module: fieldservice_change_management
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log__activity_user_id
 msgid "Responsible User"
 msgstr "Usuario Responsable"
@@ -440,6 +536,22 @@ msgid "Tags"
 msgstr "Etiquetas"
 
 #. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__user_id
+msgid ""
+"The person who made the change or is responsible for it; defaults to you. "
+"Changes to this field are tracked in the chatter, and the My Change Logs "
+"filter shows the entries where you are set here."
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__location_id
+msgid ""
+"The service location where the change was made, e.g. the customer's house "
+"where the radiators were replaced. Required on the form. The location's "
+"Change Logs button and its Change Logs PDF list every entry linked here."
+msgstr ""
+
+#. module: fieldservice_change_management
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log__name
 #: model_terms:ir.ui.view,arch_db:fieldservice_change_management.report_change_log_document
 #: model_terms:ir.ui.view,arch_db:fieldservice_change_management.report_location_change_log_document
@@ -479,6 +591,30 @@ msgstr "Usuario (Sólo Lectura)"
 #: model:ir.module.category,description:fieldservice_change_management.module_change_log_category
 msgid "User access level for Change Logs"
 msgstr "Nivel de acceso del usuario para los Registros de Cambios"
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__type_id
+msgid ""
+"What kind of change this is, e.g. Installation, Configuration or Repair. "
+"Required. Types are kept under Change Logs, Configuration, Types, and the "
+"type is printed in the Change Logs report."
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__description
+msgid ""
+"What was changed and why, in enough detail for the next technician at this "
+"location. Example: Replaced the leaking shower mixer cartridge in the "
+"upstairs bathroom. Required; printed in the Change Logs report."
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__implemented_on
+msgid ""
+"When the change was actually carried out at the location; defaults to the "
+"moment you create the entry. The change history is sorted on this date, "
+"newest first, and the report prints it as Changed On."
+msgstr ""
 
 #. module: fieldservice_change_management
 #: model:ir.actions.act_window,name:fieldservice_change_management.change_log_tag_action
@@ -653,20 +789,6 @@ msgid "Activity Plans"
 msgstr ""
 
 #. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_fsm_location__change_log_ids
-msgid "Change Log Ids. Many-to-many / one-to-many relation collection."
-msgstr ""
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__description
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_impact__description
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__description
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_tag__description
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_type__description
-msgid "Description."
-msgstr ""
-
-#. module: fieldservice_change_management
 #: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_action
 msgid ""
 "Examples:\n"
@@ -684,44 +806,9 @@ msgid "Field Service - Location Change Journal"
 msgstr ""
 
 #. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__fold
-msgid "Fold."
-msgstr ""
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__impact_id
-msgid "Impact Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__implemented_on
-msgid "Implemented On."
-msgstr ""
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__is_close
-msgid "Is Close. Boolean flag — true when the condition holds."
-msgstr ""
-
-#. module: fieldservice_change_management
 #: model:ir.actions.act_window,name:fieldservice_change_management.change_log_action
 #: model:ir.ui.menu,name:fieldservice_change_management.change_log_menu
 msgid "Location Change History"
-msgstr ""
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__location_id
-msgid "Location Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_impact__log_impact_sequence
-msgid "Log Impact Sequence."
-msgstr ""
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_type__log_type_sequence
-msgid "Log Type Sequence."
 msgstr ""
 
 #. module: fieldservice_change_management
@@ -740,25 +827,10 @@ msgid "Number of messages requiring action"
 msgstr ""
 
 #. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__stage_sequence
-msgid "Stage Sequence."
-msgstr ""
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__tag_ids
-msgid "Tag Ids. Many-to-many / one-to-many relation collection."
-msgstr ""
-
-#. module: fieldservice_change_management
 #: model:ir.module.module,summary:base.module_fieldservice_change_management
 msgid ""
 "Track structural and configuration changes at Field Service locations over "
 "time. Site change journal / audit trail."
-msgstr ""
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__type_id
-msgid "Type Id. Linked record reference."
 msgstr ""
 
 #. module: fieldservice_change_management
@@ -768,9 +840,4 @@ msgid ""
 "                HVAC, or configuration changes at your service locations.\n"
 "                Each entry has a stage (Draft → In Progress → Implemented),\n"
 "                an impact level, a type, and a free-text description."
-msgstr ""
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__user_id
-msgid "User Id. Linked record reference."
 msgstr ""

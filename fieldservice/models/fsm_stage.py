@@ -43,7 +43,12 @@ class FSMStage(models.Model):
     custom_color = fields.Char(
         "Color Code", default="#FFFFFF", help="Use Hex Code only Ex:-#FFFFFF"
     )
-    description = fields.Text(translate=True, help="Description.")
+    description = fields.Text(
+        translate=True,
+        help="Explains what this stage means, shown as a tooltip on the stage column "
+        "header in the work order kanban. Example: materials ordered, waiting for "
+        "delivery before the fitter is scheduled.",
+    )
     stage_type = fields.Selection(
         [
             ("order", "Order"),
@@ -63,7 +68,10 @@ class FSMStage(models.Model):
         "res.company",
         string="Company",
         default=lambda self: self.env.user.company_id.id,
-        help="Company Id. Linked record reference.",
+        help="Company that uses this stage. Leave it empty to share the stage with "
+        "all companies; users only see stages of their own companies and stages "
+        "without a company. New work orders only start in a default stage of the "
+        "current company or one without company.",
     )
     team_ids = fields.Many2many(
         "fsm.team",
@@ -72,7 +80,9 @@ class FSMStage(models.Model):
         "team_id",
         string="Teams",
         default=lambda self: self._default_team_ids(),
-        help="Team Ids. Many-to-many / one-to-many relation collection.",
+        help="Teams that use this work order stage. An order's stage bar offers only "
+        "stages of its own team plus stages without a team, and a team's order kanban "
+        "shows these stages as columns. Leave empty to use the stage for every team.",
     )
 
     def get_color_information(self):

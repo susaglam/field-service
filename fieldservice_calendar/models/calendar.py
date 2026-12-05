@@ -11,7 +11,9 @@ class Meeting(models.Model):
         string="Order id",
         comodel_name="fsm.order",
         inverse_name="calendar_event_id",
-        help="Fsm Order Id. Linked record reference.",
+        help="Technical: the field service order this event was created for; moving "
+        "the event or changing its attendees updates that order's scheduled start, "
+        "duration and assigned worker.",
     )
 
     def _update_fsm_order_date(self):

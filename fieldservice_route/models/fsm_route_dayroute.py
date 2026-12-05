@@ -25,14 +25,23 @@ class FSMRouteDayRoute(models.Model):
     route_id = fields.Many2one(
         comodel_name="fsm.route",
         string="Route",
-        help="Route Id. Linked record reference.",
+        help="Route driven on this day. Its worker becomes the day route's person, "
+        "its weekdays decide which dates are allowed and its Maximum Orders caps how "
+        "many orders fit. Only orders at locations on this route can be added.",
     )
-    date = fields.Date(required=True, help="Date.")
+    date = fields.Date(
+        required=True,
+        help="Day on which this route is driven; it must fall on one of the route's "
+        "weekdays. Orders of the same worker scheduled to start on this date join "
+        "this day route, and the planned start is set to 08:00 on this day.",
+    )
     team_id = fields.Many2one(
         comodel_name="fsm.team",
         string="Team",
         default=lambda self: self._default_team_id(),
-        help="Team Id. Linked record reference.",
+        help="Field service team this day route belongs to, for grouping and "
+        "filtering. A new day route takes the first team of your company by sequence; "
+        "without any team, a day route cannot be created.",
     )
     stage_id = fields.Many2one(
         comodel_name="fsm.stage",
@@ -41,14 +50,26 @@ class FSMRouteDayRoute(models.Model):
         index=True,
         copy=False,
         default=lambda self: self._default_stage_id(),
-        help="Stage Id. Linked record reference.",
+        help="Progress of the day route, chosen from stages of type Route (by default "
+        "New and Closed); new day routes start in the default route stage. With route "
+        "accounting installed, moving it to a closed stage books any cash shortfall "
+        "of the day to the worker.",
     )
-    longitude = fields.Float(help="Longitude.")
-    latitude = fields.Float(help="Latitude.")
+    longitude = fields.Float(
+        help="East-west coordinate of the day route's position, in decimal degrees "
+        "(Utrecht is about 5.12). Entered by hand for reference: no module in this "
+        "installation fills it in or uses it."
+    )
+    latitude = fields.Float(
+        help="North-south coordinate of the day route's position, in decimal degrees "
+        "(Utrecht is about 52.09). Entered by hand for reference: no module in this "
+        "installation fills it in or uses it."
+    )
     last_location_id = fields.Many2one(
         comodel_name="fsm.location",
         string="Last Location",
-        help="Last Location Id. Linked record reference.",
+        help="Location the worker visited last on this day route, for following the "
+        "day. Filled in by hand: Odoo does not update it when orders are completed.",
     )
     date_start_planned = fields.Datetime(
         string="Planned Start Time",
@@ -59,26 +80,38 @@ class FSMRouteDayRoute(models.Model):
     start_location_id = fields.Many2one(
         comodel_name="fsm.location",
         string="Start Location",
-        help="Start Location Id. Linked record reference.",
+        help="Where this day route begins, e.g. your warehouse or the fitter's home. "
+        "For reference when planning: Odoo does not use it to sort the stops or "
+        "calculate travel time.",
     )
     end_location_id = fields.Many2one(
         comodel_name="fsm.location",
         string="End Location",
-        help="End Location Id. Linked record reference.",
+        help="Where this day route ends, e.g. back at the warehouse. For reference "
+        "when planning: Odoo does not use it to sort the stops or calculate travel "
+        "time.",
     )
     work_time = fields.Float(
-        string="Time before overtime (in hours)", default=8.0, help="Work Time."
+        string="Time before overtime (in hours)",
+        default=8.0,
+        help="Normal working hours on this day route before overtime starts, e.g. 8 "
+        "for a regular day. For reference only: Odoo does not add up the orders' "
+        "durations or warn when they exceed it.",
     )
     max_allow_time = fields.Float(
         string="Maximal Allowable Time (in hours)",
         default=10.0,
-        help="Max Allow Time. Upper-bound constraint.",
+        help="Most hours this day route may take, overtime included, e.g. 10. For "
+        "reference only: Odoo does not check the orders against it.",
     )
     order_ids = fields.One2many(
         comodel_name="fsm.order",
         inverse_name="dayroute_id",
         string="Orders",
-        help="Order Ids. Many-to-many / one-to-many relation collection.",
+        help="Orders driven on this day route. Orders join automatically when they "
+        "have the same worker and date; you can also add orders at locations on this "
+        "route that are not on another day route yet. Their number may not exceed the "
+        "route's Maximum Orders.",
     )
     order_count = fields.Integer(
         compute="_compute_order_count", string="Number of Orders", store=True

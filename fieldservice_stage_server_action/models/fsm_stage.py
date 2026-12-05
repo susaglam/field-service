@@ -10,5 +10,8 @@ class FSMStage(models.Model):
     action_id = fields.Many2one(
         "ir.actions.server",
         string="Server Action",
-        help="Action Id. Linked record reference.",
+        help="Server action that runs automatically each time an order enters this "
+        "stage, or is created in it, with that order as the record. Example: an "
+        "action that emails the customer when the order reaches Completed. Only order "
+        "stages trigger it; leave empty for no automation.",
     )

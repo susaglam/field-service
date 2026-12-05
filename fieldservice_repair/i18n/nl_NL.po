@@ -86,6 +86,28 @@ msgid "Repair Orders Count"
 msgstr "Aantal reparatieorders"
 
 #. module: fieldservice_repair
+#: model:ir.model.fields,help:fieldservice_repair.field_fsm_order__repair_ids
+msgid ""
+"Repair orders created automatically for this work order when its type is a "
+"Repair type: one per equipment on the order, each needing a Current "
+"Inventory Location. Switching the order to a non-repair type cancels them. "
+"Open them with the Repair Orders button."
+msgstr ""
+"Reparatieorders die automatisch voor deze werkbon worden aangemaakt als het "
+"type een reparatietype is: één per apparaat op de werkbon, elk met een "
+"Huidige voorraadlocatie. Zet u de werkbon op een ander type, dan worden ze "
+"geannuleerd. Open ze met de knop Reparatieorders."
+
+#. module: fieldservice_repair
+#: model:ir.model.fields,help:fieldservice_repair.field_repair_order__fsm_order_id
+msgid ""
+"Technical: the work order that created this repair order. The Repair Orders "
+"button and list on the work order are based on it."
+msgstr ""
+"Technisch: de werkbon die deze reparatieorder heeft aangemaakt. De knop en "
+"lijst Reparatieorders op de werkbon zijn hierop gebaseerd."
+
+#. module: fieldservice_repair
 #. odoo-python
 #: code:addons/fieldservice_repair/models/fsm_order.py:0
 msgid "The repair orders will be cancelled."
@@ -256,21 +278,6 @@ msgid "Field Service - Repair"
 msgstr "Buitendienst - Reparatie"
 
 #. module: fieldservice_repair
-#: model:ir.model.fields,help:fieldservice_repair.field_repair_order__fsm_order_id
-msgid "Fsm Order Id. Linked record reference."
-msgstr "Gekoppeld record: werkbon."
-
-#. module: fieldservice_repair
 #: model:ir.module.module,summary:base.module_fieldservice_repair
 msgid "Integrate Field Service orders with MRP repair orders"
 msgstr "Koppel werkbonnen aan reparatieorders"
-
-#. module: fieldservice_repair
-#: model:ir.model.fields,help:fieldservice_repair.field_fsm_order_type__internal_type
-msgid "Internal Type."
-msgstr "Intern type."
-
-#. module: fieldservice_repair
-#: model:ir.model.fields,help:fieldservice_repair.field_fsm_order__repair_ids
-msgid "Repair Ids. Many-to-many / one-to-many relation collection."
-msgstr "Gekoppelde records: reparatieorders."

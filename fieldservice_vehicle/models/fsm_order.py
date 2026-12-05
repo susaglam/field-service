@@ -14,7 +14,9 @@ class FSMOrder(models.Model):
         "fsm.vehicle",
         string="Vehicle",
         default=lambda self: self._get_default_vehicle(),
-        help="Vehicle Id. Linked record reference.",
+        help="Vehicle used for this order. When you pick the assigned worker on the "
+        "form, it is filled with that worker's default vehicle (or emptied if the "
+        "worker has none); you can still change it afterwards.",
     )
 
     @api.model_create_multi

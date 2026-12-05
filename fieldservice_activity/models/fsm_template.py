@@ -11,5 +11,8 @@ class FSMTemplate(models.Model):
         "fsm.activity",
         "fsm_template_id",
         "Activities",
-        help="Temp Activity Ids. Many-to-many / one-to-many relation collection.",
+        help="Checklist of steps for every work order made from this template, e.g. "
+        "measure the room, check the water pressure, photograph the old installation. "
+        "Choosing the template on an order copies these steps to its Activities tab "
+        "and replaces the ones already there.",
     )

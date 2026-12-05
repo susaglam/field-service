@@ -57,6 +57,17 @@ msgid "Activity Type Icon"
 msgstr "Activiteit-type-icoon"
 
 #. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_fsm_location__change_log_ids
+msgid ""
+"All change logs recorded for this location. They are printed in the "
+"location's Change Logs report; on screen, open them with the Change Logs "
+"button."
+msgstr ""
+"Alle wijzigingslogs die voor deze locatie zijn vastgelegd. Ze worden "
+"afgedrukt in het rapport Wijzigingslogs van de locatie; op het scherm opent "
+"u ze met de knop Wijzigingslogs."
+
+#. module: fieldservice_change_management
 #: model_terms:ir.ui.view,arch_db:fieldservice_change_management.change_log_view_search
 msgid "Archived"
 msgstr "Gearchiveerd"
@@ -132,6 +143,86 @@ msgstr "Wijzigingslogs"
 #: model_terms:ir.ui.view,arch_db:fieldservice_change_management.report_location_change_log_document
 msgid "Change Logs for"
 msgstr "Wijzigingslogs voor"
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__description
+msgid ""
+"Explains what this stage means, so everyone moves change logs to it at the "
+"same point. Example: Active means the change is live at the location. Shown "
+"in the stage configuration only, not on the change log."
+msgstr ""
+"Legt uit wat deze fase betekent, zodat iedereen wijzigingslogs op hetzelfde "
+"moment naar deze fase zet. Voorbeeld: Active betekent dat de wijziging op de"
+" locatie in gebruik is. Alleen zichtbaar in de configuratie van de fases, "
+"niet op de wijzigingslog."
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_impact__description
+msgid ""
+"Explains when to choose this impact level, so everyone rates changes the "
+"same way. Example for High: the customer cannot use the bathroom while the "
+"work is done. Not shown on the change log itself."
+msgstr ""
+"Legt uit wanneer u dit impactniveau kiest, zodat iedereen wijzigingen op "
+"dezelfde manier inschat. Voorbeeld bij High: de klant kan de badkamer niet "
+"gebruiken zolang het werk duurt. Wordt niet op de wijzigingslog zelf "
+"getoond."
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_tag__description
+msgid ""
+"Explains when to use this tag, so the team tags changes consistently. "
+"Example for Warranty: the change was done free of charge under warranty. "
+"Shown in the tag configuration only."
+msgstr ""
+"Legt uit wanneer u deze tag gebruikt, zodat het team wijzigingen op dezelfde"
+" manier labelt. Voorbeeld bij Garantie: de wijziging is kosteloos onder "
+"garantie uitgevoerd. Alleen zichtbaar in de configuratie van de tags."
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_type__description
+msgid ""
+"Explains which changes belong to this type, so everyone picks the same one. "
+"Example for Installation: new equipment placed, such as low-temperature "
+"radiators. Shown in the type configuration only."
+msgstr ""
+"Legt uit welke wijzigingen onder dit type vallen, zodat iedereen hetzelfde "
+"type kiest. Voorbeeld bij Installatie: nieuwe apparatuur geplaatst, zoals "
+"lagetemperatuurradiatoren. Alleen zichtbaar in de configuratie van de types."
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__fold
+msgid ""
+"Folded stages are not shown as a step in the status bar of a change log but "
+"in the dropdown at its end, unless the log is in that stage. Use it for "
+"stages you rarely pick, e.g. Cancelled."
+msgstr ""
+"Ingevouwen fases staan niet als stap in de statusbalk van een wijzigingslog "
+"maar in het uitklapmenu aan het einde ervan, behalve als de log in die fase "
+"staat. Gebruik het voor fases die u zelden kiest, bijvoorbeeld Geannuleerd."
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__tag_ids
+msgid ""
+"Free labels to group and find change logs, e.g. Plumbing, Electrical or "
+"Warranty. Only existing tags can be picked here; create them under Change "
+"Logs, Configuration, Tags."
+msgstr ""
+"Vrije labels om wijzigingslogs te groeperen en terug te vinden, bijvoorbeeld"
+" Sanitair, Elektra of Garantie. Hier kunt u alleen bestaande tags kiezen; "
+"maak ze aan onder Wijzigingslogs, Configuratie, Tags."
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__impact_id
+msgid ""
+"How much the change affects the location or the customer, e.g. Low, Medium "
+"or High (shipped as examples). Required. Use it to group or filter the "
+"change history; levels are kept under Change Logs, Configuration, Impacts."
+msgstr ""
+"Hoeveel invloed de wijziging heeft op de locatie of de klant, bijvoorbeeld "
+"Low, Medium of High (meegeleverd als voorbeeld). Verplicht. Gebruik het om "
+"de wijzigingsgeschiedenis te groeperen of te filteren; de niveaus beheert u "
+"onder Wijzigingslogs, Configuratie, Impacts."
 
 #. module: fieldservice_change_management
 #: model:ir.actions.act_window,name:fieldservice_change_management.change_log_action
@@ -339,6 +430,17 @@ msgid "Manager"
 msgstr "Manager"
 
 #. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__is_close
+msgid ""
+"Marks a stage that means the change is finished, for example Implemented. "
+"For your own filters and reports only: nothing in this module acts on it "
+"automatically."
+msgstr ""
+"Markeert een fase die betekent dat de wijziging is afgerond, bijvoorbeeld "
+"Doorgevoerd. Alleen voor uw eigen filters en rapportages: deze module doet "
+"er automatisch niets mee."
+
+#. module: fieldservice_change_management
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log__message_has_error
 msgid "Message Delivery error"
 msgstr "Bezorgfout bericht"
@@ -409,6 +511,39 @@ msgid "Number of messages with delivery error"
 msgstr "Aantal berichten met bezorgfout"
 
 #. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_impact__log_impact_sequence
+msgid ""
+"Position of this impact level in the Impacts list and in the Impact dropdown"
+" of a change log; lower numbers come first. Change it by dragging the handle"
+" in the Impacts list."
+msgstr ""
+"Positie van dit impactniveau in de lijst Impacts en in de keuzelijst Impact "
+"van een wijzigingslog; lagere nummers komen eerst. Wijzig het door de greep "
+"in de lijst Impacts te verslepen."
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__stage_sequence
+msgid ""
+"Position of this stage in the status bar of a change log and in the Stages "
+"list; lower numbers come first. Change it by dragging the handle in the "
+"Stages list."
+msgstr ""
+"Positie van deze fase in de statusbalk van een wijzigingslog en in de lijst "
+"Fases; lagere nummers komen eerst. Wijzig het door de greep in de lijst "
+"Fases te verslepen."
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_type__log_type_sequence
+msgid ""
+"Position of this type in the Types list and in the Type dropdown of a change"
+" log; lower numbers come first. Change it by dragging the handle in the "
+"Types list."
+msgstr ""
+"Positie van dit type in de lijst Types en in de keuzelijst Type van een "
+"wijzigingslog; lagere nummers komen eerst. Wijzig het door de greep in de "
+"lijst Types te verslepen."
+
+#. module: fieldservice_change_management
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log__activity_user_id
 msgid "Responsible User"
 msgstr "Verantwoordelijke gebruiker"
@@ -461,6 +596,29 @@ msgid "Tags"
 msgstr "Tags"
 
 #. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__user_id
+msgid ""
+"The person who made the change or is responsible for it; defaults to you. "
+"Changes to this field are tracked in the chatter, and the My Change Logs "
+"filter shows the entries where you are set here."
+msgstr ""
+"De persoon die de wijziging heeft uitgevoerd of ervoor verantwoordelijk is; "
+"standaard uzelf. Wijzigingen in dit veld worden in de chatter bijgehouden, "
+"en het filter Mijn wijzigingslogs toont de regels waar u hier staat."
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__location_id
+msgid ""
+"The service location where the change was made, e.g. the customer's house "
+"where the radiators were replaced. Required on the form. The location's "
+"Change Logs button and its Change Logs PDF list every entry linked here."
+msgstr ""
+"De locatie waar de wijziging is uitgevoerd, bijvoorbeeld de woning van de "
+"klant waar de radiatoren zijn vervangen. Verplicht op het formulier. De knop"
+" Wijzigingslogs op de locatie en het pdf-rapport Wijzigingslogs tonen alle "
+"hier gekoppelde regels."
+
+#. module: fieldservice_change_management
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log__name
 #: model_terms:ir.ui.view,arch_db:fieldservice_change_management.report_change_log_document
 #: model_terms:ir.ui.view,arch_db:fieldservice_change_management.report_location_change_log_document
@@ -500,6 +658,41 @@ msgstr "Gebruiker (alleen lezen)"
 #: model:ir.module.category,description:fieldservice_change_management.module_change_log_category
 msgid "User access level for Change Logs"
 msgstr "Gebruikerstoegangsniveau voor wijzigingslogs"
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__type_id
+msgid ""
+"What kind of change this is, e.g. Installation, Configuration or Repair. "
+"Required. Types are kept under Change Logs, Configuration, Types, and the "
+"type is printed in the Change Logs report."
+msgstr ""
+"Wat voor soort wijziging dit is, bijvoorbeeld Installatie, Configuratie of "
+"Reparatie. Verplicht. De types beheert u onder Wijzigingslogs, Configuratie,"
+" Types; het type wordt afgedrukt in het rapport Wijzigingslogs."
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__description
+msgid ""
+"What was changed and why, in enough detail for the next technician at this "
+"location. Example: Replaced the leaking shower mixer cartridge in the "
+"upstairs bathroom. Required; printed in the Change Logs report."
+msgstr ""
+"Wat er is gewijzigd en waarom, zo concreet dat de volgende monteur op deze "
+"locatie het begrijpt. Voorbeeld: lekkende cartouche van de douchemengkraan "
+"in de badkamer boven vervangen. Verplicht; wordt afgedrukt in het rapport "
+"Wijzigingslogs."
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__implemented_on
+msgid ""
+"When the change was actually carried out at the location; defaults to the "
+"moment you create the entry. The change history is sorted on this date, "
+"newest first, and the report prints it as Changed On."
+msgstr ""
+"Wanneer de wijziging daadwerkelijk op de locatie is uitgevoerd; standaard "
+"het moment waarop u de regel aanmaakt. De wijzigingsgeschiedenis wordt op "
+"deze datum gesorteerd, nieuwste eerst, en het rapport toont hem als "
+"Gewijzigd op."
 
 #. module: fieldservice_change_management
 #: model:ir.actions.act_window,name:fieldservice_change_management.change_log_tag_action
@@ -664,20 +857,6 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_fsm_location__change_log_ids
-msgid "Change Log Ids. Many-to-many / one-to-many relation collection."
-msgstr "Gekoppelde records: wijzigingslogs."
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__description
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_impact__description
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__description
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_tag__description
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_type__description
-msgid "Description."
-msgstr "Omschrijving."
-
-#. module: fieldservice_change_management
 #: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_action
 msgid ""
 "Examples:\n"
@@ -702,54 +881,9 @@ msgid "Field Service - Location Change Journal"
 msgstr "Buitendienst - Wijzigingsjournaal locaties"
 
 #. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__fold
-msgid "Fold."
-msgstr "Ingeklapt."
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__impact_id
-msgid "Impact Id. Linked record reference."
-msgstr "Gekoppeld record: impact."
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__implemented_on
-msgid "Implemented On."
-msgstr "Doorgevoerd op."
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__is_close
-msgid "Is Close. Boolean flag — true when the condition holds."
-msgstr "Is afsluitend: aangevinkt als de voorwaarde geldt."
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__location_id
-msgid "Location Id. Linked record reference."
-msgstr "Gekoppeld record: locatie."
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_impact__log_impact_sequence
-msgid "Log Impact Sequence."
-msgstr "Volgorde van de impact."
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_type__log_type_sequence
-msgid "Log Type Sequence."
-msgstr "Volgorde van het logtype."
-
-#. module: fieldservice_change_management
 #: model:ir.model.fields,help:fieldservice_change_management.field_change_log__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "Material Symbols-pictogram, bijv. checklist"
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log_stage__stage_sequence
-msgid "Stage Sequence."
-msgstr "Volgorde van de fase."
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__tag_ids
-msgid "Tag Ids. Many-to-many / one-to-many relation collection."
-msgstr "Gekoppelde records: labels."
 
 #. module: fieldservice_change_management
 #: model:ir.model.constraint,message:fieldservice_change_management.constraint_change_log_tag_name_uniq
@@ -766,11 +900,6 @@ msgstr ""
 "tijd. Wijzigingsjournaal / audittrail per locatie."
 
 #. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__type_id
-msgid "Type Id. Linked record reference."
-msgstr "Gekoppeld record: type."
-
-#. module: fieldservice_change_management
 #: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_action
 msgid ""
 "Use this journal to track structural, electrical, plumbing,\n"
@@ -782,8 +911,3 @@ msgstr ""
 "configuratiewijzigingen op uw servicelocaties bij te houden. Elke vermelding"
 " heeft een fase (Concept → In behandeling → Geïmplementeerd), een "
 "impactniveau, een type en een vrije-tekst beschrijving."
-
-#. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__user_id
-msgid "User Id. Linked record reference."
-msgstr "Gekoppeld record: gebruiker."

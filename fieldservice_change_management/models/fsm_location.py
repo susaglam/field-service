@@ -14,7 +14,9 @@ class FSMLocation(models.Model):
         "change.log",
         "location_id",
         string="Change Logs",
-        help="Change Log Ids. Many-to-many / one-to-many relation collection.",
+        help="All change logs recorded for this location. They are printed in the "
+        "location's Change Logs report; on screen, open them with the Change Logs "
+        "button.",
     )
 
     def _compute_change_log_count(self):

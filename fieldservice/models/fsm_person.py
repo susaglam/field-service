@@ -36,7 +36,10 @@ class FSMPerson(models.Model):
     territory_ids = fields.Many2many(
         "res.territory",
         string="Territories",
-        help="Territory Ids. Many-to-many / one-to-many relation collection.",
+        help="Territories this worker covers. It is the same link as Field Service "
+        "Workers on the territory, so a change on either side shows on both. With "
+        "Auto-populate Workers on Location based on Territory on, picking a territory "
+        "on a location fills its Preferred Workers with these workers.",
     )
     active = fields.Boolean(default=True)
     active_partner = fields.Boolean(

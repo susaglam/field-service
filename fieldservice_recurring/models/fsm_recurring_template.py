@@ -11,11 +11,17 @@ class FSMRecurringTemplate(models.Model):
 
     name = fields.Char(required=True)
     active = fields.Boolean(default=True)
-    description = fields.Text(help="Description.")
+    description = fields.Text(
+        help="Default description for recurring orders made from this template. It is "
+        "copied into the recurring order when the template is chosen, and from there "
+        "into each order it generates."
+    )
     fsm_frequency_set_id = fields.Many2one(
         "fsm.frequency.set",
         "Frequency Set",
-        help="Fsm Frequency Set Id. Linked record reference.",
+        help="Default schedule for recurring orders made from this template, e.g. "
+        "every 12 months. Copied into the recurring order when the template is "
+        "chosen; it can still be changed there.",
     )
     max_orders = fields.Integer(
         string="Maximum Orders", help="Maximium number of orders that will be created"
@@ -26,5 +32,9 @@ class FSMRecurringTemplate(models.Model):
         help="This is the order template that will be recurring",
     )
     company_id = fields.Many2one(
-        "res.company", "Company", help="Company Id. Linked record reference."
+        "res.company",
+        "Company",
+        help="Company that can use this template; leave empty to share it with all "
+        "companies. When the template is chosen, its company is copied to the "
+        "recurring order, where an empty company must then be filled in.",
     )

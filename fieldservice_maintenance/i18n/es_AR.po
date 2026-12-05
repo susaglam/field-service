@@ -42,6 +42,14 @@ msgid "Field Service Order Type"
 msgstr "Tipo de Pedido de Servicio de Campo"
 
 #. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_maintenance_request__fsm_order_id
+msgid ""
+"Field service order for this request. Filled automatically when the request "
+"creates an order (the equipment is field service equipment with a location) "
+"or when a Maintenance-type order created this request. Shown only when set."
+msgstr ""
+
+#. module: fieldservice_maintenance
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__id
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_order__id
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_order_type__id
@@ -78,6 +86,15 @@ msgstr "Equipo de Mantenimiento"
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_order__request_id
 msgid "Maintenance Request"
 msgstr "Solicitud de Mantenimiento"
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_order__request_id
+msgid ""
+"Maintenance request linked to this order, shown on Maintenance-type orders. "
+"Filled automatically: a request on field service equipment creates this "
+"order, or a new Maintenance order raises a corrective request per equipment "
+"(this field holds the first; the others point back to the order)."
+msgstr ""
 
 #. module: fieldservice_maintenance
 #. odoo-python
@@ -308,18 +325,8 @@ msgid "Field Service - Maintenance"
 msgstr ""
 
 #. module: fieldservice_maintenance
-#: model:ir.model.fields,help:fieldservice_maintenance.field_maintenance_request__fsm_order_id
-msgid "Fsm Order Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_maintenance
 #: model:ir.module.module,summary:base.module_fieldservice_maintenance
 msgid "Integrate Field Service orders with maintenance requests"
-msgstr ""
-
-#. module: fieldservice_maintenance
-#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_order_type__internal_type
-msgid "Internal Type."
 msgstr ""
 
 #. module: fieldservice_maintenance
@@ -329,7 +336,6 @@ msgstr ""
 
 #. module: fieldservice_maintenance
 #: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__is_fsm_equipment
-#: model:ir.model.fields,help:fieldservice_maintenance.field_maintenance_equipment__is_fsm_equipment
 msgid "Is Fsm Equipment. Boolean flag — true when the condition holds."
 msgstr ""
 
@@ -351,11 +357,6 @@ msgstr ""
 #. module: fieldservice_maintenance
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__maintenance_count
 msgid "Maintenance Count"
-msgstr ""
-
-#. module: fieldservice_maintenance
-#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__maintenance_equipment_id
-msgid "Maintenance Equipment Id. Linked record reference."
 msgstr ""
 
 #. module: fieldservice_maintenance
@@ -400,11 +401,6 @@ msgid "Properties"
 msgstr ""
 
 #. module: fieldservice_maintenance
-#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_order__request_id
-msgid "Request Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_maintenance
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__scrap_date
 msgid "Scrap Date"
 msgstr ""
@@ -412,6 +408,23 @@ msgstr ""
 #. module: fieldservice_maintenance
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__serial_no
 msgid "Serial Number"
+msgstr ""
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_maintenance_equipment__is_fsm_equipment
+msgid ""
+"Set automatically when field service equipment is created for this "
+"equipment, cleared when that field service equipment is deleted. While set, "
+"a new maintenance request for it creates a field service order at the "
+"equipment's current location, if it has one."
+msgstr ""
+
+#. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__maintenance_equipment_id
+msgid ""
+"Technical: the Maintenance app's equipment record behind this field service "
+"equipment, created automatically with it; maintenance team, category and "
+"model are stored there."
 msgstr ""
 
 #. module: fieldservice_maintenance

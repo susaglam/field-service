@@ -73,6 +73,41 @@ msgid "Field Service Worker Skill"
 msgstr "Buitendienstmedewerkervaardigheid"
 
 #. module: fieldservice_skill
+#: model:ir.model.fields,help:fieldservice_skill.field_fsm_person_skill__person_id
+msgid ""
+"Field service worker who has this skill. A worker can have each skill only "
+"once; the Worker Skills report groups the skill lines by this worker."
+msgstr ""
+"Buitendienstmedewerker die deze vaardigheid heeft. Een medewerker kan elke "
+"vaardigheid maar één keer hebben; het rapport Medewerkervaardigheden "
+"groepeert de regels per medewerker."
+
+#. module: fieldservice_skill
+#: model:ir.model.fields,help:fieldservice_skill.field_fsm_person_skill__skill_type_id
+msgid ""
+"Group the skill belongs to, e.g. Languages or Bathroom installation. It "
+"limits what you can pick here: both the skill and its level must belong to "
+"this type, otherwise the record cannot be saved."
+msgstr ""
+"Groep waartoe de vaardigheid behoort, bijvoorbeeld Talen of "
+"Badkamerinstallatie. Bepaalt wat u hier kunt kiezen: zowel de vaardigheid "
+"als het niveau moeten bij dit type horen, anders kan het record niet worden "
+"opgeslagen."
+
+#. module: fieldservice_skill
+#: model:ir.model.fields,help:fieldservice_skill.field_fsm_person_skill__skill_level_id
+msgid ""
+"How well the worker masters this skill, chosen from the levels of the skill "
+"type, e.g. Beginner, Intermediate, Expert. Its percentage shows as the "
+"progress bar. Worker suggestions on orders check only the skill, not the "
+"level."
+msgstr ""
+"Hoe goed de medewerker deze vaardigheid beheerst, gekozen uit de niveaus van"
+" het vaardigheidstype, bijvoorbeeld Beginner, Gevorderd, Expert. Het "
+"percentage verschijnt als voortgangsbalk. Bij het voorstellen van "
+"medewerkers op werkbonnen telt alleen de vaardigheid, niet het niveau."
+
+#. module: fieldservice_skill
 #: model:ir.model.fields,field_description:fieldservice_skill.field_fsm_category__id
 #: model:ir.model.fields,field_description:fieldservice_skill.field_fsm_order__id
 #: model:ir.model.fields,field_description:fieldservice_skill.field_fsm_person__id
@@ -131,12 +166,77 @@ msgid "Skill Worker"
 msgstr "Vaardigheidsmedewerker"
 
 #. module: fieldservice_skill
+#: model:ir.model.fields,help:fieldservice_skill.field_fsm_person_skill__skill_id
+msgid ""
+"Skill the worker has, picked from the skills of the chosen skill type, e.g. "
+"Tiling under the type Bathroom installation. Orders requiring this skill can"
+" then be assigned to this worker, provided the other required skills match "
+"too."
+msgstr ""
+"Vaardigheid die de medewerker heeft, gekozen uit de vaardigheden van het "
+"gekozen vaardigheidstype, bijvoorbeeld Tegelzetten onder het type "
+"Badkamerinstallatie. Werkbonnen die deze vaardigheid vereisen, kunnen dan "
+"aan deze medewerker worden toegewezen, mits ook de andere vereiste "
+"vaardigheden kloppen."
+
+#. module: fieldservice_skill
 #: model:ir.model.fields,field_description:fieldservice_skill.field_fsm_person__skill_ids
 #: model:ir.ui.menu,name:fieldservice_skill.menu_hr_skill
 #: model_terms:ir.ui.view,arch_db:fieldservice_skill.fsm_category_form
 #: model_terms:ir.ui.view,arch_db:fieldservice_skill.fsm_person_form
 msgid "Skills"
 msgstr "Vaardigheden"
+
+#. module: fieldservice_skill
+#: model:ir.model.fields,help:fieldservice_skill.field_fsm_order__skill_ids
+msgid ""
+"Skills a worker must have to do this order. Assigned To then only offers "
+"workers who have all of them, at any level; leave empty to allow every "
+"worker. Filled from the order template, or from the categories when there is"
+" no template."
+msgstr ""
+"Vaardigheden die een medewerker moet hebben om deze werkbon uit te voeren. "
+"Toegewezen aan toont dan alleen medewerkers die ze allemaal hebben, op elk "
+"niveau; laat leeg om iedere medewerker toe te staan. Wordt ingevuld vanuit "
+"het sjabloon, of vanuit de categorieën als er geen sjabloon is."
+
+#. module: fieldservice_skill
+#: model:ir.model.fields,help:fieldservice_skill.field_fsm_category__skill_ids
+msgid ""
+"Skills a worker needs for jobs in this category. When you set categories on "
+"an order without a template, its Required Skills are replaced by the skills "
+"of those categories. Example: the category Gas boiler requires the skill Gas"
+" certificate."
+msgstr ""
+"Vaardigheden die een medewerker nodig heeft voor werk in deze categorie. "
+"Stelt u categorieën in op een werkbon zonder sjabloon, dan worden de "
+"Vereiste vaardigheden vervangen door de vaardigheden van die categorieën. "
+"Voorbeeld: de categorie Gasketel vereist de vaardigheid Gascertificaat."
+
+#. module: fieldservice_skill
+#: model:ir.model.fields,help:fieldservice_skill.field_fsm_template__skill_ids
+msgid ""
+"Skills a worker needs for orders made from this template. Choosing the "
+"template on an order copies them into its Required Skills, so Assigned To "
+"only offers qualified workers. Example: the template Boiler service requires"
+" Gas certificate."
+msgstr ""
+"Vaardigheden die een medewerker nodig heeft voor werkbonnen op basis van dit"
+" sjabloon. Kiest u het sjabloon op een werkbon, dan worden ze in de Vereiste"
+" vaardigheden overgenomen, zodat Toegewezen aan alleen geschikte medewerkers"
+" toont. Voorbeeld: het sjabloon Ketelonderhoud vereist Gascertificaat."
+
+#. module: fieldservice_skill
+#: model:ir.model.fields,help:fieldservice_skill.field_fsm_person__skill_ids
+msgid ""
+"Skills this worker has, each with a type and level, e.g. Tiling at level "
+"Expert. Orders that require skills only offer workers who have all of them, "
+"and the Worker Skills report summarises them per worker."
+msgstr ""
+"Vaardigheden van deze medewerker, elk met een type en niveau, bijvoorbeeld "
+"Tegelzetten op niveau Expert. Werkbonnen met vereiste vaardigheden tonen "
+"alleen medewerkers die ze allemaal hebben; het rapport "
+"Medewerkervaardigheden vat ze per medewerker samen."
 
 #. module: fieldservice_skill
 #. odoo-python
@@ -336,34 +436,6 @@ msgstr "Buitendienst - Vaardigheden"
 #: model:ir.module.module,summary:base.module_fieldservice_skill
 msgid "Manage your Field Service workers skills"
 msgstr "Beheer de vaardigheden van uw buitendienstmedewerkers"
-
-#. module: fieldservice_skill
-#: model:ir.model.fields,help:fieldservice_skill.field_fsm_person_skill__person_id
-msgid "Person Id. Linked record reference."
-msgstr "Medewerker. Verwijzing naar het gekoppelde record."
-
-#. module: fieldservice_skill
-#: model:ir.model.fields,help:fieldservice_skill.field_fsm_person_skill__skill_id
-msgid "Skill Id. Linked record reference."
-msgstr "Vaardigheid. Verwijzing naar het gekoppelde record."
-
-#. module: fieldservice_skill
-#: model:ir.model.fields,help:fieldservice_skill.field_fsm_category__skill_ids
-#: model:ir.model.fields,help:fieldservice_skill.field_fsm_order__skill_ids
-#: model:ir.model.fields,help:fieldservice_skill.field_fsm_person__skill_ids
-#: model:ir.model.fields,help:fieldservice_skill.field_fsm_template__skill_ids
-msgid "Skill Ids. Many-to-many / one-to-many relation collection."
-msgstr "Vaardigheden. Verzameling gekoppelde records."
-
-#. module: fieldservice_skill
-#: model:ir.model.fields,help:fieldservice_skill.field_fsm_person_skill__skill_level_id
-msgid "Skill Level Id. Linked record reference."
-msgstr "Vaardigheidsniveau. Verwijzing naar het gekoppelde record."
-
-#. module: fieldservice_skill
-#: model:ir.model.fields,help:fieldservice_skill.field_fsm_person_skill__skill_type_id
-msgid "Skill Type Id. Linked record reference."
-msgstr "Vaardigheidstype. Verwijzing naar het gekoppelde record."
 
 #. module: fieldservice_skill
 #: model:ir.model.constraint,message:fieldservice_skill.constraint_fsm_person_skill_person_skill_uniq

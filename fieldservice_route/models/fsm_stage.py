@@ -11,5 +11,4 @@ class FSMStage(models.Model):
     stage_type = fields.Selection(
         selection_add=[("route", "Route")],
         ondelete={"route": "cascade"},
-        help="Stage Type.",
     )

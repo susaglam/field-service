@@ -73,6 +73,15 @@ msgid "Sales Order Line"
 msgstr "Línea de Pedido de Ventas"
 
 #. module: fieldservice_sale
+#: model:ir.model.fields,help:fieldservice_sale.field_sale_order_line__qty_delivered_method
+msgid ""
+"Set from the product: how the line's delivered quantity is updated. Manual: "
+"typed in. Analytic: from posted expenses. Timesheets: hours on linked tasks."
+" Stock Moves: from transfers. Field Service Order: the full quantity counts "
+"as delivered once the line's field service order reaches Completed."
+msgstr ""
+
+#. module: fieldservice_sale
 #: model:ir.model.fields,field_description:fieldservice_sale.field_product_product__service_type
 #: model:ir.model.fields,field_description:fieldservice_sale.field_product_template__service_type
 msgid "Track Service"
@@ -280,17 +289,11 @@ msgid "ID"
 msgstr "ID (identificación)"
 
 #. module: fieldservice_sale
-#: model:ir.model.fields,help:fieldservice_sale.field_sale_order_line__qty_delivered_method
-msgid "Qty Delivered Method. Quantity value."
-msgstr "Método de la cantidad entregada. Valor de cantidad."
-
-#. module: fieldservice_sale
 #: model:ir.module.module,summary:base.module_fieldservice_sale
 msgid "Sell field services."
 msgstr "Vender servicios de campo."
 
 #. module: fieldservice_sale
 #: model:ir.model.fields,help:fieldservice_sale.field_product_product__service_type
-#: model:ir.model.fields,help:fieldservice_sale.field_product_template__service_type
 msgid "Service Type."
 msgstr "Tipo de servicio."

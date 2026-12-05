@@ -14,7 +14,10 @@ class FSMOrder(models.Model):
     skill_ids = fields.Many2many(
         "hr.skill",
         string="Required Skills",
-        help="Skill Ids. Many-to-many / one-to-many relation collection.",
+        help="Skills a worker must have to do this order. Assigned To then only "
+        "offers workers who have all of them, at any level; leave empty to allow "
+        "every worker. Filled from the order template, or from the categories when "
+        "there is no template.",
     )
     skill_worker_ids = fields.Many2many(
         "fsm.person",

@@ -8,10 +8,20 @@ class FSMEquipment(models.Model):
     _inherit = "fsm.equipment"
 
     product_id = fields.Many2one(
-        "product.product", string="Product", help="Product Id. Linked record reference."
+        "product.product",
+        string="Product",
+        help="The stock product this piece of equipment is, e.g. a specific boiler "
+        "model. Required on the form; it limits the Serial # choice to serials of "
+        "this product. Filled in automatically when a stock transfer creates the "
+        "equipment.",
     )
     lot_id = fields.Many2one(
-        "stock.lot", string="Serial #", help="Lot Id. Linked record reference."
+        "stock.lot",
+        string="Serial #",
+        help="The serial number of this unit in Inventory. Saving it links both ways: "
+        "Current Inventory Location shows where that serial is in stock now, and the "
+        "serial's form shows this equipment. Only serials of the chosen product can "
+        "be picked.",
     )
     current_stock_location_id = fields.Many2one(
         "stock.location",

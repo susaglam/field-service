@@ -267,21 +267,32 @@ msgid "Field Service - Stock Equipment"
 msgstr ""
 
 #. module: fieldservice_equipment_stock
-#: model:ir.model.fields,help:fieldservice_equipment_stock.field_stock_lot__fsm_equipment_id
-msgid "Fsm Equipment Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_equipment_stock
 #: model:ir.module.module,summary:base.module_fieldservice_equipment_stock
 msgid "Integrate stock operations with your field service equipments"
 msgstr ""
 
 #. module: fieldservice_equipment_stock
+#: model:ir.model.fields,help:fieldservice_equipment_stock.field_stock_lot__fsm_equipment_id
+msgid ""
+"The Field Service equipment record for this serial number, e.g. the boiler "
+"installed at a customer's location. Set automatically when an equipment gets"
+" this serial or a transfer creates the equipment; read-only here."
+msgstr ""
+
+#. module: fieldservice_equipment_stock
 #: model:ir.model.fields,help:fieldservice_equipment_stock.field_fsm_equipment__lot_id
-msgid "Lot Id. Linked record reference."
+msgid ""
+"The serial number of this unit in Inventory. Saving it links both ways: "
+"Current Inventory Location shows where that serial is in stock now, and the "
+"serial's form shows this equipment. Only serials of the chosen product can "
+"be picked."
 msgstr ""
 
 #. module: fieldservice_equipment_stock
 #: model:ir.model.fields,help:fieldservice_equipment_stock.field_fsm_equipment__product_id
-msgid "Product Id. Linked record reference."
+msgid ""
+"The stock product this piece of equipment is, e.g. a specific boiler model. "
+"Required on the form; it limits the Serial # choice to serials of this "
+"product. Filled in automatically when a stock transfer creates the "
+"equipment."
 msgstr ""

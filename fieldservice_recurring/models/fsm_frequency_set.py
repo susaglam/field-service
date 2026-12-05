@@ -17,7 +17,10 @@ class FSMFrequencySet(models.Model):
         "fsm.frequency",
         tracking=True,
         string="Frequency Rules",
-        help="Fsm Frequency Ids. Many-to-many / one-to-many relation collection.",
+        help="Rules this set combines. Dates from all normal rules are added "
+        "together, then dates matching an exclusive rule are removed. Example: a "
+        "weekly Monday rule plus an exclusive rule for July gives every Monday except "
+        "in July.",
     )
     schedule_days = fields.Integer(
         string="Days Ahead to Schedule",

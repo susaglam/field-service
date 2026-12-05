@@ -10,16 +10,26 @@ class FSMSize(models.Model):
 
     name = fields.Char(required=True)
     type_id = fields.Many2one(
-        "fsm.order.type", string="Order Type", help="Type Id. Linked record reference."
+        "fsm.order.type",
+        string="Order Type",
+        help="The order type this size applies to, e.g. Floor area for the type "
+        "Tiling. Work orders can only pick sizes of their own type, and the size "
+        "marked Is the Order Size is filled in automatically.",
     )
     parent_id = fields.Many2one(
         "fsm.size",
         string="Parent Size",
         index=True,
-        help="Parent Id. Linked record reference.",
+        help="Optional broader size this one belongs under, to keep a long list of "
+        "sizes organised, e.g. Wall tiles under Bathroom. For structure only: no "
+        "calculation uses it.",
     )
     uom_id = fields.Many2one(
-        "uom.uom", string="Unit of Measure", help="Uom Id. Linked record reference."
+        "uom.uom",
+        string="Unit of Measure",
+        help="Unit the size is measured in, e.g. m² for an area or Units for a count. "
+        "It is shown next to the quantity on the location and preset as the unit of "
+        "the Order Size on work orders.",
     )
     is_order_size = fields.Boolean(
         string="Is the Order Size?", help="The default size for orders of this type"

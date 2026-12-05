@@ -33,6 +33,17 @@ msgid "Create Project"
 msgstr "Proje Oluştur"
 
 #. module: fieldservice_project
+#: model:ir.model.fields,help:fieldservice_project.field_fsm_team__project_id
+msgid ""
+"Default project for this team's work: when you choose this team on a field "
+"service order, the order's Project is filled with it. Example: the "
+"Installation team books its orders on the project Installations 2026."
+msgstr ""
+"Bu takımın işleri için varsayılan proje: bir saha servis siparişinde bu "
+"takımı seçtiğinizde siparişin Proje alanı bununla doldurulur. Örnek: Montaj "
+"takımı siparişlerini Montajlar 2026 projesine bağlar."
+
+#. module: fieldservice_project
 #: model:ir.model.fields,field_description:fieldservice_project.field_fsm_location__display_name
 #: model:ir.model.fields,field_description:fieldservice_project.field_fsm_order__display_name
 #: model:ir.model.fields,field_description:fieldservice_project.field_fsm_team__display_name
@@ -62,6 +73,41 @@ msgid "Field Service Team"
 msgstr "Saha Servis Takımı"
 
 #. module: fieldservice_project
+#: model:ir.model.fields,help:fieldservice_project.field_project_project__fsm_location_id
+msgid ""
+"Field service location where this project's work takes place, e.g. the "
+"customer's house for a bathroom renovation. Orders created from the project "
+"or its tasks start with this location, and the location's Projects button "
+"lists the projects that point to it."
+msgstr ""
+"Bu projenin işinin yapıldığı saha servis konumu, örneğin banyo yenilemesinde"
+" müşterinin evi. Projeden ya da görevlerinden oluşturulan siparişler bu "
+"konumla açılır; konumdaki Projeler düğmesi bu konuma bağlı projeleri "
+"listeler."
+
+#. module: fieldservice_project
+#: model:ir.model.fields,help:fieldservice_project.field_project_task__fsm_order_ids
+msgid ""
+"Field service orders created for this task, i.e. orders whose Project Task "
+"is this one. Create FSM Order on this tab opens a new order with this task, "
+"its project and the project's FSM location already filled in."
+msgstr ""
+"Bu görev için oluşturulan saha servis siparişleri, yani Proje Görevi bu "
+"görev olan siparişler. Bu sekmedeki FSM Siparişi Oluştur, bu görev, projesi "
+"ve projenin FSM konumu doldurulmuş yeni bir sipariş açar."
+
+#. module: fieldservice_project
+#: model:ir.model.fields,help:fieldservice_project.field_project_project__fsm_order_ids
+msgid ""
+"Field service orders linked to this project, i.e. orders whose Project is "
+"this one. Create FSM Order on this tab opens a new order with this project "
+"and the project's FSM location already filled in."
+msgstr ""
+"Bu projeye bağlı saha servis siparişleri, yani Proje alanı bu proje olan "
+"siparişler. Bu sekmedeki FSM Siparişi Oluştur, bu proje ve projenin FSM "
+"konumu doldurulmuş yeni bir sipariş açar."
+
+#. module: fieldservice_project
 #: model:ir.model.fields,field_description:fieldservice_project.field_fsm_location__id
 #: model:ir.model.fields,field_description:fieldservice_project.field_fsm_order__id
 #: model:ir.model.fields,field_description:fieldservice_project.field_fsm_team__id
@@ -81,6 +127,32 @@ msgstr "Proje"
 #: model:ir.model.fields,field_description:fieldservice_project.field_fsm_order__project_task_id
 msgid "Project Task"
 msgstr "Proje Görevi"
+
+#. module: fieldservice_project
+#: model:ir.model.fields,help:fieldservice_project.field_fsm_order__project_task_id
+msgid ""
+"Project task this order carries out, e.g. the task Install shower in a "
+"bathroom renovation project. Set when the order is created from the task, "
+"and the order then shows on the task's Service Orders tab. Timesheet lines "
+"added on the order default to this task."
+msgstr ""
+"Bu siparişin yürüttüğü proje görevi, örneğin bir banyo yenileme projesindeki"
+" Duş montajı görevi. Sipariş görevden oluşturulduğunda doldurulur ve sipariş"
+" görevin Servis Siparişleri sekmesinde görünür. Siparişe eklenen çalışma "
+"çizelgesi satırları varsayılan olarak bu görevi alır."
+
+#. module: fieldservice_project
+#: model:ir.model.fields,help:fieldservice_project.field_fsm_order__project_id
+msgid ""
+"Project this order belongs to; the order then shows on the project's Service"
+" Orders tab. Filled with the team's project when you pick a team, and when "
+"the order is created from a project or task. If timesheets are used, the "
+"Timesheets tab only appears when a project is set."
+msgstr ""
+"Bu siparişin ait olduğu proje; sipariş, projenin Servis Siparişleri "
+"sekmesinde görünür. Takım seçildiğinde takımın projesiyle, proje ya da "
+"görevden oluşturulduğunda da doldurulur. Çalışma çizelgesi kullanılıyorsa "
+"Çalışma Çizelgeleri sekmesi yalnızca proje seçiliyken görünür."
 
 #. module: fieldservice_project
 #: model:ir.actions.act_window,name:fieldservice_project.action_fsm_location_project
@@ -253,25 +325,3 @@ msgstr "Bir projeden ya da proje görevinden saha servis siparişleri oluşturun
 #: model:ir.module.module,shortdesc:base.module_fieldservice_project
 msgid "Field Service - Project"
 msgstr "Saha Servis - Proje"
-
-#. module: fieldservice_project
-#: model:ir.model.fields,help:fieldservice_project.field_project_project__fsm_location_id
-msgid "Fsm Location Id. Linked record reference."
-msgstr "Saha servis konumu. Bağlı kayda başvuru."
-
-#. module: fieldservice_project
-#: model:ir.model.fields,help:fieldservice_project.field_project_project__fsm_order_ids
-#: model:ir.model.fields,help:fieldservice_project.field_project_task__fsm_order_ids
-msgid "Fsm Order Ids. Many-to-many / one-to-many relation collection."
-msgstr "Saha servis siparişleri. Bağlı kayıtlar listesi."
-
-#. module: fieldservice_project
-#: model:ir.model.fields,help:fieldservice_project.field_fsm_order__project_id
-#: model:ir.model.fields,help:fieldservice_project.field_fsm_team__project_id
-msgid "Project Id. Linked record reference."
-msgstr "Proje. Bağlı kayda başvuru."
-
-#. module: fieldservice_project
-#: model:ir.model.fields,help:fieldservice_project.field_fsm_order__project_task_id
-msgid "Project Task Id. Linked record reference."
-msgstr "Proje görevi. Bağlı kayda başvuru."

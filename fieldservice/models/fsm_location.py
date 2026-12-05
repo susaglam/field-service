@@ -16,7 +16,12 @@ class FSMLocation(models.Model):
     _stage_type = "location"
     _rec_names_search = ["complete_name"]
 
-    direction = fields.Char(help="Direction.")
+    direction = fields.Char(
+        help="How to reach the work spot at this location, for example: enter via the "
+        "rear gate, bathroom on the second floor. Work orders here and at its "
+        "sub-locations show it under Location Directions, after the directions of any "
+        "parent location."
+    )
     partner_id = fields.Many2one(
         "res.partner",
         string="Related Partner",
@@ -41,9 +46,16 @@ class FSMLocation(models.Model):
         string="Primary Contact",
         domain="[('is_company', '=', False), ('fsm_location', '=', False)]",
         index=True,
-        help="Contact Id. Linked record reference.",
+        help="The person to call or meet on site, for example the homeowner or the "
+        "site manager. Only individual contacts can be chosen, not companies. With "
+        "the Field Service portal module, this contact's portal user can see the "
+        "location and its work orders.",
     )
-    description = fields.Char(help="Description.")
+    description = fields.Char(
+        help="Short note that tells this location apart, shown on the location form "
+        "and searchable in the location list. Example: ground-floor apartment, key at "
+        "the neighbours."
+    )
     territory_id = fields.Many2one(
         "res.territory",
         string="Territory",
@@ -86,9 +98,16 @@ class FSMLocation(models.Model):
         "fsm.location",
         string="Parent",
         index=True,
-        help="Parent Id. Linked record reference.",
+        help="The larger location this one is part of, for nesting such as Building / "
+        "Floor 2 / Bathroom. Picking a parent copies its owner, contact, address and "
+        "territory here, and the parent's sub-location, equipment and contact counts "
+        "include this location.",
     )
-    parent_path = fields.Char(index=True, help="Parent Path.")
+    parent_path = fields.Char(
+        index=True,
+        help="Technical: path of parent location ids, kept by Odoo so that searches "
+        "over a location and all its sub-locations stay fast.",
+    )
     child_ids = fields.One2many(
         string="Children Locations",
         comodel_name="fsm.location",
@@ -369,5 +388,8 @@ class FSMPerson(models.Model):
         "fsm.location.person",
         "person_id",
         string="Linked Locations",
-        help="Location Ids. Many-to-many / one-to-many relation collection.",
+        help="Locations where this worker is a preferred worker; the same links as "
+        "the Preferred Workers tab on each location. When you request workers on a "
+        "work order, the list opens filtered on workers linked to that order's "
+        "location.",
     )

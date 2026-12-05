@@ -226,16 +226,35 @@ msgid "Field Service - CRM"
 msgstr "Buitendienst - CRM"
 
 #. module: fieldservice_crm
-#: model:ir.model.fields,help:fieldservice_crm.field_crm_lead__fsm_location_id
-msgid "Fsm Location Id. Linked record reference."
-msgstr "Gekoppeld record: buitendienstlocatie."
-
-#. module: fieldservice_crm
 #: model:ir.model.fields,help:fieldservice_crm.field_crm_lead__fsm_order_ids
-msgid "Fsm Order Ids. Many-to-many / one-to-many relation collection."
-msgstr "Gekoppelde records: werkbonnen."
+msgid ""
+"Technical: the work orders whose Opportunity field points to this lead. On "
+"screen, the FS Orders button counts and opens them."
+msgstr ""
+"Technisch: de werkbonnen waarvan het veld Verkoopkans naar deze lead "
+"verwijst. Op het scherm telt en opent de knop FS-orders ze."
 
 #. module: fieldservice_crm
 #: model:ir.model.fields,help:fieldservice_crm.field_fsm_order__opportunity_id
-msgid "Opportunity Id. Linked record reference."
-msgstr "Gekoppeld record: verkoopkans."
+msgid ""
+"The CRM opportunity this work order belongs to, e.g. the measuring visit for"
+" a renovation quote. Linked orders are counted on the opportunity's FS "
+"Orders button; changes to this field are tracked in the chatter."
+msgstr ""
+"De verkoopkans in het CRM waar deze werkbon bij hoort, bijvoorbeeld het "
+"opmeetbezoek voor een offerte voor een renovatie. Gekoppelde werkbonnen "
+"worden geteld op de knop FS-orders van de verkoopkans; wijzigingen in dit "
+"veld worden in de chatter bijgehouden."
+
+#. module: fieldservice_crm
+#: model:ir.model.fields,help:fieldservice_crm.field_crm_lead__fsm_location_id
+msgid ""
+"The service location where the work for this opportunity would be done, e.g."
+" the customer's house for a bathroom renovation. Work orders created from "
+"the FS Orders button start with this location, and the location's "
+"Opportunities button lists this opportunity."
+msgstr ""
+"De locatie waar het werk voor deze verkoopkans zou worden uitgevoerd, "
+"bijvoorbeeld de woning van de klant bij een badkamerrenovatie. Werkbonnen "
+"die u via de knop FS-orders aanmaakt, krijgen deze locatie, en de knop "
+"Verkoopkansen op de locatie toont deze verkoopkans."

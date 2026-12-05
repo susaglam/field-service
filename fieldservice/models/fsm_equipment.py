@@ -64,10 +64,16 @@ class FSMEquipment(models.Model):
     managed_by_id = fields.Many2one(
         "res.partner",
         string="Managed By",
-        help="Managed By Id. Linked record reference.",
+        help="Contact or company that looks after this equipment, for example the "
+        "installer or service company that holds the maintenance contract. For "
+        "reference only: no rule in Field Service uses it.",
     )
     owned_by_id = fields.Many2one(
-        "res.partner", string="Owned By", help="Owned By Id. Linked record reference."
+        "res.partner",
+        string="Owned By",
+        help="Contact or company that owns this equipment, for example the homeowner "
+        "who bought the boiler, as opposed to the party that maintains it (Managed "
+        "By). For reference only: no rule in Field Service uses it.",
     )
     parent_id = fields.Many2one(
         "fsm.equipment",

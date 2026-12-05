@@ -264,11 +264,6 @@ msgid "Sale Line"
 msgstr "Auftragszeile"
 
 #. module: fieldservice_sale_recurring
-#: model:ir.model.fields,help:fieldservice_sale_recurring.field_fsm_recurring__sale_line_id
-msgid "Sale Line Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_sale_recurring
 #: model:ir.model,name:fieldservice_sale_recurring.model_sale_order
 msgid "Sales Order"
 msgstr "Verkaufsauftrag"
@@ -283,6 +278,15 @@ msgstr "Auftragszeile"
 #: code:addons/fieldservice_sale_recurring/models/fsm_recurring.py:0
 msgid "Sales Orders"
 msgstr "Verkaufsaufträge"
+
+#. module: fieldservice_sale_recurring
+#: model:ir.model.fields,help:fieldservice_sale_recurring.field_fsm_recurring__sale_line_id
+msgid ""
+"Sales order line this recurring order was created from, when a sale with a "
+"product set to Create a recurring order was confirmed. The orders it "
+"generates carry the same line, so they can be invoiced from the sale; the "
+"Sale Orders button opens it."
+msgstr ""
 
 #. module: fieldservice_sale_recurring
 #: model:ir.model.fields,help:fieldservice_sale_recurring.field_product_product__fsm_recurring_template_id

@@ -35,6 +35,19 @@ msgid "Cancelled"
 msgstr "İptal Edildi"
 
 #. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_template__temp_activity_ids
+msgid ""
+"Checklist of steps for every work order made from this template, e.g. "
+"measure the room, check the water pressure, photograph the old installation."
+" Choosing the template on an order copies these steps to its Activities tab "
+"and replaces the ones already there."
+msgstr ""
+"Bu şablondan oluşturulan her saha servis siparişi için adım listesi, örneğin"
+" odayı ölçmek, su basıncını kontrol etmek, eski tesisatı fotoğraflamak. "
+"Şablon bir siparişte seçildiğinde bu adımlar Aktiviteler sekmesine "
+"kopyalanır ve oradaki mevcut adımların yerini alır."
+
+#. module: fieldservice_activity
 #: model_terms:ir.ui.view,arch_db:fieldservice_activity.view_fsm_order_form_add_activity
 #: model_terms:ir.ui.view,arch_db:fieldservice_activity.view_fsm_template_form_add_activity
 msgid "Complete"
@@ -65,6 +78,15 @@ msgstr "Oluşturan"
 #: model:ir.model.fields,field_description:fieldservice_activity.field_fsm_activity__create_date
 msgid "Created on"
 msgstr "Oluşturulma Tarihi"
+
+#. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__completed_on
+msgid ""
+"Date and time the activity was marked Complete on the work order. Filled in "
+"automatically by the Complete button and cannot be edited."
+msgstr ""
+"Aktivitenin saha servis siparişinde tamamlandığı tarih ve saat. Tamamla "
+"düğmesiyle otomatik doldurulur ve değiştirilemez."
 
 #. module: fieldservice_activity
 #: model:ir.model.fields,field_description:fieldservice_activity.field_fsm_activity__display_name
@@ -122,6 +144,17 @@ msgid "Name"
 msgstr "Ad"
 
 #. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__ref
+msgid ""
+"Optional code or reference for this step, such as a checklist item number or"
+" the number of the test form to fill in. Copied from the template to the "
+"order; editable while the activity is To Do."
+msgstr ""
+"Bu adım için isteğe bağlı kod veya referans, örneğin kontrol listesi madde "
+"numarası ya da doldurulacak test formunun numarası. Şablondan siparişe "
+"kopyalanır; aktivite Yapılacak durumundayken düzenlenebilir."
+
+#. module: fieldservice_activity
 #: model:ir.model.fields,field_description:fieldservice_activity.field_fsm_order__order_activity_ids
 msgid "Order Activities"
 msgstr "Sipariş Aktiviteleri"
@@ -145,6 +178,56 @@ msgstr "Sıra"
 #: model:ir.model.fields,field_description:fieldservice_activity.field_fsm_activity__state
 msgid "State"
 msgstr "Durum"
+
+#. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__fsm_template_id
+msgid ""
+"Technical: the template whose Activities tab lists this activity. Its "
+"activities are copied onto a work order when that template is chosen on the "
+"order."
+msgstr ""
+"Teknik: Aktiviteler sekmesinde bu aktiviteyi gösteren şablon. Bu şablon bir "
+"siparişte seçildiğinde aktiviteleri siparişe kopyalanır."
+
+#. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__fsm_order_id
+msgid ""
+"Technical: the work order whose Activities tab lists this activity. Empty "
+"for activities that belong to a template."
+msgstr ""
+"Teknik: Aktiviteler sekmesinde bu aktiviteyi gösteren saha servis siparişi. "
+"Şablona ait aktivitelerde boştur."
+
+#. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__completed
+msgid ""
+"Technical: ticked automatically when the activity is marked Complete. The "
+"visible progress is in the State column."
+msgstr ""
+"Teknik: aktivite Tamamla ile bitirildiğinde otomatik işaretlenir. Görünen "
+"ilerleme Durum sütunundadır."
+
+#. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__completed_by
+msgid ""
+"The user who clicked Complete for this activity, for example the fitter who "
+"checked the water pressure. Filled in automatically and cannot be edited."
+msgstr ""
+"Bu aktivite için Tamamla düğmesine basan kullanıcı, örneğin su basıncını "
+"kontrol eden montajcı. Otomatik doldurulur ve değiştirilemez."
+
+#. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__required
+msgid ""
+"Tick when this step must be done before the work order can be completed. "
+"Completing an order while a required activity is still To Do is refused; "
+"cancel the activity if it no longer applies. Set it on the template to apply"
+" it to every order made from it."
+msgstr ""
+"Saha servis siparişi tamamlanmadan önce bu adımın yapılmış olması "
+"gerekiyorsa işaretleyin. Zorunlu bir aktivite hâlâ Yapılacak durumundayken "
+"sipariş tamamlanamaz; artık geçerli değilse aktiviteyi iptal edin. Şablonda "
+"işaretlerseniz o şablondan oluşan her siparişe uygulanır."
 
 #. module: fieldservice_activity
 #: model:ir.model.fields.selection,name:fieldservice_activity.selection__fsm_activity__state__todo
@@ -328,21 +411,6 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__completed_by
-msgid "Completed By."
-msgstr "Tamamlayan."
-
-#. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__completed_on
-msgid "Completed On."
-msgstr "Tamamlanma tarihi."
-
-#. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__completed
-msgid "Completed."
-msgstr "Tamamlandı."
-
-#. module: fieldservice_activity
 #: model:ir.module.module,summary:base.module_fieldservice_activity
 msgid ""
 "Field Service Activities are a set of actions\n"
@@ -352,31 +420,6 @@ msgstr ""
 "     yapılması gereken işlemler dizisidir"
 
 #. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__fsm_order_id
-msgid "Fsm Order Id. Linked record reference."
-msgstr "Bağlı kayıt: saha servis siparişi."
-
-#. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__fsm_template_id
-msgid "Fsm Template Id. Linked record reference."
-msgstr "Bağlı kayıt: sipariş şablonu."
-
-#. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__ref
-msgid "Ref."
-msgstr "Ref."
-
-#. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__required
-msgid "Required."
-msgstr "Zorunlu."
-
-#. module: fieldservice_activity
 #: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__state
 msgid "State. Current state of the record."
 msgstr "Durum. Kaydın mevcut durumu."
-
-#. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_template__temp_activity_ids
-msgid "Temp Activity Ids. Many-to-many / one-to-many relation collection."
-msgstr "Bağlı kayıtlar: şablon aktiviteleri."

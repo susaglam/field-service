@@ -11,8 +11,19 @@ class FSMDeliveryTimeRange(models.Model):
     _order = "sequence, start_time asc"
 
     name = fields.Char(compute="_compute_name", store=True)
-    start_time = fields.Float(required=True, help="Start Time.")
-    end_time = fields.Float(required=True, help="End Time.")
+    start_time = fields.Float(
+        required=True,
+        help="Time of day this delivery slot begins, entered as hours:minutes, e.g. "
+        "08:00 for a morning slot 08:00 - 12:00. Must be earlier than the end time; "
+        "the slot's name is built from both. The slots are a reference list: no "
+        "module in this installation books orders into them yet.",
+    )
+    end_time = fields.Float(
+        required=True,
+        help="Time of day this delivery slot ends, e.g. 12:00 for the morning slot "
+        "08:00 - 12:00 and 17:00 for the afternoon slot 12:00 - 17:00. Must be later "
+        "than the start time; slots may overlap.",
+    )
     route_id = fields.Many2one(
         "fsm.route",
         string="Route",

@@ -552,6 +552,15 @@ msgid "Company related to this template"
 msgstr "Empresa relacionada con esta plantilla"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_stage__company_id
+msgid ""
+"Company that uses this stage. Leave it empty to share the stage with all "
+"companies; users only see stages of their own companies and stages without a"
+" company. New work orders only start in a default stage of the current "
+"company or one without company."
+msgstr ""
+
+#. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_form
 msgid "Complete"
 msgstr "Completar"
@@ -604,6 +613,22 @@ msgstr "Configuración"
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location_person__contact_id
 msgid "Contact"
 msgstr "Contacto"
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_equipment__managed_by_id
+msgid ""
+"Contact or company that looks after this equipment, for example the "
+"installer or service company that holds the maintenance contract. For "
+"reference only: no rule in Field Service uses it."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_equipment__owned_by_id
+msgid ""
+"Contact or company that owns this equipment, for example the homeowner who "
+"bought the boiler, as opposed to the party that maintains it (Managed By). "
+"For reference only: no rule in Field Service uses it."
+msgstr ""
 
 #. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_location_form_view
@@ -776,6 +801,13 @@ msgstr "Clientes"
 #: model:ir.ui.menu,name:fieldservice.dashboard
 msgid "Dashboard"
 msgstr "Tablero"
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_order__signed_on
+msgid ""
+"Date and time the work order was signed, filled in automatically by the Sign"
+" dialog. Signing again overwrites it with the new moment."
+msgstr ""
 
 #. module: fieldservice
 #: model:fsm.team,name:fieldservice.fsm_team_default
@@ -975,6 +1007,14 @@ msgid "Execution"
 msgstr "Ejecución"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_stage__description
+msgid ""
+"Explains what this stage means, shown as a tooltip on the stage column "
+"header in the work order kanban. Example: materials ordered, waiting for "
+"delivery before the fitter is scheduled."
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_stage__legend_priority
 msgid ""
 "Explanation text to help users using the star and priority mechanism on "
@@ -1120,6 +1160,15 @@ msgid "Field Service Workers"
 msgstr "Trabajadores de Servicio de Campo"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_territory__person_ids
+msgid ""
+"Field Service workers who cover this territory; the same link as the "
+"Territories tab on the worker. With Auto-populate Workers on Location based "
+"on Territory on, picking this territory on a location adds these workers to "
+"its Preferred Workers."
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__phone_sanitized
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__phone_sanitized
 msgid ""
@@ -1205,6 +1254,15 @@ msgid "Has Message"
 msgstr "Tiene un Mensaje"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_company__search_on_complete_name
+msgid ""
+"Has no effect in this version: searching for a location always matches its "
+"full hierarchy name, parent locations and reference included. Typing 'Tower "
+"A' therefore also finds 'Tower A / Floor 2 / Unit 12', whether this box is "
+"ticked or not."
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_equipment__hide
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__hide
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_model_mixin__hide
@@ -1216,6 +1274,38 @@ msgstr "Esconder"
 #: model:ir.model.fields.selection,name:fieldservice.selection__fsm_order__priority__2
 msgid "High"
 msgstr "Alto"
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_company__fsm_order_request_late_medium
+msgid ""
+"Hours added to the Earliest Request Date to fill the Latest Request Date "
+"when a new order with priority High (2 stars) is created without one. "
+"Default 24: a request made Monday 09:00 is due by Tuesday 09:00."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_company__fsm_order_request_late_low
+msgid ""
+"Hours added to the Earliest Request Date to fill the Latest Request Date "
+"when a new order with priority Low (1 star) is created without one. Default "
+"48: a request made Monday 09:00 is due by Wednesday 09:00."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_company__fsm_order_request_late_lowest
+msgid ""
+"Hours added to the Earliest Request Date to fill the Latest Request Date "
+"when a new order with priority Normal (no star) is created without one. "
+"Default 72: a request made Monday 09:00 is due by Thursday 09:00."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_company__fsm_order_request_late_high
+msgid ""
+"Hours added to the Earliest Request Date to fill the Latest Request Date "
+"when a new order with priority Urgent (3 stars) is created without one. "
+"Default 8: a request made Monday 09:00 is due by Monday 17:00."
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_res_company__fsm_order_request_late_high
@@ -1240,6 +1330,15 @@ msgstr "Horas de Margen para los Pedidos FS de Menor Prioridad"
 #: model:ir.model.fields,field_description:fieldservice.field_res_config_settings__fsm_order_request_late_medium
 msgid "Hours of Buffer for Medium Priority FS Orders"
 msgstr "Horas de Reserva para Órdenes FS de Prioridad Media"
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__direction
+msgid ""
+"How to reach the work spot at this location, for example: enter via the rear"
+" gate, bathroom on the second floor. Work orders here and at its sub-"
+"locations show it under Location Directions, after the directions of any "
+"parent location."
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_category__id
@@ -1452,6 +1551,16 @@ msgid "Job Position"
 msgstr "Puesto de Trabajo"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_partner__type
+#: model:ir.model.fields,help:fieldservice.field_res_users__type
+msgid ""
+"Kind of address: contact, invoice, delivery, other or Location. Location is "
+"added by Field Service: on save the contact becomes a Field Service location"
+" where orders can be planned, placed under its parent company's location if "
+"that has one, for example a customer's renovation address."
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__lang
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_person__lang
 msgid "Language"
@@ -1502,6 +1611,15 @@ msgstr "Lat:"
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_order__request_late
 msgid "Latest Request Date"
 msgstr "Fecha de Última Solicitud"
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_model_mixin__stage_id
+msgid ""
+"Lifecycle step of this location, worker or equipment, for example Prospect, "
+"Active, Retired. Stages per type are set up under Configuration, Stages; the"
+" Next Stage and Previous Stage buttons step through them in sequence order. "
+"New records start in the first stage of their type."
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_res_config_settings__module_fieldservice_repair
@@ -1620,6 +1738,14 @@ msgstr "Ubicación-3"
 #: model:ir.ui.menu,name:fieldservice.menu_fsm_report_location
 msgid "Locations"
 msgstr "Ubicaciones"
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_person__location_ids
+msgid ""
+"Locations where this worker is a preferred worker; the same links as the "
+"Preferred Workers tab on each location. When you request workers on a work "
+"order, the list opens filtered on workers linked to that order's location."
+msgstr ""
 
 #. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_location_form_view
@@ -1950,6 +2076,14 @@ msgid "Name"
 msgstr "Nombre"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_order__signed_by
+msgid ""
+"Name of the person who signed the work order, entered in the Sign dialog. "
+"The Sign button appears when the order's stage requires a customer "
+"signature; signing again replaces the name."
+msgstr ""
+
+#. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.view_team_kanban
 msgid "Need Assigned"
 msgstr "Necesidad Asignada"
@@ -2175,6 +2309,14 @@ msgid "Order started"
 msgstr "Pedido iniciado"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_template__type_id
+msgid ""
+"Order type set on a work order when this template is chosen, for example "
+"Installation or Repair. Leave it empty to keep the type already on the "
+"order."
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.actions.act_window,name:fieldservice.action_fsm_dash_order
 #: model:ir.actions.act_window,name:fieldservice.action_fsm_operation_order
 #: model:ir.actions.act_window,name:fieldservice.action_fsm_report_order
@@ -2282,6 +2424,15 @@ msgid "Phone Blacklisted"
 msgstr "Teléfono en Lista Negra"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_category__parent_id
+msgid ""
+"Places this category under a broader one, so categories form a tree such as "
+"Sanitary/Plumbing. The category list then shows the full path. It only "
+"changes how the name is shown: workers and orders keep exactly the "
+"categories you pick."
+msgstr ""
+
+#. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_form
 msgid "Planning"
 msgstr "Planificación"
@@ -2337,6 +2488,14 @@ msgstr "Proyectos y Tareas"
 #: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
 msgid "Purchase Field Services"
 msgstr "Adquirir Servicios de Campo"
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_tag__parent_id
+msgid ""
+"Puts this tag under a broader tag, for example Warranty/Leak. The tag list "
+"then shows the parent name before the tag name. It only changes how the tag "
+"is listed; orders keep exactly the tags you pick."
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_equipment__rating_ids
@@ -2597,6 +2756,83 @@ msgid "Share Partner"
 msgstr "Compartir Socio"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_category__description
+msgid ""
+"Short explanation of what this category stands for, shown next to the name "
+"in the category list. Example: Fitters certified to connect gas appliances."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_team__description
+msgid ""
+"Short explanation of what this team does, shown on the team form and in the "
+"team list. Example: tilers and plumbers for bathroom renovations in the "
+"north."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__description
+msgid ""
+"Short note that tells this location apart, shown on the location form and "
+"searchable in the location list. Example: ground-floor apartment, key at the"
+" neighbours."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__group_fsm_equipment
+msgid ""
+"Shows equipment: the Equipments menus under Dashboard, Master Data and "
+"Reporting, an Equipments tab on orders and an Equipment button on locations."
+" Use it to record what is installed at a customer's site, such as a boiler "
+"or a shower pump, and link it to orders. Needed for equipment auto-fill, "
+"maintenance and repair."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__group_fsm_team
+msgid ""
+"Shows teams: the Team field on orders, order templates and stages, the Teams"
+" dashboard and the Configuration > Workers > Teams menu. Use it to split "
+"work between groups of workers, for example an installation team and a "
+"service team, each with its own stages."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__group_fsm_territory
+msgid ""
+"Shows territories: the Territory tab on locations (territory, branch, "
+"district, region and their managers), the Territories tab on workers, and "
+"grouping orders and equipment by territory, branch, district or region. The "
+"territories themselves are kept under Settings > Users & Companies."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__group_fsm_tag
+msgid ""
+"Shows the Tags field on orders (form and kanban cards) and the Configuration"
+" > Orders > Tags menu, so you can label orders freely, for example 'Key at "
+"neighbours' or 'Second visit'."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__group_fsm_template
+msgid ""
+"Shows the Template field on orders and the Master Data > Templates menu. "
+"Picking a template on an order fills in its instructions, worker categories,"
+" duration, order type and team, for example a standard one-hour measuring "
+"visit."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__group_fsm_category
+msgid ""
+"Shows worker categories, for example Plumber or Electrician: on workers, on "
+"order templates and on orders under Requirements, plus the Configuration > "
+"Workers > Categories menu. Use them to record which kind of worker an order "
+"needs."
+msgstr ""
+
+#. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_form
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_sign_wizard_view_form
 msgid "Sign"
@@ -2657,6 +2893,15 @@ msgstr "Nombre de la Etapa"
 #: model:ir.ui.menu,name:fieldservice.menu_fsm_stage
 msgid "Stages"
 msgstr "Etapas"
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_template__instructions
+msgid ""
+"Standard instructions for the worker. Choosing this template on a work order"
+" copies them into the order's Instructions tab, for example: bring the laser"
+" level, check the wall for pipes before drilling. Later edits here do not "
+"change existing orders."
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__state_id
@@ -2773,6 +3018,94 @@ msgid "Teams"
 msgstr "Equipos"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_stage__team_ids
+msgid ""
+"Teams that use this work order stage. An order's stage bar offers only "
+"stages of its own team plus stages without a team, and a team's order kanban"
+" shows these stages as columns. Leave empty to use the stage for every team."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_person_calendar_filter__person_id
+msgid ""
+"Technical: a worker the user added to the side panel of the orders calendar,"
+" so the orders assigned to that worker can be shown or hidden with one "
+"click. Each worker can be added only once per user."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_order__current_date
+msgid ""
+"Technical: filled with the moment the work order was created and never "
+"updated afterwards. No view, report or rule uses it."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__parent_path
+msgid ""
+"Technical: path of parent location ids, kept by Odoo so that searches over a"
+" location and all its sub-locations stay fast."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_partner__fsm_location_ids
+#: model:ir.model.fields,help:fieldservice.field_res_users__fsm_location_ids
+msgid ""
+"Technical: the Field Service location built on this contact (normally one), "
+"used to avoid creating a second location when the contact is converted or "
+"set to type Location."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_team__order_ids
+msgid ""
+"Technical: the open work orders of this team, meaning orders in a stage that"
+" is not marked as closed. Not shown on screen; the team dashboard counts its"
+" orders separately."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_partner__owned_location_ids
+#: model:ir.model.fields,help:fieldservice.field_res_users__owned_location_ids
+msgid ""
+"Technical: the top-level Field Service locations (without a parent location)"
+" owned by this contact. The Owned Locations button counts all locations "
+"owned by this contact or its child contacts, sub-locations included."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_person_calendar_filter__user_id
+msgid ""
+"Technical: the user whose orders calendar lists this worker in its side "
+"panel. Each user keeps their own list of workers there."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_model_mixin__hide
+msgid ""
+"Technical: turned on when a location, worker or equipment is moved to the "
+"last stage of its type through the form or the stage buttons, and off when "
+"moved elsewhere. No view or rule reads it."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_person_calendar_filter__person_checked
+msgid ""
+"Technical: whether this worker's checkbox in the orders calendar side panel "
+"is ticked, meaning their orders are shown. Odoo saves it so the choice is "
+"kept on the next visit."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_order_type__internal_type
+msgid ""
+"Tells Odoo which built-in flow work orders of this type follow. FSM is a "
+"plain field service visit. Extra modules add values: Repair creates a repair"
+" order per equipment, Maintenance creates maintenance requests for the "
+"order's equipment."
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_order__template_id
 msgid "Template"
 msgstr "Plantilla"
@@ -2789,6 +3122,15 @@ msgid "Territories"
 msgstr "Territorios"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_person__territory_ids
+msgid ""
+"Territories this worker covers. It is the same link as Field Service Workers"
+" on the territory, so a change on either side shows on both. With Auto-"
+"populate Workers on Location based on Territory on, picking a territory on a"
+" location fills its Preferred Workers with these workers."
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.model,name:fieldservice.model_res_territory
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_equipment__territory_id
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__territory_id
@@ -2798,6 +3140,15 @@ msgstr "Territorios"
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_search_view
 msgid "Territory"
 msgstr "Territorio"
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_partner__service_location_id
+#: model:ir.model.fields,help:fieldservice.field_res_users__service_location_id
+msgid ""
+"The Field Service location this contact belongs to or is usually served at, "
+"for example a tenant's apartment or the customer's home. The contact counts "
+"under the location's Contacts button (sub-locations included)."
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__country_code
@@ -2810,15 +3161,65 @@ msgstr ""
 "Puede usar este campo para una búsqueda rápida."
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_order__signature
+msgid ""
+"The customer's signature as drawn in the Sign dialog, for example on the "
+"fitter's tablet when the job is handed over. It is also posted in the "
+"chatter as an attachment; signing again replaces it."
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__user_id
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__user_id
 msgid "The internal user in charge of this contact."
 msgstr "El usuario interno a cargo de este contacto."
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__parent_id
+msgid ""
+"The larger location this one is part of, for nesting such as Building / "
+"Floor 2 / Bathroom. Picking a parent copies its owner, contact, address and "
+"territory here, and the parent's sub-location, equipment and contact counts "
+"include this location."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location_person__location_id
+msgid ""
+"The location this worker is preferred for. A worker can be linked to the "
+"same location only once; the link shows both on the location's Preferred "
+"Workers tab and on the worker's Linked Locations tab."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_territory__person_id
+msgid ""
+"The main Field Service worker responsible for this territory. Every location"
+" in the territory shows this worker as Primary Assignment on its Territory "
+"tab; it does not assign orders by itself."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__contact_id
+msgid ""
+"The person to call or meet on site, for example the homeowner or the site "
+"manager. Only individual contacts can be chosen, not companies. With the "
+"Field Service portal module, this contact's portal user can see the location"
+" and its work orders."
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.model.constraint,message:fieldservice.constraint_fsm_location_person_location_person_uniq
 msgid "The worker is already linked to this location."
 msgstr "El trabajador ya está vinculado a esta ubicación."
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location_person__person_id
+msgid ""
+"The worker preferred for this location, for example the fitter who already "
+"knows the house. Drag the lines to rank them. When you request workers on a "
+"work order at this location, the list opens filtered on these workers."
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__email_normalized
@@ -2839,6 +3240,214 @@ msgid ""
 msgstr ""
 "Esta etapa está plegado en la vista kanban cuando no hay ningún registro en "
 "esa etapa para mostrar."
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_partner__fsm_location
+#: model:ir.model.fields,help:fieldservice.field_res_users__fsm_location
+msgid ""
+"Ticked automatically once a Field Service location exists for this contact: "
+"through the Convert to FS Location button, by choosing the address type "
+"Location, or by creating a location for it. Read-only; such contacts are not"
+" offered as a location's Primary Contact."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_partner__fsm_person
+#: model:ir.model.fields,help:fieldservice.field_res_users__fsm_person
+msgid ""
+"Ticked automatically once this contact is a Field Service worker: through "
+"the Convert to FS Worker button or by creating a worker for it. Read-only; "
+"orders can then be assigned to this person."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_account
+msgid ""
+"Ticking this installs the Field Service - Accounting module (and Invoicing "
+"if needed). It links orders to customer invoices: an Invoices button on the "
+"order, the related orders on the invoice and an Is Invoiceable flag on "
+"stages. Sell FSM orders builds on it."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_agreement
+msgid ""
+"Ticking this installs the Field Service - Agreements module: link orders and"
+" equipment to an agreement (contract), see a worker's agreements, and open "
+"an agreement's service orders from a button on it. Needs the "
+"fieldservice_agreement and OCA agreement modules on the server; without them"
+" ticking has no effect."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_crm
+msgid ""
+"Ticking this installs the Field Service - CRM module (and the CRM app if "
+"needed): create orders straight from an opportunity with its FS Orders "
+"button, useful for a measuring or survey visit before you send the quote."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_distribution
+msgid ""
+"Ticking this installs the Field Service - Distribution module: mark a "
+"location as a distribution point and give other locations a Distribution "
+"Parent, to model a supply network such as water, electricity, gas or "
+"telecom. The distribution point lists the locations it feeds."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_maintenance
+msgid ""
+"Ticking this installs the Field Service - Maintenance module (and the "
+"Maintenance app if needed): Field Service equipment and maintenance "
+"equipment are merged, a maintenance request for such equipment creates an "
+"order, and an order of type Maintenance creates a maintenance request. Shown"
+" only when Manage Equipment is on."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_project
+msgid ""
+"Ticking this installs the Field Service - Project module (and the Project "
+"app if needed): create orders from a project or a project task, for example "
+"the installation visit of a bathroom renovation project, and see them on the"
+" project."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_purchase
+msgid ""
+"Ticking this installs the Field Service - Purchase module (and Purchase if "
+"needed) for subcontractors: set a worker as the vendor on vendor pricelists "
+"to record their rates, and open those from the Pricelists button on the "
+"worker."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_repair
+msgid ""
+"Ticking this installs the Field Service - Repair module (with Repairs and "
+"equipment stock if needed) and turns on Manage Equipment: saving an order of"
+" type Repair for a piece of equipment creates a linked repair order, where "
+"parts can be added, replaced or removed."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_sale
+msgid ""
+"Ticking this installs the Field Service - Sales module, with Sales and "
+"Invoice your FSM orders: a product can be set to create one order per sales "
+"order or per sales line when the quotation is confirmed, for example an "
+"installation service that becomes a work order."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_skill
+msgid ""
+"Ticking this installs the Field Service - Skills module (with employee "
+"skills): give workers skills with a level, attach skills to categories, and "
+"the order's worker list is narrowed to those with the required skills, so a "
+"tiler is not sent to an electrical job."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_stock
+msgid ""
+"Ticking this installs the Field Service - Stock module (and Inventory if "
+"needed): orders get a warehouse and stock moves, so materials go to or come "
+"back from the service location through transfers linked to the order, for "
+"example two mixer taps for an installation."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_substatus
+msgid ""
+"Ticking this installs the Field Service - Sub-Status module: finer statuses "
+"within a stage, for example Waiting for parts or Signature missing. Each "
+"stage sets the sub-status an order gets on entering it and the sub-statuses "
+"allowed while it is there."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_activity
+msgid ""
+"Ticking this installs the Field Service Activity module: a checklist of "
+"activities on each order, filled from the order template and extendable by "
+"hand. Activities marked required must be done before the order can be "
+"completed, for example 'Test for leaks'."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_fleet
+msgid ""
+"Ticking this installs the Field Service Fleet module, together with Manage "
+"Vehicles and the Fleet app if needed: Field Service vehicles are linked to "
+"Fleet vehicles and workers to Fleet drivers. Fleet may hold more vehicles "
+"than the ones used for field work."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_location_builder
+msgid ""
+"Ticking this installs the Field Service Location Builder module: a wizard on"
+" a location that creates a whole tree of sub-locations in one go, for "
+"example 3 buildings with 4 floors of 6 apartments each, instead of entering "
+"them one by one."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_recurring
+msgid ""
+"Ticking this installs the Field Service Recurring Work Orders module: "
+"recurring orders based on frequency rules create orders automatically on "
+"schedule, for example a yearly boiler service at the same location."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_route
+msgid ""
+"Ticking this installs the Field Service Route module: once an order is "
+"assigned to a worker and scheduled, it is put on that worker's day route "
+"automatically. A day route is the ordered list of stops for one worker or "
+"vehicle on one day."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_size
+msgid ""
+"Ticking this installs the Field Service Sizes module: record sizes on "
+"locations, for example 12 m2 of tiling or 8 radiators, and an order takes "
+"the size that matches its order type, useful for estimating time and "
+"materials."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_vehicle
+msgid ""
+"Ticking this installs the Field Service Vehicles module: keep a list of "
+"service vans, give each worker a vehicle, and an order takes the vehicle of "
+"the worker it is assigned to. Link FSM vehicles to Fleet vehicles builds on "
+"it."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_timeline
+msgid ""
+"Ticking this installs the Field Service Web Timeline module: a timeline view"
+" of orders with one row per worker, each order drawn from scheduled start to"
+" end, like a planning board. Needs the fieldservice_timeline and OCA "
+"web_timeline modules on the server; without them ticking has no effect."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_change_management
+msgid ""
+"Ticking this installs the Location Change Journal module: a log per location"
+" of what changed at the site, with stage, impact and type, for example 'bath"
+" replaced by a walk-in shower'. The next technician sees the current state "
+"of the site. It is not IT change management."
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__tz
@@ -2976,6 +3585,24 @@ msgid "Website Link"
 msgstr "Vínculo de Sitio Web"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_company__auto_populate_equipments_on_order
+msgid ""
+"When on, a new order that has no equipment yet gets all equipment currently "
+"placed at its location (same company) added automatically, so the technician"
+" sees what is installed there, for example the boiler and the shower pump. "
+"Only available when Manage Equipment is on."
+msgstr ""
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_company__auto_populate_persons_on_location
+msgid ""
+"When on, choosing or changing the Territory on a location form adds the "
+"Field Service workers of that territory to the location's Preferred Workers."
+" Example: a new address in territory Utrecht-Noord gets the two fitters who "
+"cover that area. The workers per territory are set on the territory itself."
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__tz
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__tz
 msgid ""
@@ -2994,6 +3621,14 @@ msgid ""
 "Whether to ask for a Customer Signature when the order is in this stage."
 msgstr ""
 "Si solicitar una Firma del Cliente cuando el pedido esté en esta etapa."
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_team__stage_ids
+msgid ""
+"Work order stages this team uses; the same link as Teams on each stage. A "
+"new team gets every stage marked as a default stage. The stage bar of the "
+"team's orders offers these stages plus stages without a team."
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location_person__person_id
@@ -3025,12 +3660,29 @@ msgid "Worker Stage 3"
 msgstr "Etapa de Trabajador 3"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_template__category_ids
+msgid ""
+"Worker categories this kind of job needs. Choosing the template on a work "
+"order replaces the order's Categories with these, for example a Shower "
+"installation template with Tiler and Plumber."
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__person_ids
 #: model:ir.ui.menu,name:fieldservice.menu_fsm_config_person
 #: model:ir.ui.menu,name:fieldservice.menu_fsm_person
 #: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
 msgid "Workers"
 msgstr "Trabajadores"
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_order__person_ids
+msgid ""
+"Workers requested for this job besides the one in Assigned To, for example a"
+" second fitter for a heavy bathtub. The list opens filtered on workers "
+"linked to the order's location. Users who may only see their own orders also"
+" see orders where they are listed here."
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_person__calendar_id
@@ -3439,7 +4091,6 @@ msgid "Address inline (without name)"
 msgstr "Dirección en la línea (sin nombre)"
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_company__auto_populate_equipments_on_order
 #: model:ir.model.fields,help:fieldservice.field_res_config_settings__auto_populate_equipments_on_order
 msgid ""
 "Auto Populate Equipments On Order. Automation toggle — when on, the related "
@@ -3450,7 +4101,6 @@ msgstr ""
 "automáticamente."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_company__auto_populate_persons_on_location
 #: model:ir.model.fields,help:fieldservice.field_res_config_settings__auto_populate_persons_on_location
 msgid ""
 "Auto Populate Persons On Location. Automation toggle — when on, the related "
@@ -3476,12 +4126,6 @@ msgid "Available Additional Identifiers Metadata"
 msgstr "Metadatos de los identificadores adicionales disponibles"
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_template__category_ids
-msgid "Category Ids. Many-to-many / one-to-many relation collection."
-msgstr ""
-"IDs de categorías. Colección de relación muchos a muchos / uno a muchos."
-
-#. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__channel_member_ids
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_person__channel_member_ids
 msgid "Channel Member"
@@ -3504,18 +4148,12 @@ msgid "City ID"
 msgstr "ID de la ciudad"
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_stage__company_id
-msgid "Company Id. Linked record reference."
-msgstr "ID de la empresa. Referencia al registro vinculado."
-
-#. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__contact_address_inline
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_person__contact_address_inline
 msgid "Complete Address inline"
 msgstr "Completar dirección en la línea"
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__contact_id
 #: model:ir.model.fields,help:fieldservice.field_fsm_location_person__contact_id
 msgid "Contact Id. Linked record reference."
 msgstr "ID del contacto. Referencia al registro vinculado."
@@ -3549,11 +4187,6 @@ msgstr ""
 "asignarle órdenes."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_order__current_date
-msgid "Current Date. Date value."
-msgstr "Fecha actual. Valor de fecha."
-
-#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_order__stage_id
 msgid ""
 "Current stage of this Field Service order — drives the order workflow (Draft"
@@ -3578,19 +4211,6 @@ msgstr "Fecha preferida más temprana indicada por el cliente."
 msgid "Customer-stated latest acceptable date — hard deadline."
 msgstr ""
 "Fecha aceptable más tardía indicada por el cliente: plazo improrrogable."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_category__description
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__description
-#: model:ir.model.fields,help:fieldservice.field_fsm_stage__description
-#: model:ir.model.fields,help:fieldservice.field_fsm_team__description
-msgid "Description."
-msgstr "Descripción."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__direction
-msgid "Direction."
-msgstr "Dirección."
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_order__stage_name
@@ -3636,8 +4256,6 @@ msgstr "Notas libres sobre el equipo."
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__fsm_location_ids
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__fsm_location_ids
-#: model:ir.model.fields,help:fieldservice.field_res_partner__fsm_location_ids
-#: model:ir.model.fields,help:fieldservice.field_res_users__fsm_location_ids
 msgid "Fsm Location Ids. Many-to-many / one-to-many relation collection."
 msgstr ""
 "IDs de ubicaciones FSM. Colección de relación muchos a muchos / uno a "
@@ -3646,31 +4264,25 @@ msgstr ""
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__fsm_location
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__fsm_location
-#: model:ir.model.fields,help:fieldservice.field_res_partner__fsm_location
-#: model:ir.model.fields,help:fieldservice.field_res_users__fsm_location
 msgid "Fsm Location."
 msgstr "Ubicación FSM."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_company__fsm_order_request_late_high
 #: model:ir.model.fields,help:fieldservice.field_res_config_settings__fsm_order_request_late_high
 msgid "Fsm Order Request Late High."
 msgstr "Margen de retraso para órdenes FSM de prioridad alta."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_company__fsm_order_request_late_low
 #: model:ir.model.fields,help:fieldservice.field_res_config_settings__fsm_order_request_late_low
 msgid "Fsm Order Request Late Low."
 msgstr "Margen de retraso para órdenes FSM de prioridad baja."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_company__fsm_order_request_late_lowest
 #: model:ir.model.fields,help:fieldservice.field_res_config_settings__fsm_order_request_late_lowest
 msgid "Fsm Order Request Late Lowest."
 msgstr "Margen de retraso para órdenes FSM de prioridad mínima."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_company__fsm_order_request_late_medium
 #: model:ir.model.fields,help:fieldservice.field_res_config_settings__fsm_order_request_late_medium
 msgid "Fsm Order Request Late Medium."
 msgstr "Margen de retraso para órdenes FSM de prioridad media."
@@ -3678,8 +4290,6 @@ msgstr "Margen de retraso para órdenes FSM de prioridad media."
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__fsm_person
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__fsm_person
-#: model:ir.model.fields,help:fieldservice.field_res_partner__fsm_person
-#: model:ir.model.fields,help:fieldservice.field_res_users__fsm_person
 msgid "Fsm Person."
 msgstr "Persona FSM."
 
@@ -3690,36 +4300,6 @@ msgid "Geolocation Updated On"
 msgstr "Geolocalización actualizada el"
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__group_fsm_category
-msgid "Group Fsm Category."
-msgstr "Grupo de categorías FSM."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__group_fsm_equipment
-msgid "Group Fsm Equipment."
-msgstr "Grupo de equipos FSM."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__group_fsm_tag
-msgid "Group Fsm Tag."
-msgstr "Grupo de etiquetas FSM."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__group_fsm_team
-msgid "Group Fsm Team."
-msgstr "Grupo de equipos de trabajo FSM."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__group_fsm_template
-msgid "Group Fsm Template."
-msgstr "Grupo de plantillas FSM."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__group_fsm_territory
-msgid "Group Fsm Territory."
-msgstr "Grupo de territorios FSM."
-
-#. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__has_vat
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_person__has_vat
 msgid "Has Tax ID"
@@ -3728,7 +4308,6 @@ msgstr "Tiene número de identificación fiscal"
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_equipment__hide
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__hide
-#: model:ir.model.fields,help:fieldservice.field_fsm_model_mixin__hide
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__hide
 msgid "Hide."
 msgstr "Ocultar."
@@ -3750,13 +4329,7 @@ msgstr ""
 "geolocalizarse a partir de su nueva dirección."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_template__instructions
-msgid "Instructions."
-msgstr "Instrucciones."
-
-#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_order__internal_type
-#: model:ir.model.fields,help:fieldservice.field_fsm_order_type__internal_type
 msgid "Internal Type."
 msgstr "Tipo interno."
 
@@ -3791,17 +4364,6 @@ msgstr ""
 "visibles para el cliente."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_location_person__location_id
-msgid "Location Id. Linked record reference."
-msgstr "ID de la ubicación. Referencia al registro vinculado."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_person__location_ids
-msgid "Location Ids. Many-to-many / one-to-many relation collection."
-msgstr ""
-"IDs de ubicaciones. Colección de relación muchos a muchos / uno a muchos."
-
-#. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__partner_longitude
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_person__partner_longitude
 msgid "Longitude"
@@ -3819,11 +4381,6 @@ msgid "Manage Field Service Locations, Workers and Orders"
 msgstr "Gestione ubicaciones, trabajadores y órdenes de Servicio de Campo"
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_equipment__managed_by_id
-msgid "Managed By Id. Linked record reference."
-msgstr "ID de «Gestionado por». Referencia al registro vinculado."
-
-#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_equipment__activity_type_icon
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__activity_type_icon
 #: model:ir.model.fields,help:fieldservice.field_fsm_order__activity_type_icon
@@ -3831,111 +4388,6 @@ msgstr "ID de «Gestionado por». Referencia al registro vinculado."
 #: model:ir.model.fields,help:fieldservice.field_fsm_team__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "Icono de Material Symbols, por ejemplo, checklist"
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_account
-msgid "Module Fieldservice Account."
-msgstr "Módulo Fieldservice Account."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_activity
-msgid "Module Fieldservice Activity."
-msgstr "Módulo Fieldservice Activity."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_agreement
-msgid "Module Fieldservice Agreement."
-msgstr "Módulo Fieldservice Agreement."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_change_management
-msgid "Module Fieldservice Change Management."
-msgstr "Módulo Fieldservice Change Management."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_crm
-msgid "Module Fieldservice Crm."
-msgstr "Módulo Fieldservice Crm."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_distribution
-msgid "Module Fieldservice Distribution."
-msgstr "Módulo Fieldservice Distribution."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_fleet
-msgid "Module Fieldservice Fleet."
-msgstr "Módulo Fieldservice Fleet."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_location_builder
-msgid "Module Fieldservice Location Builder."
-msgstr "Módulo Fieldservice Location Builder."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_maintenance
-msgid "Module Fieldservice Maintenance."
-msgstr "Módulo Fieldservice Maintenance."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_project
-msgid "Module Fieldservice Project."
-msgstr "Módulo Fieldservice Project."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_purchase
-msgid "Module Fieldservice Purchase."
-msgstr "Módulo Fieldservice Purchase."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_recurring
-msgid "Module Fieldservice Recurring."
-msgstr "Módulo Fieldservice Recurring."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_repair
-msgid "Module Fieldservice Repair."
-msgstr "Módulo Fieldservice Repair."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_route
-msgid "Module Fieldservice Route."
-msgstr "Módulo Fieldservice Route."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_sale
-msgid "Module Fieldservice Sale."
-msgstr "Módulo Fieldservice Sale."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_size
-msgid "Module Fieldservice Size."
-msgstr "Módulo Fieldservice Size."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_skill
-msgid "Module Fieldservice Skill."
-msgstr "Módulo Fieldservice Skill."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_stock
-msgid "Module Fieldservice Stock."
-msgstr "Módulo Fieldservice Stock."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_substatus
-msgid "Module Fieldservice Substatus."
-msgstr "Módulo Fieldservice Substatus."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_timeline
-msgid "Module Fieldservice Timeline."
-msgstr "Módulo Fieldservice Timeline."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__module_fieldservice_vehicle
-msgid "Module Fieldservice Vehicle."
-msgstr "Módulo Fieldservice Vehicle."
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_team__name
@@ -3953,11 +4405,6 @@ msgstr ""
 "La orden %(order)s comienza el %(date)s, que es festivo (%(holiday)s). Elija"
 " otra fecha de inicio o quite el día de los festivos del calendario de "
 "horario laboral."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_team__order_ids
-msgid "Order Ids. Many-to-many / one-to-many relation collection."
-msgstr "IDs de órdenes. Colección de relación muchos a muchos / uno a muchos."
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_order__priority
@@ -3987,15 +4434,8 @@ msgstr ""
 "Mantenimiento). Determina las plantillas."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_equipment__owned_by_id
-msgid "Owned By Id. Linked record reference."
-msgstr "ID de «Propiedad de». Referencia al registro vinculado."
-
-#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__owned_location_ids
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__owned_location_ids
-#: model:ir.model.fields,help:fieldservice.field_res_partner__owned_location_ids
-#: model:ir.model.fields,help:fieldservice.field_res_users__owned_location_ids
 msgid "Owned Location Ids. Many-to-many / one-to-many relation collection."
 msgstr ""
 "IDs de ubicaciones propias. Colección de relación muchos a muchos / uno a "
@@ -4024,41 +4464,14 @@ msgstr ""
 "sede central → centro → planta → sala)."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_category__parent_id
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__parent_id
-#: model:ir.model.fields,help:fieldservice.field_fsm_tag__parent_id
-msgid "Parent Id. Linked record reference."
-msgstr "ID del padre. Referencia al registro vinculado."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__parent_path
-msgid "Parent Path."
-msgstr "Ruta del padre."
-
-#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_equipment__parent_id
 msgid "Parent equipment (e.g. boiler → pump component)."
 msgstr "Equipo padre (p. ej. caldera → componente de bomba)."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_person_calendar_filter__person_checked
-msgid "Person Checked."
-msgstr "Persona marcada."
-
-#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__territory_manager_id
-#: model:ir.model.fields,help:fieldservice.field_fsm_location_person__person_id
-#: model:ir.model.fields,help:fieldservice.field_fsm_person_calendar_filter__person_id
-#: model:ir.model.fields,help:fieldservice.field_res_territory__person_id
 msgid "Person Id. Linked record reference."
 msgstr "ID de la persona. Referencia al registro vinculado."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_order__person_ids
-#: model:ir.model.fields,help:fieldservice.field_res_territory__person_ids
-msgid "Person Ids. Many-to-many / one-to-many relation collection."
-msgstr ""
-"IDs de personas. Colección de relación muchos a muchos / uno a muchos."
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__phone_mobile_search
@@ -4097,7 +4510,6 @@ msgid "Rtc Session"
 msgstr "Sesión de comunicación en tiempo real"
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_company__search_on_complete_name
 #: model:ir.model.fields,help:fieldservice.field_res_config_settings__search_on_complete_name
 msgid "Search On Complete Name."
 msgstr "Buscar por el nombre completo."
@@ -4105,8 +4517,6 @@ msgstr "Buscar por el nombre completo."
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__service_location_id
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__service_location_id
-#: model:ir.model.fields,help:fieldservice.field_res_partner__service_location_id
-#: model:ir.model.fields,help:fieldservice.field_res_users__service_location_id
 msgid "Service Location Id. Linked record reference."
 msgstr "ID de la ubicación de servicio. Referencia al registro vinculado."
 
@@ -4115,21 +4525,6 @@ msgstr "ID de la ubicación de servicio. Referencia al registro vinculado."
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_person__should_be_geolocalized
 msgid "Should Be Geolocalized"
 msgstr "Debe geolocalizarse"
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_order__signature
-msgid "Signature."
-msgstr "Firma."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_order__signed_by
-msgid "Signed By."
-msgstr "Firmado por."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_order__signed_on
-msgid "Signed On."
-msgstr "Firmado el."
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_order__category_ids
@@ -4141,15 +4536,9 @@ msgstr ""
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_equipment__stage_id
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__stage_id
-#: model:ir.model.fields,help:fieldservice.field_fsm_model_mixin__stage_id
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__stage_id
 msgid "Stage Id. Linked record reference."
 msgstr "ID de la etapa. Referencia al registro vinculado."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_team__stage_ids
-msgid "Stage Ids. Many-to-many / one-to-many relation collection."
-msgstr "IDs de etapas. Colección de relación muchos a muchos / uno a muchos."
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__application_statistics
@@ -4191,11 +4580,6 @@ msgid "Tag label."
 msgstr "Nombre de la etiqueta."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_stage__team_ids
-msgid "Team Ids. Many-to-many / one-to-many relation collection."
-msgstr "IDs de equipos. Colección de relación muchos a muchos / uno a muchos."
-
-#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__has_vat
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__has_vat
 msgid ""
@@ -4204,12 +4588,6 @@ msgid ""
 msgstr ""
 "Campo técnico que indica si el NIF no es un valor de marcador. Devuelve "
 "False para valores de marcador como '/', 'NA', 'na' o una cadena vacía."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_person__territory_ids
-msgid "Territory Ids. Many-to-many / one-to-many relation collection."
-msgstr ""
-"IDs de territorios. Colección de relación muchos a muchos / uno a muchos."
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__main_user_id
@@ -4237,22 +4615,10 @@ msgstr ""
 " trasladado)."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_template__type_id
-msgid "Type Id. Linked record reference."
-msgstr "ID del tipo. Referencia al registro vinculado."
-
-#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__type
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__type
-#: model:ir.model.fields,help:fieldservice.field_res_partner__type
-#: model:ir.model.fields,help:fieldservice.field_res_users__type
 msgid "Type."
 msgstr "Tipo."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_person_calendar_filter__user_id
-msgid "User Id. Linked record reference."
-msgstr "ID del usuario. Referencia al registro vinculado."
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_order__scheduled_date_start

@@ -133,8 +133,26 @@ msgstr "Werkbon"
 
 #. module: fieldservice_timesheet
 #: model:ir.model.fields,help:fieldservice_timesheet.field_account_analytic_line__fsm_order_id
-msgid "Fsm Order Id. Linked record reference."
-msgstr "Werkbon. Verwijzing naar het gekoppelde record."
+msgid ""
+"Field service order this time was spent on; only orders that have a project "
+"can be chosen. Lets you group timesheets by order, e.g. to see all hours "
+"spent on one installation visit."
+msgstr ""
+"Werkbon waaraan deze tijd is besteed; alleen werkbonnen met een project "
+"kunnen worden gekozen. Hiermee groepeert u urenstaten per werkbon, "
+"bijvoorbeeld om alle uren van één installatiebezoek te zien."
+
+#. module: fieldservice_timesheet
+#: model:ir.model.fields,help:fieldservice_timesheet.field_fsm_order__timesheet_ids
+msgid ""
+"Hours logged on this order, e.g. 3 hours for the fitter installing a shower."
+" The tab only appears when the order has a project; new lines default to the"
+" order's project and task, so the hours count on that project."
+msgstr ""
+"Uren die op deze werkbon zijn geschreven, bijvoorbeeld 3 uur van de monteur "
+"voor het plaatsen van een douche. Het tabblad verschijnt alleen als de "
+"werkbon een project heeft; nieuwe regels krijgen standaard het project en de"
+" taak van de werkbon, zodat de uren op dat project tellen."
 
 #. module: fieldservice_timesheet
 #: model:ir.model.fields,field_description:fieldservice_timesheet.field_account_analytic_line__id
@@ -147,11 +165,6 @@ msgstr "ID"
 #: model:ir.model.fields,field_description:fieldservice_timesheet.field_fsm_order__timesheet_ids
 msgid "Timesheet"
 msgstr "Urenstaat"
-
-#. module: fieldservice_timesheet
-#: model:ir.model.fields,help:fieldservice_timesheet.field_fsm_order__timesheet_ids
-msgid "Timesheet Ids. Many-to-many / one-to-many relation collection."
-msgstr "Urenstaten. Verzameling gekoppelde records."
 
 #. module: fieldservice_timesheet
 #: model:ir.module.module,summary:base.module_fieldservice_timesheet

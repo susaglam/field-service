@@ -87,6 +87,20 @@ msgid "Sales Order Line"
 msgstr "Satış Sipariş Satırı"
 
 #. module: fieldservice_sale
+#: model:ir.model.fields,help:fieldservice_sale.field_sale_order_line__qty_delivered_method
+msgid ""
+"Set from the product: how the line's delivered quantity is updated. Manual: "
+"typed in. Analytic: from posted expenses. Timesheets: hours on linked tasks."
+" Stock Moves: from transfers. Field Service Order: the full quantity counts "
+"as delivered once the line's field service order reaches Completed."
+msgstr ""
+"Üründen belirlenir: satırın teslim edilen miktarının nasıl güncellendiği. "
+"Manuel: elle girilir. Analitik: kayda alınan masraflardan. Zaman "
+"çizelgeleri: bağlı görevlerdeki saatlerden. Stok hareketleri: "
+"transferlerden. Saha Servis Siparişi: satırın siparişi Tamamlandı aşamasına "
+"gelince tüm miktar teslim edilmiş sayılır."
+
+#. module: fieldservice_sale
 #: model:ir.model.fields,field_description:fieldservice_sale.field_product_product__service_type
 #: model:ir.model.fields,field_description:fieldservice_sale.field_product_template__service_type
 msgid "Track Service"
@@ -280,17 +294,11 @@ msgid "Field Service - Sales"
 msgstr "Saha Servis - Satış"
 
 #. module: fieldservice_sale
-#: model:ir.model.fields,help:fieldservice_sale.field_sale_order_line__qty_delivered_method
-msgid "Qty Delivered Method. Quantity value."
-msgstr "Teslim edilen miktar yöntemi. Miktar değeri."
-
-#. module: fieldservice_sale
 #: model:ir.module.module,summary:base.module_fieldservice_sale
 msgid "Sell field services."
 msgstr "Saha servislerini satın."
 
 #. module: fieldservice_sale
 #: model:ir.model.fields,help:fieldservice_sale.field_product_product__service_type
-#: model:ir.model.fields,help:fieldservice_sale.field_product_template__service_type
 msgid "Service Type."
 msgstr "Hizmet türü."

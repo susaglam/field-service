@@ -8,7 +8,11 @@ class FSMStage(models.Model):
     _inherit = "fsm.stage"
 
     is_invoiceable = fields.Boolean(
-        copy=False, help="Is Invoiceable. Boolean flag — true when the condition holds."
+        copy=False,
+        help="Tick this on each stage in which an order is ready to invoice, e.g. "
+        "Completed. When a sale that created field service orders is invoiced, only "
+        "its orders in a ticked stage are linked to the invoice lines. If no stage is "
+        "ticked, orders in any stage are linked.",
     )
 
     def _get_invoiceable_stage(self):

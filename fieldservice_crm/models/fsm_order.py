@@ -8,5 +8,9 @@ class FSMOrder(models.Model):
     _inherit = "fsm.order"
 
     opportunity_id = fields.Many2one(
-        "crm.lead", tracking=True, help="Opportunity Id. Linked record reference."
+        "crm.lead",
+        tracking=True,
+        help="The CRM opportunity this work order belongs to, e.g. the measuring "
+        "visit for a renovation quote. Linked orders are counted on the opportunity's "
+        "FS Orders button; changes to this field are tracked in the chatter.",
     )

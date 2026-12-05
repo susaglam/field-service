@@ -86,6 +86,28 @@ msgid "Repair Orders Count"
 msgstr "Tamir Siparişi Sayısı"
 
 #. module: fieldservice_repair
+#: model:ir.model.fields,help:fieldservice_repair.field_fsm_order__repair_ids
+msgid ""
+"Repair orders created automatically for this work order when its type is a "
+"Repair type: one per equipment on the order, each needing a Current "
+"Inventory Location. Switching the order to a non-repair type cancels them. "
+"Open them with the Repair Orders button."
+msgstr ""
+"Siparişin türü bir Tamir türü olduğunda bu saha servis siparişi için "
+"otomatik oluşturulan tamir siparişleri: siparişteki her ekipman için bir "
+"tane, her birinin Geçerli Envanter Konumu olmalıdır. Sipariş tamir olmayan "
+"bir türe alınırsa iptal edilirler. Tamir Siparişleri düğmesiyle açın."
+
+#. module: fieldservice_repair
+#: model:ir.model.fields,help:fieldservice_repair.field_repair_order__fsm_order_id
+msgid ""
+"Technical: the work order that created this repair order. The Repair Orders "
+"button and list on the work order are based on it."
+msgstr ""
+"Teknik: bu tamir siparişini oluşturan saha servis siparişi. Siparişteki "
+"Tamir Siparişleri düğmesi ve listesi buna dayanır."
+
+#. module: fieldservice_repair
 #. odoo-python
 #: code:addons/fieldservice_repair/models/fsm_order.py:0
 msgid "The repair orders will be cancelled."
@@ -256,21 +278,6 @@ msgid "Field Service - Repair"
 msgstr "Saha Servis - Tamir"
 
 #. module: fieldservice_repair
-#: model:ir.model.fields,help:fieldservice_repair.field_repair_order__fsm_order_id
-msgid "Fsm Order Id. Linked record reference."
-msgstr "Bağlı kayıt: saha servis siparişi."
-
-#. module: fieldservice_repair
 #: model:ir.module.module,summary:base.module_fieldservice_repair
 msgid "Integrate Field Service orders with MRP repair orders"
 msgstr "Saha servis siparişlerini tamir siparişleriyle bütünleştirin"
-
-#. module: fieldservice_repair
-#: model:ir.model.fields,help:fieldservice_repair.field_fsm_order_type__internal_type
-msgid "Internal Type."
-msgstr "Dahili tür."
-
-#. module: fieldservice_repair
-#: model:ir.model.fields,help:fieldservice_repair.field_fsm_order__repair_ids
-msgid "Repair Ids. Many-to-many / one-to-many relation collection."
-msgstr "Bağlı kayıtlar: tamir siparişleri."

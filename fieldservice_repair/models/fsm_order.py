@@ -14,7 +14,10 @@ class FSMOrder(models.Model):
         "fsm_order_id",
         string="Repair Orders",
         readonly=True,
-        help="Repair Ids. Many-to-many / one-to-many relation collection.",
+        help="Repair orders created automatically for this work order when its type "
+        "is a Repair type: one per equipment on the order, each needing a Current "
+        "Inventory Location. Switching the order to a non-repair type cancels them. "
+        "Open them with the Repair Orders button.",
     )
     repair_count = fields.Integer(
         string="Repair Orders Count", compute="_compute_repair_count", store=True

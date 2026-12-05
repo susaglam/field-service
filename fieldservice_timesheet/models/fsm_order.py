@@ -11,5 +11,7 @@ class FSMOrder(models.Model):
         comodel_name="account.analytic.line",
         inverse_name="fsm_order_id",
         string="Timesheet",
-        help="Timesheet Ids. Many-to-many / one-to-many relation collection.",
+        help="Hours logged on this order, e.g. 3 hours for the fitter installing a "
+        "shower. The tab only appears when the order has a project; new lines default "
+        "to the order's project and task, so the hours count on that project.",
     )

@@ -9,5 +9,7 @@ class ProcurementGroup(models.Model):
     fsm_order_id = fields.Many2one(
         "fsm.order",
         "Field Service Order",
-        help="Fsm Order Id. Linked record reference.",
+        help="Technical: unused. procurement.group no longer exists in Odoo 20 and "
+        "this file is not imported; the link between an order and its transfers now "
+        "lives on stock.reference (Field Service Orders).",
     )

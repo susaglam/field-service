@@ -133,8 +133,26 @@ msgstr "Saha Servis Siparişi"
 
 #. module: fieldservice_timesheet
 #: model:ir.model.fields,help:fieldservice_timesheet.field_account_analytic_line__fsm_order_id
-msgid "Fsm Order Id. Linked record reference."
-msgstr "Saha servis siparişi. Bağlı kayda başvuru."
+msgid ""
+"Field service order this time was spent on; only orders that have a project "
+"can be chosen. Lets you group timesheets by order, e.g. to see all hours "
+"spent on one installation visit."
+msgstr ""
+"Bu sürenin harcandığı saha servis siparişi; yalnızca projesi olan siparişler"
+" seçilebilir. Çalışma çizelgelerini siparişe göre gruplamanızı sağlar, "
+"örneğin tek bir montaj ziyaretine harcanan tüm saatleri görmek için."
+
+#. module: fieldservice_timesheet
+#: model:ir.model.fields,help:fieldservice_timesheet.field_fsm_order__timesheet_ids
+msgid ""
+"Hours logged on this order, e.g. 3 hours for the fitter installing a shower."
+" The tab only appears when the order has a project; new lines default to the"
+" order's project and task, so the hours count on that project."
+msgstr ""
+"Bu siparişe yazılan saatler, örneğin duş montajı için teknisyenin 3 saati. "
+"Sekme yalnızca siparişin bir projesi varsa görünür; yeni satırlar varsayılan"
+" olarak siparişin projesini ve görevini alır, böylece saatler o projeye "
+"işlenir."
 
 #. module: fieldservice_timesheet
 #: model:ir.model.fields,field_description:fieldservice_timesheet.field_account_analytic_line__id
@@ -147,11 +165,6 @@ msgstr "ID"
 #: model:ir.model.fields,field_description:fieldservice_timesheet.field_fsm_order__timesheet_ids
 msgid "Timesheet"
 msgstr "Çalışma Çizelgesi"
-
-#. module: fieldservice_timesheet
-#: model:ir.model.fields,help:fieldservice_timesheet.field_fsm_order__timesheet_ids
-msgid "Timesheet Ids. Many-to-many / one-to-many relation collection."
-msgstr "Zaman çizelgeleri. Bağlı kayıtlar listesi."
 
 #. module: fieldservice_timesheet
 #: model:ir.module.module,summary:base.module_fieldservice_timesheet

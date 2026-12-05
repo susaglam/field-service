@@ -10,5 +10,8 @@ class FSMTemplate(models.Model):
     skill_ids = fields.Many2many(
         "hr.skill",
         string="Required Skills",
-        help="Skill Ids. Many-to-many / one-to-many relation collection.",
+        help="Skills a worker needs for orders made from this template. Choosing the "
+        "template on an order copies them into its Required Skills, so Assigned To "
+        "only offers qualified workers. Example: the template Boiler service requires "
+        "Gas certificate.",
     )

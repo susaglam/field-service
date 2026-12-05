@@ -131,7 +131,11 @@ msgstr ""
 
 #. module: fieldservice_calendar
 #: model:ir.model.fields,help:fieldservice_calendar.field_fsm_order__calendar_event_id
-msgid "Calendar Event Id. Linked record reference."
+msgid ""
+"Calendar event of this order, created automatically when the order's team "
+"has a Team's calendar and the order has a scheduled start. The team calendar"
+" user and the assigned worker are invited; changes to time, location or "
+"worker are copied to the event, and moving the event moves the order."
 msgstr ""
 
 #. module: fieldservice_calendar
@@ -154,11 +158,6 @@ msgstr ""
 #. module: fieldservice_calendar
 #: model:ir.model,name:fieldservice_calendar.model_fsm_team
 msgid "Field Service Team"
-msgstr ""
-
-#. module: fieldservice_calendar
-#: model:ir.model.fields,help:fieldservice_calendar.field_calendar_event__fsm_order_id
-msgid "Fsm Order Id. Linked record reference."
 msgstr ""
 
 #. module: fieldservice_calendar
@@ -186,4 +185,12 @@ msgstr ""
 #. module: fieldservice_calendar
 #: model:ir.model.fields,field_description:fieldservice_calendar.field_fsm_team__calendar_user_id
 msgid "Team's calendar"
+msgstr ""
+
+#. module: fieldservice_calendar
+#: model:ir.model.fields,help:fieldservice_calendar.field_calendar_event__fsm_order_id
+msgid ""
+"Technical: the field service order this event was created for; moving the "
+"event or changing its attendees updates that order's scheduled start, "
+"duration and assigned worker."
 msgstr ""

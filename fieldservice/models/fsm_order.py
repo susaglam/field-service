@@ -180,10 +180,27 @@ class FSMOrder(models.Model):
     )
 
     # Signature
-    signed_by = fields.Char(copy=False, readonly=True, help="Signed By.")
-    signed_on = fields.Datetime(copy=False, readonly=True, help="Signed On.")
+    signed_by = fields.Char(
+        copy=False,
+        readonly=True,
+        help="Name of the person who signed the work order, entered in the Sign "
+        "dialog. The Sign button appears when the order's stage requires a customer "
+        "signature; signing again replaces the name.",
+    )
+    signed_on = fields.Datetime(
+        copy=False,
+        readonly=True,
+        help="Date and time the work order was signed, filled in automatically by the "
+        "Sign dialog. Signing again overwrites it with the new moment.",
+    )
     signature = fields.Image(
-        copy=False, max_width=1024, max_height=1024, readonly=True, help="Signature."
+        copy=False,
+        max_width=1024,
+        max_height=1024,
+        readonly=True,
+        help="The customer's signature as drawn in the Sign dialog, for example on "
+        "the fitter's tablet when the job is handed over. It is also posted in the "
+        "chatter as an attachment; signing again replaces it.",
     )
     require_signature = fields.Boolean(related="stage_id.require_signature")
 
@@ -226,7 +243,10 @@ class FSMOrder(models.Model):
     person_ids = fields.Many2many(
         "fsm.person",
         string="Field Service Workers",
-        help="Person Ids. Many-to-many / one-to-many relation collection.",
+        help="Workers requested for this job besides the one in Assigned To, for "
+        "example a second fitter for a heavy bathtub. The list opens filtered on "
+        "workers linked to the order's location. Users who may only see their own "
+        "orders also see orders where they are listed here.",
     )
 
     # Planning
@@ -277,7 +297,10 @@ class FSMOrder(models.Model):
         help="Actual duration in hours",
     )
     current_date = fields.Datetime(
-        default=fields.Datetime.now, store=True, help="Current Date. Date value."
+        default=fields.Datetime.now,
+        store=True,
+        help="Technical: filled with the moment the work order was created and never "
+        "updated afterwards. No view, report or rule uses it.",
     )
 
     # Location

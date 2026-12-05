@@ -7,9 +7,19 @@ from odoo import fields, models
 class FSMOrder(models.Model):
     _inherit = "fsm.order"
 
-    sale_id = fields.Many2one("sale.order", help="Sale Id. Linked record reference.")
+    sale_id = fields.Many2one(
+        "sale.order",
+        help="Sales order this field service order was created from, set when the "
+        "sale is confirmed with a product that creates field service orders. Used to "
+        "show the order on the sale and to link it to the invoice lines when the sale "
+        "is invoiced.",
+    )
     sale_line_id = fields.Many2one(
-        "sale.order.line", help="Sale Line Id. Linked record reference."
+        "sale.order.line",
+        help="Sales order line this order was created for, when the product creates "
+        "one order per sale order line; empty for an order made once per sale. When "
+        "this order reaches Completed, the line's delivered quantity is set to the "
+        "ordered quantity.",
     )
 
     def action_view_sales(self):

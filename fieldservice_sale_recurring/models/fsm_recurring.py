@@ -9,7 +9,11 @@ class FSMRecurring(models.Model):
     _inherit = "fsm.recurring"
 
     sale_line_id = fields.Many2one(
-        "sale.order.line", help="Sale Line Id. Linked record reference."
+        "sale.order.line",
+        help="Sales order line this recurring order was created from, when a sale "
+        "with a product set to Create a recurring order was confirmed. The orders it "
+        "generates carry the same line, so they can be invoiced from the sale; the "
+        "Sale Orders button opens it.",
     )
 
     def action_view_sales(self):

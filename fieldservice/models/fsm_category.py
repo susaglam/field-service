@@ -10,11 +10,20 @@ class FSMCategory(models.Model):
 
     name = fields.Char(required=True)
     parent_id = fields.Many2one(
-        "fsm.category", string="Parent", help="Parent Id. Linked record reference."
+        "fsm.category",
+        string="Parent",
+        help="Places this category under a broader one, so categories form a tree "
+        "such as Sanitary/Plumbing. The category list then shows the full path. It "
+        "only changes how the name is shown: workers and orders keep exactly the "
+        "categories you pick.",
     )
     color = fields.Integer("Color Index", default=10)
     full_name = fields.Char(compute="_compute_full_name")
-    description = fields.Char(help="Description.")
+    description = fields.Char(
+        help="Short explanation of what this category stands for, shown next to the "
+        "name in the category list. Example: Fitters certified to connect gas "
+        "appliances."
+    )
     company_id = fields.Many2one(
         "res.company",
         string="Company",

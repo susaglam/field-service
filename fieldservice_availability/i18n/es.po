@@ -23,6 +23,15 @@ msgid "A blackout day with this date already exists!"
 msgstr "¡Ya existe un día de bloqueo con esta fecha!"
 
 #. module: fieldservice_availability
+#: model:ir.model.fields,help:fieldservice_availability.field_fsm_stress_day__date
+msgid ""
+"A date with extra high demand, e.g. the first Monday after the summer "
+"construction holiday, when many renovation jobs start again. Each date can "
+"exist only once. It is a marker for planners: no module in this installation"
+" changes planning because of it yet."
+msgstr ""
+
+#. module: fieldservice_availability
 #: model:ir.model.constraint,message:fieldservice_availability.constraint_fsm_stress_day_unique_stress_day
 msgid "A stress day with this date already exists!"
 msgstr "¡Ya existe un día de alta demanda con esta fecha!"
@@ -101,6 +110,15 @@ msgid "Customize the order of time ranges. Lower numbers are shown first."
 msgstr ""
 "Personaliza el orden de los rangos de tiempo. Los números más bajos se "
 "muestran primero."
+
+#. module: fieldservice_availability
+#: model:ir.model.fields,help:fieldservice_availability.field_fsm_blackout_day__date
+msgid ""
+"Date on which no field service work may be planned, e.g. 27 April (King's "
+"Day). Each date can exist only once. It takes effect through blackout groups"
+" linked to a route: orders on that route cannot be scheduled to start on "
+"this day (only at the given postal code, if one is filled in)."
+msgstr ""
 
 #. module: fieldservice_availability
 #: model:ir.model.fields,field_description:fieldservice_availability.field_fsm_blackout_group__fsm_blackout_day_ids
@@ -207,6 +225,15 @@ msgstr "Día de alta demanda"
 #: model:ir.ui.menu,name:fieldservice_availability.menu_fsm_stress_days_root
 msgid "Stress Days"
 msgstr "Días de alta demanda"
+
+#. module: fieldservice_availability
+#: model:ir.model.fields,help:fieldservice_availability.field_fsm_blackout_group__fsm_blackout_day_ids
+msgid ""
+"The blackout days in this group, e.g. group Public holidays 2027 with New "
+"Year's Day, Easter Monday and King's Day. Link the group to a route and "
+"orders on that route cannot be scheduled on these days. A day can belong to "
+"several groups."
+msgstr ""
 
 #. module: fieldservice_availability
 #. odoo-python
@@ -338,24 +365,8 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_availability
-#: model:ir.model.fields,help:fieldservice_availability.field_fsm_blackout_day__date
-#: model:ir.model.fields,help:fieldservice_availability.field_fsm_stress_day__date
-msgid "Date."
-msgstr ""
-
-#. module: fieldservice_availability
-#: model:ir.model.fields,help:fieldservice_availability.field_fsm_delivery_time_range__end_time
-msgid "End Time."
-msgstr ""
-
-#. module: fieldservice_availability
 #: model:ir.module.module,shortdesc:base.module_fieldservice_availability
 msgid "Fieldservice Availability"
-msgstr ""
-
-#. module: fieldservice_availability
-#: model:ir.model.fields,help:fieldservice_availability.field_fsm_blackout_group__fsm_blackout_day_ids
-msgid "Fsm Blackout Day Ids. Many-to-many / one-to-many relation collection."
 msgstr ""
 
 #. module: fieldservice_availability
@@ -367,5 +378,17 @@ msgstr ""
 
 #. module: fieldservice_availability
 #: model:ir.model.fields,help:fieldservice_availability.field_fsm_delivery_time_range__start_time
-msgid "Start Time."
+msgid ""
+"Time of day this delivery slot begins, entered as hours:minutes, e.g. 08:00 "
+"for a morning slot 08:00 - 12:00. Must be earlier than the end time; the "
+"slot's name is built from both. The slots are a reference list: no module in"
+" this installation books orders into them yet."
+msgstr ""
+
+#. module: fieldservice_availability
+#: model:ir.model.fields,help:fieldservice_availability.field_fsm_delivery_time_range__end_time
+msgid ""
+"Time of day this delivery slot ends, e.g. 12:00 for the morning slot 08:00 -"
+" 12:00 and 17:00 for the afternoon slot 12:00 - 17:00. Must be later than "
+"the start time; slots may overlap."
 msgstr ""

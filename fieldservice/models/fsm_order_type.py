@@ -13,5 +13,8 @@ class FSMOrderType(models.Model):
     internal_type = fields.Selection(
         selection=[("fsm", "FSM")],
         default="fsm",
-        help="Internal Type.",
+        help="Tells Odoo which built-in flow work orders of this type follow. FSM is "
+        "a plain field service visit. Extra modules add values: Repair creates a "
+        "repair order per equipment, Maintenance creates maintenance requests for the "
+        "order's equipment.",
     )

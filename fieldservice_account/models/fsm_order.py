@@ -12,7 +12,9 @@ class FSMOrder(models.Model):
         "fsm_order_id",
         "account_move_line_id",
         copy=False,
-        help="Invoice Lines.",
+        help="Technical: the invoice lines that bill this order, filled when the sale "
+        "that created it is invoiced; feeds the Invoices/Bills button and keeps the "
+        "order from being linked to a second invoice.",
     )
 
     invoice_ids = fields.Many2many(

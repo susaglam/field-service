@@ -15,5 +15,8 @@ class FieldServiceBlackoutGroup(models.Model):
         "fsm_blackout_group_id",
         "fsm_blackout_day_id",
         string="Days",
-        help="Fsm Blackout Day Ids. Many-to-many / one-to-many relation collection.",
+        help="The blackout days in this group, e.g. group Public holidays 2027 with "
+        "New Year's Day, Easter Monday and King's Day. Link the group to a route and "
+        "orders on that route cannot be scheduled on these days. A day can belong to "
+        "several groups.",
     )

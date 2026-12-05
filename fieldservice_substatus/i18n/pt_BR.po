@@ -54,6 +54,15 @@ msgid "Field Service Stage"
 msgstr "Estágio do Serviço de Campo"
 
 #. module: fieldservice_substatus
+#: model:ir.model.fields,help:fieldservice_substatus.field_fsm_order__sub_stage_id
+msgid ""
+"Finer status within the order's stage, e.g. Waiting for parts or Customer "
+"not home. Moving the order to another stage sets that stage's default sub-"
+"status; the list offers only the sub-statuses allowed for the current stage."
+" Changes are logged in the chatter."
+msgstr ""
+
+#. module: fieldservice_substatus
 #: model:ir.model.fields,field_description:fieldservice_substatus.field_fsm_order__id
 #: model:ir.model.fields,field_description:fieldservice_substatus.field_fsm_stage__id
 #: model:ir.model.fields,field_description:fieldservice_substatus.field_fsm_stage_status__id
@@ -91,6 +100,22 @@ msgstr "Sub-Status Potenciais"
 #: model:ir.ui.menu,name:fieldservice_substatus.menu_fsm_stage_status
 msgid "Sub-Status"
 msgstr "Sub-Status"
+
+#. module: fieldservice_substatus
+#: model:ir.model.fields,help:fieldservice_substatus.field_fsm_stage__sub_stage_id
+msgid ""
+"Sub-status an order gets when it enters this stage; new orders in the "
+"default stage start with it too. Choosing it resets Potential Sub-Statuses "
+"to just this one. Applies to order stages only."
+msgstr ""
+
+#. module: fieldservice_substatus
+#: model:ir.model.fields,help:fieldservice_substatus.field_fsm_stage__sub_stage_ids
+msgid ""
+"Sub-statuses users can pick on an order while it is in this stage, besides "
+"the default one, e.g. Waiting for parts and Customer not home. Applies to "
+"order stages only."
+msgstr ""
 
 #. module: fieldservice_substatus
 #: model:mail.message.subtype,description:fieldservice_substatus.fso_substatus_changed
@@ -273,15 +298,4 @@ msgstr ""
 #. module: fieldservice_substatus
 #: model:ir.module.module,shortdesc:base.module_fieldservice_substatus
 msgid "Field Service - Sub-Status"
-msgstr ""
-
-#. module: fieldservice_substatus
-#: model:ir.model.fields,help:fieldservice_substatus.field_fsm_order__sub_stage_id
-#: model:ir.model.fields,help:fieldservice_substatus.field_fsm_stage__sub_stage_id
-msgid "Sub Stage Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_substatus
-#: model:ir.model.fields,help:fieldservice_substatus.field_fsm_stage__sub_stage_ids
-msgid "Sub Stage Ids. Many-to-many / one-to-many relation collection."
 msgstr ""

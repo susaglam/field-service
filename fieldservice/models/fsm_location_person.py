@@ -15,14 +15,19 @@ class FSMLocationPerson(models.Model):
         string="Location",
         required=True,
         index=True,
-        help="Location Id. Linked record reference.",
+        help="The location this worker is preferred for. A worker can be linked to "
+        "the same location only once; the link shows both on the location's Preferred "
+        "Workers tab and on the worker's Linked Locations tab.",
     )
     person_id = fields.Many2one(
         "fsm.person",
         string="Worker",
         required=True,
         index=True,
-        help="Person Id. Linked record reference.",
+        help="The worker preferred for this location, for example the fitter who "
+        "already knows the house. Drag the lines to rank them. When you request "
+        "workers on a work order at this location, the list opens filtered on these "
+        "workers.",
     )
     sequence = fields.Integer(required=True, default="10")
     phone = fields.Char(related="person_id.phone")

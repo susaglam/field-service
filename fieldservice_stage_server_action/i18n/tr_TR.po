@@ -158,11 +158,6 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_stage_server_action
-#: model:ir.model.fields,help:fieldservice_stage_server_action.field_fsm_stage__action_id
-msgid "Action Id. Linked record reference."
-msgstr "Bağlı kayıt: sunucu eylemi."
-
-#. module: fieldservice_stage_server_action
 #: model:ir.model.fields,field_description:fieldservice_stage_server_action.field_fsm_order__display_name
 #: model:ir.model.fields,field_description:fieldservice_stage_server_action.field_fsm_stage__display_name
 msgid "Display Name"
@@ -193,3 +188,16 @@ msgstr "Saha Servis - Aşama Sunucu Eylemi"
 #: model:ir.model.fields,field_description:fieldservice_stage_server_action.field_fsm_stage__id
 msgid "ID"
 msgstr "Kimlik"
+
+#. module: fieldservice_stage_server_action
+#: model:ir.model.fields,help:fieldservice_stage_server_action.field_fsm_stage__action_id
+msgid ""
+"Server action that runs automatically each time an order enters this stage, "
+"or is created in it, with that order as the record. Example: an action that "
+"emails the customer when the order reaches Completed. Only order stages "
+"trigger it; leave empty for no automation."
+msgstr ""
+"Bir sipariş bu aşamaya her geçtiğinde ya da bu aşamada oluşturulduğunda, o "
+"siparişi kayıt olarak alıp otomatik çalışan sunucu eylemi. Örnek: sipariş "
+"Tamamlandı aşamasına ulaştığında müşteriye e-posta gönderen bir eylem. "
+"Yalnızca sipariş aşamaları tetikler; otomasyon istemiyorsanız boş bırakın."

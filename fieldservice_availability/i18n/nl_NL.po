@@ -20,6 +20,19 @@ msgid "A blackout day with this date already exists!"
 msgstr "Er bestaat al een blokkadedag met deze datum!"
 
 #. module: fieldservice_availability
+#: model:ir.model.fields,help:fieldservice_availability.field_fsm_stress_day__date
+msgid ""
+"A date with extra high demand, e.g. the first Monday after the summer "
+"construction holiday, when many renovation jobs start again. Each date can "
+"exist only once. It is a marker for planners: no module in this installation"
+" changes planning because of it yet."
+msgstr ""
+"Een datum met extra veel vraag, bijv. de eerste maandag na de bouwvak, als "
+"veel verbouwingen weer starten. Elke datum kan maar één keer bestaan. Het is"
+" een markering voor planners: geen module in deze installatie past de "
+"planning er al op aan."
+
+#. module: fieldservice_availability
 #: model:ir.model.constraint,message:fieldservice_availability.constraint_fsm_stress_day_unique_stress_day
 msgid "A stress day with this date already exists!"
 msgstr "Er bestaat al een drukke dag met deze datum!"
@@ -96,6 +109,20 @@ msgstr "Aangemaakt op"
 #: model:ir.model.fields,help:fieldservice_availability.field_fsm_delivery_time_range__sequence
 msgid "Customize the order of time ranges. Lower numbers are shown first."
 msgstr "Bepaal de volgorde van de tijdvakken. Lagere nummers staan bovenaan."
+
+#. module: fieldservice_availability
+#: model:ir.model.fields,help:fieldservice_availability.field_fsm_blackout_day__date
+msgid ""
+"Date on which no field service work may be planned, e.g. 27 April (King's "
+"Day). Each date can exist only once. It takes effect through blackout groups"
+" linked to a route: orders on that route cannot be scheduled to start on "
+"this day (only at the given postal code, if one is filled in)."
+msgstr ""
+"Datum waarop geen buitendienstwerk gepland mag worden, bijv. 27 april "
+"(Koningsdag). Elke datum kan maar één keer bestaan. Hij werkt via "
+"blokkadegroepen die aan een route gekoppeld zijn: werkbonnen op die route "
+"kunnen niet op deze dag starten (alleen op de opgegeven postcode, als die is"
+" ingevuld)."
 
 #. module: fieldservice_availability
 #: model:ir.model.fields,field_description:fieldservice_availability.field_fsm_blackout_group__fsm_blackout_day_ids
@@ -202,6 +229,19 @@ msgstr "Drukke dag"
 #: model:ir.ui.menu,name:fieldservice_availability.menu_fsm_stress_days_root
 msgid "Stress Days"
 msgstr "Drukke dagen"
+
+#. module: fieldservice_availability
+#: model:ir.model.fields,help:fieldservice_availability.field_fsm_blackout_group__fsm_blackout_day_ids
+msgid ""
+"The blackout days in this group, e.g. group Public holidays 2027 with New "
+"Year's Day, Easter Monday and King's Day. Link the group to a route and "
+"orders on that route cannot be scheduled on these days. A day can belong to "
+"several groups."
+msgstr ""
+"De blokkadedagen in deze groep, bijv. groep Feestdagen 2027 met "
+"Nieuwjaarsdag, tweede paasdag en Koningsdag. Koppel de groep aan een route, "
+"dan kunnen werkbonnen op die route niet op deze dagen worden gepland. Een "
+"dag kan in meerdere groepen staan."
 
 #. module: fieldservice_availability
 #. odoo-python
@@ -333,25 +373,9 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_availability
-#: model:ir.model.fields,help:fieldservice_availability.field_fsm_blackout_day__date
-#: model:ir.model.fields,help:fieldservice_availability.field_fsm_stress_day__date
-msgid "Date."
-msgstr "Datum."
-
-#. module: fieldservice_availability
-#: model:ir.model.fields,help:fieldservice_availability.field_fsm_delivery_time_range__end_time
-msgid "End Time."
-msgstr "Eindtijd."
-
-#. module: fieldservice_availability
 #: model:ir.module.module,shortdesc:base.module_fieldservice_availability
 msgid "Fieldservice Availability"
 msgstr "Buitendienst - Beschikbaarheid"
-
-#. module: fieldservice_availability
-#: model:ir.model.fields,help:fieldservice_availability.field_fsm_blackout_group__fsm_blackout_day_ids
-msgid "Fsm Blackout Day Ids. Many-to-many / one-to-many relation collection."
-msgstr "Gekoppelde records: blokkadedagen."
 
 #. module: fieldservice_availability
 #: model:ir.module.module,summary:base.module_fieldservice_availability
@@ -364,5 +388,24 @@ msgstr ""
 
 #. module: fieldservice_availability
 #: model:ir.model.fields,help:fieldservice_availability.field_fsm_delivery_time_range__start_time
-msgid "Start Time."
-msgstr "Begintijd."
+msgid ""
+"Time of day this delivery slot begins, entered as hours:minutes, e.g. 08:00 "
+"for a morning slot 08:00 - 12:00. Must be earlier than the end time; the "
+"slot's name is built from both. The slots are a reference list: no module in"
+" this installation books orders into them yet."
+msgstr ""
+"Tijdstip waarop dit levertijdvak begint, in uren:minuten, bijv. 08:00 voor "
+"een ochtendvak 08:00 - 12:00. Moet vóór de eindtijd liggen; de naam van het "
+"tijdvak wordt uit beide samengesteld. De tijdvakken zijn een "
+"referentielijst: geen module in deze installatie plant er al werkbonnen in."
+
+#. module: fieldservice_availability
+#: model:ir.model.fields,help:fieldservice_availability.field_fsm_delivery_time_range__end_time
+msgid ""
+"Time of day this delivery slot ends, e.g. 12:00 for the morning slot 08:00 -"
+" 12:00 and 17:00 for the afternoon slot 12:00 - 17:00. Must be later than "
+"the start time; slots may overlap."
+msgstr ""
+"Tijdstip waarop dit levertijdvak eindigt, bijv. 12:00 voor het ochtendvak "
+"08:00 - 12:00 en 17:00 voor het middagvak 12:00 - 17:00. Moet na de "
+"begintijd liggen; tijdvakken mogen overlappen."

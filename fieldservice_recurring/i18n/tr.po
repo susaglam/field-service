@@ -102,6 +102,17 @@ msgid "By Position"
 msgstr "Pozisyona Göre"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__month_day
+msgid ""
+"Calendar day, 1 to 31, on which the order falls when Use Day of Month is on."
+" Example: 15 with a Monthly rule gives the 15th of every month. Months that "
+"lack the day are skipped, so 31 skips April."
+msgstr ""
+"Ayın Gününü Kullan açıkken siparişin düştüğü takvim günü, 1 ile 31 arası. "
+"Örnek: Aylık bir kuralla 15, her ayın 15'ini verir. O günü olmayan aylar "
+"atlanır; 31 nisanı atlar."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__is_exclusive
 msgid ""
 "Checking this box will make this an exclusive rule. Exclusive\n"
@@ -122,6 +133,28 @@ msgstr "Kapandı"
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring_template__company_id
 msgid "Company"
 msgstr "Firma"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring_template__company_id
+msgid ""
+"Company that can use this template; leave empty to share it with all "
+"companies. When the template is chosen, its company is copied to the "
+"recurring order, where an empty company must then be filled in."
+msgstr ""
+"Bu şablonu kullanabilen şirket; tüm şirketlerle paylaşmak için boş bırakın. "
+"Şablon seçildiğinde şirketi yinelenen siparişe kopyalanır; şirket boşsa "
+"orada doldurulması gerekir."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__company_id
+msgid ""
+"Company this recurring order belongs to; every generated order gets the same"
+" company. Defaults to your current company and is overwritten by the "
+"template's company when a recurring template is chosen."
+msgstr ""
+"Bu yinelenen siparişin ait olduğu şirket; oluşturulan her sipariş aynı "
+"şirketi alır. Varsayılan olarak geçerli şirketinizdir; yinelenen şablon "
+"seçildiğinde şablonun şirketiyle değiştirilir."
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__create_uid
@@ -145,6 +178,17 @@ msgid "Daily"
 msgstr "Günlük"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__start_date
+msgid ""
+"Date and time the schedule counts from; generated orders also take its time "
+"of day. Left empty, it is set to the moment you press Start. Later runs "
+"continue from the last generated order that was not cancelled."
+msgstr ""
+"Planın saymaya başladığı tarih ve saat; oluşturulan siparişler de bu saati "
+"alır. Boş bırakılırsa Başlat'a bastığınız an yazılır. Sonraki çalıştırmalar "
+"iptal edilmemiş son siparişten devam eder."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__month_day
 msgid "Day of Month"
 msgstr "Ayın Günü"
@@ -158,6 +202,28 @@ msgstr "Planlanan Günler"
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__dec
 msgid "December"
 msgstr "Aralık"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring_template__description
+msgid ""
+"Default description for recurring orders made from this template. It is "
+"copied into the recurring order when the template is chosen, and from there "
+"into each order it generates."
+msgstr ""
+"Bu şablondan oluşturulan yinelenen siparişler için varsayılan açıklama. "
+"Şablon seçildiğinde yinelenen siparişe, oradan da oluşturduğu her siparişe "
+"kopyalanır."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring_template__fsm_frequency_set_id
+msgid ""
+"Default schedule for recurring orders made from this template, e.g. every 12"
+" months. Copied into the recurring order when the template is chosen; it can"
+" still be changed there."
+msgstr ""
+"Bu şablondan oluşturulan yinelenen siparişler için varsayılan plan, örneğin "
+"12 ayda bir. Şablon seçildiğinde yinelenen siparişe kopyalanır; orada yine "
+"değiştirilebilir."
 
 #. module: fieldservice_recurring
 #: model_terms:ir.actions.act_window,help:fieldservice_recurring.action_fsm_frequency_set
@@ -213,6 +279,17 @@ msgstr "Bitiş Tarihi"
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__equipment_ids
 msgid "Equipment"
 msgstr "Ekipman"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__equipment_ids
+msgid ""
+"Equipment at the location that the generated orders are about; each new "
+"order gets this equipment list. Example: the boiler and the water heater "
+"serviced every year."
+msgstr ""
+"Oluşturulan siparişlerin ilgili olduğu, konumdaki ekipman; her yeni sipariş "
+"bu ekipman listesini alır. Örnek: her yıl bakımı yapılan kombi ve su "
+"ısıtıcısı."
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__is_exclusive
@@ -416,6 +493,18 @@ msgid "June"
 msgstr "Haziran"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__use_setpos
+msgid ""
+"Keep only one occurrence per period instead of all, chosen with By Position."
+" Example: Monthly with Monday to Friday ticked and position -1 gives the "
+"last working day of each month; position 1 gives the first."
+msgstr ""
+"Her dönemde tüm tarihler yerine yalnızca birini tutar; hangisi olacağı "
+"Konuma Göre alanındaki sıra numarasıyla seçilir. Örnek: pazartesi-cuma "
+"işaretli Aylık kuralda sıra -1 her ayın son iş gününü, 1 ise ilk iş gününü "
+"verir."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__write_uid
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency_set__write_uid
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__write_uid
@@ -435,6 +524,19 @@ msgstr "Son Güncellenme"
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency_set__buffer_late
 msgid "Late Buffer"
 msgstr "Geç Tampon"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__use_bymonth
+msgid ""
+"Limit this rule to the months ticked below; dates in other months are "
+"skipped. In an exclusive rule the ticked months are left out instead. "
+"Example: a Weekly rule with April to September ticked plans outdoor work in "
+"those months only."
+msgstr ""
+"Bu kuralı aşağıda işaretlenen aylarla sınırlar; diğer aylardaki tarihler "
+"atlanır. Özel Kural işaretliyse işaretli aylar tersine hariç tutulur. Örnek:"
+" nisan-eylül işaretli Haftalık bir kural dış mekân işlerini yalnızca bu "
+"aylarda planlar."
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__location_id
@@ -594,6 +696,19 @@ msgid "Orders Count"
 msgstr "Sipariş Sayısı"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__fsm_order_ids
+msgid ""
+"Orders generated by this recurring order. They are created when you press "
+"Start and then daily by the scheduler, up to the frequency set's days ahead."
+" Cancelled orders do not count toward Maximum Orders, and Suspend cancels "
+"the ones not yet closed."
+msgstr ""
+"Bu yinelenen siparişin oluşturduğu siparişler. Başlat'a bastığınızda, "
+"ardından her gün zamanlayıcı tarafından, frekans setindeki ileri gün "
+"sayısına kadar oluşturulurlar. İptal edilen siparişler Maksimum Sipariş'e "
+"sayılmaz; Askıya Al kapanmamış olanları iptal eder."
+
+#. module: fieldservice_recurring
 #. odoo-python
 #: code:addons/fieldservice_recurring/models/fsm_frequency.py:0
 msgid "Position must be between -366 and 366"
@@ -649,6 +764,17 @@ msgid "Recurring in draft"
 msgstr "Taslak tekrarlı iş"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_order__fsm_recurring_id
+msgid ""
+"Recurring order that generated this order; set automatically and read-only. "
+"Open it with the Recurring Order button. The frequency set's early and late "
+"buffers set this order's earliest and latest request dates."
+msgstr ""
+"Bu siparişi oluşturan yinelenen sipariş; otomatik doldurulur ve salt "
+"okunurdur. Yinelenen Sipariş düğmesiyle açılır. Frekans setinin erken ve geç"
+" tamponu, bu siparişin en erken ve en geç talep tarihlerini belirler."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__end_date
 msgid "Recurring orders will not be made after this date"
 msgstr "Bu tarihten sonra tekrarlanan siparişler yapılmayacaktır"
@@ -664,6 +790,18 @@ msgid "Responsible User"
 msgstr "Sorumlu Kullanıcı"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency_set__fsm_frequency_ids
+msgid ""
+"Rules this set combines. Dates from all normal rules are added together, "
+"then dates matching an exclusive rule are removed. Example: a weekly Monday "
+"rule plus an exclusive rule for July gives every Monday except in July."
+msgstr ""
+"Bu setin birleştirdiği kurallar. Tüm normal kuralların tarihleri toplanır, "
+"ardından Özel Kural olarak işaretli bir kurala uyan tarihler çıkarılır. "
+"Örnek: haftalık pazartesi kuralı ile temmuz için bir özel kural, temmuz "
+"dışında her pazartesiyi verir."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__message_has_sms_error
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency_set__message_has_sms_error
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__message_has_sms_error
@@ -675,6 +813,19 @@ msgstr "SMS Ulaştırma hatası"
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__sa
 msgid "Saturday"
 msgstr "Cumartesi"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__fsm_frequency_set_id
+msgid ""
+"Schedule of this recurring order: the frequency rules that decide on which "
+"dates orders are created, how many days ahead they are made and the early "
+"and late buffers. Without a frequency set no orders are generated. Example: "
+"every 6 months on a weekday."
+msgstr ""
+"Bu yinelenen siparişin planı: siparişlerin hangi tarihlerde oluşturulacağını"
+" belirleyen frekans kuralları, kaç gün önceden oluşturulacakları ve erken "
+"ile geç tamponlar. Frekans seti yoksa sipariş oluşturulmaz. Örnek: hafta içi"
+" bir günde 6 ayda bir."
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__scheduled_duration
@@ -758,6 +909,29 @@ msgid "Team"
 msgstr "Ekip"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__team_id
+msgid ""
+"Team that handles the generated orders: each new order is created in this "
+"team, unless its order template sets its own team. Defaults to the first "
+"team available to your company; the team's dashboard card links to its "
+"recurring orders."
+msgstr ""
+"Oluşturulan siparişleri üstlenen takım: sipariş şablonu kendi takımını "
+"belirlemedikçe her yeni sipariş bu takımda açılır. Varsayılan olarak "
+"şirketinizde kullanılabilen ilk takımdır; takımın pano kartı yinelenen "
+"siparişlerine bağlantı verir."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__company_id
+msgid ""
+"Technical: company this frequency rule belongs to; with several companies, "
+"users only see rules of their own companies or rules without a company."
+msgstr ""
+"Teknik: bu frekans kuralının ait olduğu şirket; birden çok şirkette "
+"kullanıcılar yalnızca kendi şirketlerinin ya da şirketi boş olan kuralları "
+"görür."
+
+#. module: fieldservice_recurring
 #: model_terms:ir.ui.view,arch_db:fieldservice_recurring.fsm_recurring_template_form_view
 msgid "Template Description"
 msgstr "Şablon Açıklaması"
@@ -766,6 +940,29 @@ msgstr "Şablon Açıklaması"
 #: model_terms:ir.ui.view,arch_db:fieldservice_recurring.fsm_recurring_template_form_view
 msgid "Template Name"
 msgstr "Şablon Adı"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__fsm_recurring_template_id
+msgid ""
+"Template to start from: choosing it fills in the frequency set, maximum "
+"orders, description, order template, scheduled duration and company. It can "
+"only be changed while the recurring order is in Draft. Example: Annual "
+"boiler maintenance."
+msgstr ""
+"Başlangıç şablonu: seçildiğinde frekans seti, maksimum sipariş, açıklama, "
+"sipariş şablonu, planlanan süre ve şirket doldurulur. Yalnızca yinelenen "
+"sipariş Taslak durumundayken değiştirilebilir. Örnek: Yıllık kombi bakımı."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__description
+msgid ""
+"Text copied into the description of every order this recurring order "
+"generates, e.g. Service the boiler and descale the shower head. Filled from "
+"the recurring template when one is chosen."
+msgstr ""
+"Bu yinelenen siparişin oluşturduğu her siparişin açıklamasına kopyalanan "
+"metin, örneğin Kombi bakımı ve duş başlığının kireç temizliği. Yinelenen "
+"şablon seçildiğinde şablondan doldurulur."
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency_set__buffer_late
@@ -821,6 +1018,18 @@ msgid "Type of the exception activity on record."
 msgstr "Kayıttaki istisna etkinliğinin türü."
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__interval_type
+msgid ""
+"Unit in which this rule repeats: Daily, Weekly, Monthly or Yearly. Together "
+"with Repeat Every it sets the rhythm, e.g. Repeat Every 2 with Weekly gives "
+"a visit every two weeks, and 1 with Yearly an annual boiler service."
+msgstr ""
+"Bu kuralın tekrarlandığı birim: Günlük, Haftalık, Aylık ya da Yıllık. "
+"Tekrarlama Aralığı ile birlikte ritmi belirler, örneğin Tekrarlama Aralığı 2"
+" ve Haftalık iki haftada bir ziyaret, 1 ve Yıllık ise yılda bir kombi bakımı"
+" verir."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__use_bymonthday
 msgid "Use Day of Month"
 msgstr "Ayın Günü'nü Kullan"
@@ -851,6 +1060,248 @@ msgid "Weekly"
 msgstr "Haftalık"
 
 #. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__fr
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Fridays; in "
+"an exclusive rule, Fridays are left out instead. Example: Monthly with "
+"Friday ticked and position -1 gives the last Friday of each month."
+msgstr ""
+"Haftanın Günlerini Kullan açıkken kuralın cuma günlerine düşebilmesi için "
+"işaretleyin; Özel Kural işaretliyse cuma günleri tersine hariç tutulur. "
+"Örnek: cuma işaretli ve sırası -1 olan Aylık kural her ayın son cumasını "
+"verir."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__mo
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Mondays; in "
+"an exclusive rule, Mondays are left out instead. Example: Weekly with Monday"
+" and Thursday ticked gives two visits every week."
+msgstr ""
+"Haftanın Günlerini Kullan açıkken kuralın pazartesi günlerine düşebilmesi "
+"için işaretleyin; Özel Kural işaretliyse pazartesi günleri tersine hariç "
+"tutulur. Örnek: pazartesi ve perşembe işaretli Haftalık kural her hafta iki "
+"ziyaret verir."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__sa
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Saturdays; in"
+" an exclusive rule, Saturdays are left out instead. Example: an exclusive "
+"Daily rule with Saturday and Sunday ticked drops orders that would fall in "
+"the weekend."
+msgstr ""
+"Haftanın Günlerini Kullan açıkken kuralın cumartesi günlerine düşebilmesi "
+"için işaretleyin; Özel Kural işaretliyse cumartesi günleri tersine hariç "
+"tutulur. Örnek: cumartesi ve pazar işaretli, Özel Kural olan Günlük bir "
+"kural hafta sonuna düşecek siparişleri çıkarır."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__su
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Sundays; in "
+"an exclusive rule, Sundays are left out instead. Example: an exclusive Daily"
+" rule with Saturday and Sunday ticked drops orders that would fall in the "
+"weekend."
+msgstr ""
+"Haftanın Günlerini Kullan açıkken kuralın pazar günlerine düşebilmesi için "
+"işaretleyin; Özel Kural işaretliyse pazar günleri tersine hariç tutulur. "
+"Örnek: cumartesi ve pazar işaretli, Özel Kural olan Günlük bir kural hafta "
+"sonuna düşecek siparişleri çıkarır."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__th
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Thursdays; in"
+" an exclusive rule, Thursdays are left out instead. Example: Weekly with "
+"Monday and Thursday ticked gives two visits every week."
+msgstr ""
+"Haftanın Günlerini Kullan açıkken kuralın perşembe günlerine düşebilmesi "
+"için işaretleyin; Özel Kural işaretliyse perşembe günleri tersine hariç "
+"tutulur. Örnek: pazartesi ve perşembe işaretli Haftalık kural her hafta iki "
+"ziyaret verir."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__tu
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Tuesdays; in "
+"an exclusive rule, Tuesdays are left out instead. Example: Monthly with "
+"Tuesday ticked and position 1 gives the first Tuesday of each month."
+msgstr ""
+"Haftanın Günlerini Kullan açıkken kuralın salı günlerine düşebilmesi için "
+"işaretleyin; Özel Kural işaretliyse salı günleri tersine hariç tutulur. "
+"Örnek: salı işaretli ve sırası 1 olan Aylık kural her ayın ilk salısını "
+"verir."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__we
+msgid ""
+"When Use Days of Week is on, tick this to let the rule fall on Wednesdays; "
+"in an exclusive rule, Wednesdays are left out instead. Example: Repeat Every"
+" 2, Weekly, with Wednesday ticked gives a visit every other Wednesday."
+msgstr ""
+"Haftanın Günlerini Kullan açıkken kuralın çarşamba günlerine düşebilmesi "
+"için işaretleyin; Özel Kural işaretliyse çarşamba günleri tersine hariç "
+"tutulur. Örnek: Tekrarlama Aralığı 2, Haftalık ve çarşamba işaretli kural "
+"iki haftada bir çarşamba ziyareti verir."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__apr
+msgid ""
+"When Use Months is on, tick this to let the rule fall in April; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Weekly with April to September ticked plans outdoor work "
+"in those months only."
+msgstr ""
+"Ayları Kullan açıkken kuralın nisan ayına düşebilmesi için işaretleyin; "
+"işaretsiz aylar atlanır, Özel Kural işaretliyse işaretli aylar tersine hariç"
+" tutulur. Örnek: nisan-eylül işaretli Haftalık kural dış mekân işlerini "
+"yalnızca bu aylarda planlar."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__aug
+msgid ""
+"When Use Months is on, tick this to let the rule fall in August; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: an exclusive Daily rule with July and August ticked pauses"
+" visits during the summer shutdown."
+msgstr ""
+"Ayları Kullan açıkken kuralın ağustos ayına düşebilmesi için işaretleyin; "
+"işaretsiz aylar atlanır, Özel Kural işaretliyse işaretli aylar tersine hariç"
+" tutulur. Örnek: temmuz ve ağustos işaretli, Özel Kural olan Günlük bir "
+"kural yaz tatilinde ziyaretleri durdurur."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__dec
+msgid ""
+"When Use Months is on, tick this to let the rule fall in December; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: an exclusive Daily rule with only December ticked pauses "
+"visits in December."
+msgstr ""
+"Ayları Kullan açıkken kuralın aralık ayına düşebilmesi için işaretleyin; "
+"işaretsiz aylar atlanır, Özel Kural işaretliyse işaretli aylar tersine hariç"
+" tutulur. Örnek: yalnızca aralık işaretli, Özel Kural olan Günlük bir kural "
+"aralık ayında ziyaretleri durdurur."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__feb
+msgid ""
+"When Use Months is on, tick this to let the rule fall in February; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Yearly with only February ticked gives one visit each "
+"February."
+msgstr ""
+"Ayları Kullan açıkken kuralın şubat ayına düşebilmesi için işaretleyin; "
+"işaretsiz aylar atlanır, Özel Kural işaretliyse işaretli aylar tersine hariç"
+" tutulur. Örnek: yalnızca şubat işaretli Yıllık kural her şubat bir ziyaret "
+"verir."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__jan
+msgid ""
+"When Use Months is on, tick this to let the rule fall in January; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: an exclusive Daily rule with only January ticked pauses "
+"visits in January."
+msgstr ""
+"Ayları Kullan açıkken kuralın ocak ayına düşebilmesi için işaretleyin; "
+"işaretsiz aylar atlanır, Özel Kural işaretliyse işaretli aylar tersine hariç"
+" tutulur. Örnek: yalnızca ocak işaretli, Özel Kural olan Günlük bir kural "
+"ocak ayında ziyaretleri durdurur."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__jul
+msgid ""
+"When Use Months is on, tick this to let the rule fall in July; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: an exclusive Daily rule with July and August ticked pauses"
+" visits during the summer shutdown."
+msgstr ""
+"Ayları Kullan açıkken kuralın temmuz ayına düşebilmesi için işaretleyin; "
+"işaretsiz aylar atlanır, Özel Kural işaretliyse işaretli aylar tersine hariç"
+" tutulur. Örnek: temmuz ve ağustos işaretli, Özel Kural olan Günlük bir "
+"kural yaz tatilinde ziyaretleri durdurur."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__jun
+msgid ""
+"When Use Months is on, tick this to let the rule fall in June; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Weekly with April to September ticked plans outdoor work "
+"in those months only."
+msgstr ""
+"Ayları Kullan açıkken kuralın haziran ayına düşebilmesi için işaretleyin; "
+"işaretsiz aylar atlanır, Özel Kural işaretliyse işaretli aylar tersine hariç"
+" tutulur. Örnek: nisan-eylül işaretli Haftalık kural dış mekân işlerini "
+"yalnızca bu aylarda planlar."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__mar
+msgid ""
+"When Use Months is on, tick this to let the rule fall in March; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Yearly with only March ticked plans the annual boiler "
+"service each March."
+msgstr ""
+"Ayları Kullan açıkken kuralın mart ayına düşebilmesi için işaretleyin; "
+"işaretsiz aylar atlanır, Özel Kural işaretliyse işaretli aylar tersine hariç"
+" tutulur. Örnek: yalnızca mart işaretli Yıllık kural yıllık kombi bakımını "
+"her mart planlar."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__may
+msgid ""
+"When Use Months is on, tick this to let the rule fall in May; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Yearly with May and November ticked gives two visits a "
+"year."
+msgstr ""
+"Ayları Kullan açıkken kuralın mayıs ayına düşebilmesi için işaretleyin; "
+"işaretsiz aylar atlanır, Özel Kural işaretliyse işaretli aylar tersine hariç"
+" tutulur. Örnek: mayıs ve kasım işaretli Yıllık kural yılda iki ziyaret "
+"verir."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__nov
+msgid ""
+"When Use Months is on, tick this to let the rule fall in November; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Yearly with May and November ticked gives two visits a "
+"year."
+msgstr ""
+"Ayları Kullan açıkken kuralın kasım ayına düşebilmesi için işaretleyin; "
+"işaretsiz aylar atlanır, Özel Kural işaretliyse işaretli aylar tersine hariç"
+" tutulur. Örnek: mayıs ve kasım işaretli Yıllık kural yılda iki ziyaret "
+"verir."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__oct
+msgid ""
+"When Use Months is on, tick this to let the rule fall in October; unticked "
+"months are skipped, and in an exclusive rule the ticked months are left out "
+"instead. Example: Yearly with only October ticked plans a heating check "
+"before winter."
+msgstr ""
+"Ayları Kullan açıkken kuralın ekim ayına düşebilmesi için işaretleyin; "
+"işaretsiz aylar atlanır, Özel Kural işaretliyse işaretli aylar tersine hariç"
+" tutulur. Örnek: yalnızca ekim işaretli Yıllık kural kıştan önce bir ısıtma "
+"kontrolü planlar."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__sep
+msgid ""
+"When Use Months is on, tick this to let the rule fall in September; unticked"
+" months are skipped, and in an exclusive rule the ticked months are left out"
+" instead. Example: Yearly with only September ticked plans a heating check "
+"before winter."
+msgstr ""
+"Ayları Kullan açıkken kuralın eylül ayına düşebilmesi için işaretleyin; "
+"işaretsiz aylar atlanır, Özel Kural işaretliyse işaretli aylar tersine hariç"
+" tutulur. Örnek: yalnızca eylül işaretli Yıllık kural kıştan önce bir ısıtma"
+" kontrolü planlar."
+
+#. module: fieldservice_recurring
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__use_byweekday
 msgid ""
 "When selected you will be able to choose which days of the\n"
@@ -867,6 +1318,27 @@ msgid ""
 msgstr ""
 "Seçildiğinde, hangi takvim gününü belirtebileceksiniz\n"
 "             olayın gerçekleştiği ayı"
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__location_id
+msgid ""
+"Where the work takes place. Every order this recurring order generates is "
+"created for this location, e.g. the customer's house for a yearly boiler "
+"service."
+msgstr ""
+"İşin yapıldığı yer. Bu yinelenen siparişin oluşturduğu her sipariş bu konum "
+"için açılır, örneğin yıllık kombi bakımında müşterinin evi."
+
+#. module: fieldservice_recurring
+#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__person_id
+msgid ""
+"Worker assigned to every order this recurring order generates, e.g. the "
+"fitter who always maintains this customer's installation. Leave empty to "
+"assign each order by hand later."
+msgstr ""
+"Bu yinelenen siparişin oluşturduğu her siparişe atanan çalışan, örneğin bu "
+"müşterinin tesisatına her zaman bakan teknisyen. Her siparişi sonradan elle "
+"atamak için boş bırakın."
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields.selection,name:fieldservice_recurring.selection__fsm_frequency__interval_type__yearly
@@ -1057,103 +1529,9 @@ msgid "Activity Plans"
 msgstr "Aktivite Planları"
 
 #. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__apr
-msgid "Apr."
-msgstr "Nis."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__aug
-msgid "Aug."
-msgstr "Ağu."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__company_id
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__company_id
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring_template__company_id
-msgid "Company Id. Linked record reference."
-msgstr "Şirket. Bağlı kayda başvuru."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__dec
-msgid "Dec."
-msgstr "Ara."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__description
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring_template__description
-msgid "Description."
-msgstr "Açıklama."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__equipment_ids
-msgid "Equipment Ids. Many-to-many / one-to-many relation collection."
-msgstr "Ekipmanlar. Bağlı kayıtlar listesi."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__feb
-msgid "Feb."
-msgstr "Şub."
-
-#. module: fieldservice_recurring
 #: model:ir.module.module,shortdesc:base.module_fieldservice_recurring
 msgid "Field Service Recurring Work Orders"
 msgstr "Saha Servis Yinelenen İş Emirleri"
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__fr
-msgid "Fr."
-msgstr "Cum."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency_set__fsm_frequency_ids
-msgid "Fsm Frequency Ids. Many-to-many / one-to-many relation collection."
-msgstr "Frekanslar. Bağlı kayıtlar listesi."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__fsm_frequency_set_id
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring_template__fsm_frequency_set_id
-msgid "Fsm Frequency Set Id. Linked record reference."
-msgstr "Frekans kümesi. Bağlı kayda başvuru."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__fsm_order_ids
-msgid "Fsm Order Ids. Many-to-many / one-to-many relation collection."
-msgstr "Saha servis siparişleri. Bağlı kayıtlar listesi."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_order__fsm_recurring_id
-msgid "Fsm Recurring Id. Linked record reference."
-msgstr "Yinelenen sipariş. Bağlı kayda başvuru."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__fsm_recurring_template_id
-msgid "Fsm Recurring Template Id. Linked record reference."
-msgstr "Yinelenen şablon. Bağlı kayda başvuru."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__interval_type
-msgid "Interval Type."
-msgstr "Aralık türü."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__jan
-msgid "Jan."
-msgstr "Oca."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__jul
-msgid "Jul."
-msgstr "Tem."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__jun
-msgid "Jun."
-msgstr "Haz."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__location_id
-msgid "Location Id. Linked record reference."
-msgstr "Konum. Bağlı kayda başvuru."
 
 #. module: fieldservice_recurring
 #: model:ir.module.module,summary:base.module_fieldservice_recurring
@@ -1161,96 +1539,11 @@ msgid "Manage recurring Field Service orders"
 msgstr "Yinelenen saha servis siparişlerini yönetin"
 
 #. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__mar
-msgid "Mar."
-msgstr "Mar."
-
-#. module: fieldservice_recurring
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "Material Symbols simgesi, örn. checklist"
 
 #. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__may
-msgid "May."
-msgstr "May."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__mo
-msgid "Mo."
-msgstr "Pzt."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__month_day
-msgid "Month Day."
-msgstr "Ayın günü."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__nov
-msgid "Nov."
-msgstr "Kas."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__oct
-msgid "Oct."
-msgstr "Eki."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__person_id
-msgid "Person Id. Linked record reference."
-msgstr "Çalışan. Bağlı kayda başvuru."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__sa
-msgid "Sa."
-msgstr "Cmt."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__sep
-msgid "Sep."
-msgstr "Eyl."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__start_date
-msgid "Start Date. Date value."
-msgstr "Başlangıç tarihi. Tarih değeri."
-
-#. module: fieldservice_recurring
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__state
 msgid "State. Current state of the record."
 msgstr "Durum. Kaydın güncel durumu."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__su
-msgid "Su."
-msgstr "Paz."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__team_id
-msgid "Team Id. Linked record reference."
-msgstr "Takım. Bağlı kayda başvuru."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__th
-msgid "Th."
-msgstr "Per."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__tu
-msgid "Tu."
-msgstr "Sal."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__use_bymonth
-msgid "Use Bymonth. Toggle that enables the related behaviour."
-msgstr "Ayları kullan. İlgili davranışı etkinleştiren anahtar."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__use_setpos
-msgid "Use Setpos. Toggle that enables the related behaviour."
-msgstr "Konumu kullan. İlgili davranışı etkinleştiren anahtar."
-
-#. module: fieldservice_recurring
-#: model:ir.model.fields,help:fieldservice_recurring.field_fsm_frequency__we
-msgid "We."
-msgstr "Çar."

@@ -11,12 +11,16 @@ class Lead(models.Model):
         "fsm.order",
         "opportunity_id",
         string="Service Orders",
-        help="Fsm Order Ids. Many-to-many / one-to-many relation collection.",
+        help="Technical: the work orders whose Opportunity field points to this lead. "
+        "On screen, the FS Orders button counts and opens them.",
     )
     fsm_location_id = fields.Many2one(
         "fsm.location",
         string="FSM Location",
-        help="Fsm Location Id. Linked record reference.",
+        help="The service location where the work for this opportunity would be done, "
+        "e.g. the customer's house for a bathroom renovation. Work orders created "
+        "from the FS Orders button start with this location, and the location's "
+        "Opportunities button lists this opportunity.",
     )
     fsm_order_count = fields.Integer(
         compute="_compute_fsm_order_count", string="# FSM Orders"

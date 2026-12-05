@@ -132,6 +132,15 @@ msgid "Blackout Group Days"
 msgstr ""
 
 #. module: fieldservice_route_availability
+#: model:ir.model.fields,help:fieldservice_route_availability.field_fsm_route__fsm_blackout_group_ids
+msgid ""
+"Blackout groups that apply to this route: an order at a location on this "
+"route cannot be scheduled to start on any day in these groups. A blackout "
+"day with a postal code only blocks orders at that postal code. Example: "
+"group Public holidays 2027."
+msgstr ""
+
+#. module: fieldservice_route_availability
 #: model:ir.model.fields,field_description:fieldservice_route_availability.field_fsm_blackout_day__display_name
 #: model:ir.model.fields,field_description:fieldservice_route_availability.field_fsm_order__display_name
 #: model:ir.model.fields,field_description:fieldservice_route_availability.field_fsm_route__display_name
@@ -151,12 +160,6 @@ msgstr ""
 #. module: fieldservice_route_availability
 #: model:ir.module.module,shortdesc:base.module_fieldservice_route_availability
 msgid "Field Service Route Availability"
-msgstr ""
-
-#. module: fieldservice_route_availability
-#: model:ir.model.fields,help:fieldservice_route_availability.field_fsm_route__fsm_blackout_group_ids
-msgid ""
-"Fsm Blackout Group Ids. Many-to-many / one-to-many relation collection."
 msgstr ""
 
 #. module: fieldservice_route_availability

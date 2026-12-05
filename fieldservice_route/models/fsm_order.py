@@ -14,7 +14,9 @@ class FSMOrder(models.Model):
         comodel_name="fsm.route.dayroute",
         string="Day Route",
         index=True,
-        help="Dayroute Id. Linked record reference.",
+        help="Day route this order is driven in, filled automatically: once the order "
+        "has a worker and a scheduled start, it joins that worker's day route for "
+        "that date if it still has room, otherwise a new day route is created.",
     )
     fsm_route_id = fields.Many2one(related="location_id.fsm_route_id", string="Route")
 

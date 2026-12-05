@@ -87,6 +87,20 @@ msgid "Sales Order Line"
 msgstr "Verkooporderregel"
 
 #. module: fieldservice_sale
+#: model:ir.model.fields,help:fieldservice_sale.field_sale_order_line__qty_delivered_method
+msgid ""
+"Set from the product: how the line's delivered quantity is updated. Manual: "
+"typed in. Analytic: from posted expenses. Timesheets: hours on linked tasks."
+" Stock Moves: from transfers. Field Service Order: the full quantity counts "
+"as delivered once the line's field service order reaches Completed."
+msgstr ""
+"Volgt uit het product: hoe de geleverde hoeveelheid van de regel wordt "
+"bijgewerkt. Handmatig: zelf ingevuld. Analytisch: uit geboekte onkosten. "
+"Urenstaten: uren op gekoppelde taken. Voorraadmutaties: uit leveringen. "
+"Werkbon: de volledige hoeveelheid telt als geleverd zodra de werkbon van de "
+"regel Voltooid bereikt."
+
+#. module: fieldservice_sale
 #: model:ir.model.fields,field_description:fieldservice_sale.field_product_product__service_type
 #: model:ir.model.fields,field_description:fieldservice_sale.field_product_template__service_type
 msgid "Track Service"
@@ -280,17 +294,11 @@ msgid "Field Service - Sales"
 msgstr "Buitendienst - Verkoop"
 
 #. module: fieldservice_sale
-#: model:ir.model.fields,help:fieldservice_sale.field_sale_order_line__qty_delivered_method
-msgid "Qty Delivered Method. Quantity value."
-msgstr "Methode geleverde hoeveelheid. Hoeveelheidswaarde."
-
-#. module: fieldservice_sale
 #: model:ir.module.module,summary:base.module_fieldservice_sale
 msgid "Sell field services."
 msgstr "Buitendienstwerk verkopen."
 
 #. module: fieldservice_sale
 #: model:ir.model.fields,help:fieldservice_sale.field_product_product__service_type
-#: model:ir.model.fields,help:fieldservice_sale.field_product_template__service_type
 msgid "Service Type."
 msgstr "Soort dienst."

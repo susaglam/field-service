@@ -258,11 +258,6 @@ msgid "Product"
 msgstr ""
 
 #. module: fieldservice_sale
-#: model:ir.model.fields,help:fieldservice_sale.field_sale_order_line__qty_delivered_method
-msgid "Qty Delivered Method. Quantity value."
-msgstr ""
-
-#. module: fieldservice_sale
 #: model_terms:ir.ui.view,arch_db:fieldservice_sale.fsm_location_form_view
 msgid "Sales"
 msgstr ""
@@ -284,8 +279,16 @@ msgstr ""
 
 #. module: fieldservice_sale
 #: model:ir.model.fields,help:fieldservice_sale.field_product_product__service_type
-#: model:ir.model.fields,help:fieldservice_sale.field_product_template__service_type
 msgid "Service Type."
+msgstr ""
+
+#. module: fieldservice_sale
+#: model:ir.model.fields,help:fieldservice_sale.field_sale_order_line__qty_delivered_method
+msgid ""
+"Set from the product: how the line's delivered quantity is updated. Manual: "
+"typed in. Analytic: from posted expenses. Timesheets: hours on linked tasks."
+" Stock Moves: from transfers. Field Service Order: the full quantity counts "
+"as delivered once the line's field service order reaches Completed."
 msgstr ""
 
 #. module: fieldservice_sale

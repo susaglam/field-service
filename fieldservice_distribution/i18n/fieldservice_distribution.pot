@@ -150,11 +150,6 @@ msgid "Display Name"
 msgstr ""
 
 #. module: fieldservice_distribution
-#: model:ir.model.fields,help:fieldservice_distribution.field_fsm_location__dist_parent_id
-msgid "Dist Parent Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_distribution
 #: model_terms:ir.ui.view,arch_db:fieldservice_distribution.fsm_location_form_view
 msgid "Distributed To"
 msgstr ""
@@ -180,11 +175,6 @@ msgid "ID"
 msgstr ""
 
 #. module: fieldservice_distribution
-#: model:ir.model.fields,help:fieldservice_distribution.field_fsm_location__is_a_distribution
-msgid "Is A Distribution. Boolean flag — true when the condition holds."
-msgstr ""
-
-#. module: fieldservice_distribution
 #: model:ir.model.fields,field_description:fieldservice_distribution.field_fsm_location__is_a_distribution
 msgid "Is a Distribution"
 msgstr ""
@@ -192,4 +182,22 @@ msgstr ""
 #. module: fieldservice_distribution
 #: model:ir.module.module,summary:base.module_fieldservice_distribution
 msgid "Manage your distribution structure"
+msgstr ""
+
+#. module: fieldservice_distribution
+#: model:ir.model.fields,help:fieldservice_distribution.field_fsm_location__dist_parent_id
+msgid ""
+"The distribution location that feeds this one, e.g. the distribution board "
+"that supplies this apartment. Separate from the normal parent location. This"
+" location appears under the parent's Distributed To button only if it is "
+"itself ticked as Is a Distribution."
+msgstr ""
+
+#. module: fieldservice_distribution
+#: model:ir.model.fields,help:fieldservice_distribution.field_fsm_location__is_a_distribution
+msgid ""
+"Tick for a location that feeds other locations in a distribution network "
+"(water, electricity, gas, telephone, bandwidth), e.g. a street cabinet. Only"
+" ticked locations can be chosen as Distribution Parent, and they get a "
+"Distributed To button."
 msgstr ""

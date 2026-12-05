@@ -10,7 +10,10 @@ class FleetVehicle(models.Model):
 
     is_fsm_vehicle = fields.Boolean(
         string="Is used for Field Service?",
-        help="Is Fsm Vehicle. Boolean flag — true when the condition holds.",
+        help="Read-only: ticked when a Field Service vehicle exists for this vehicle, "
+        "set by Action, Convert to FSM Vehicle. On conversion the driver becomes the "
+        "Assigned Driver of the new Field Service vehicle and is added as a worker if "
+        "needed.",
     )
 
     def set_fsm_driver(self):

@@ -20,6 +20,20 @@ msgid "Calendar Event"
 msgstr "Takvim Etkinliği"
 
 #. module: fieldservice_calendar
+#: model:ir.model.fields,help:fieldservice_calendar.field_fsm_order__calendar_event_id
+msgid ""
+"Calendar event of this order, created automatically when the order's team "
+"has a Team's calendar and the order has a scheduled start. The team calendar"
+" user and the assigned worker are invited; changes to time, location or "
+"worker are copied to the event, and moving the event moves the order."
+msgstr ""
+"Bu siparişin takvim etkinliği; siparişin takımında Takımın takvimi "
+"tanımlıysa ve siparişin planlanan başlangıcı varsa otomatik oluşturulur. "
+"Takımın takvim kullanıcısı ile atanan çalışan davet edilir; saat, konum veya"
+" çalışan değişiklikleri etkinliğe aktarılır, etkinliği taşımak da siparişi "
+"taşır."
+
+#. module: fieldservice_calendar
 #: model:ir.model,name:fieldservice_calendar.model_fsm_order
 msgid "Field Service Order"
 msgstr "Saha Servis Siparişi"
@@ -159,11 +173,6 @@ msgid "Add calendar to FSM Orders"
 msgstr "Saha servis siparişlerine takvim ekler"
 
 #. module: fieldservice_calendar
-#: model:ir.model.fields,help:fieldservice_calendar.field_fsm_order__calendar_event_id
-msgid "Calendar Event Id. Linked record reference."
-msgstr "Bağlı kayıt: takvim etkinliği."
-
-#. module: fieldservice_calendar
 #: model:ir.model.fields,field_description:fieldservice_calendar.field_calendar_event__display_name
 #: model:ir.model.fields,field_description:fieldservice_calendar.field_fsm_order__display_name
 #: model:ir.model.fields,field_description:fieldservice_calendar.field_fsm_team__display_name
@@ -176,13 +185,19 @@ msgid "Field Service - Calendar"
 msgstr "Saha Servis - Takvim"
 
 #. module: fieldservice_calendar
-#: model:ir.model.fields,help:fieldservice_calendar.field_calendar_event__fsm_order_id
-msgid "Fsm Order Id. Linked record reference."
-msgstr "Bağlı kayıt: saha servis siparişi."
-
-#. module: fieldservice_calendar
 #: model:ir.model.fields,field_description:fieldservice_calendar.field_calendar_event__id
 #: model:ir.model.fields,field_description:fieldservice_calendar.field_fsm_order__id
 #: model:ir.model.fields,field_description:fieldservice_calendar.field_fsm_team__id
 msgid "ID"
 msgstr "Kimlik"
+
+#. module: fieldservice_calendar
+#: model:ir.model.fields,help:fieldservice_calendar.field_calendar_event__fsm_order_id
+msgid ""
+"Technical: the field service order this event was created for; moving the "
+"event or changing its attendees updates that order's scheduled start, "
+"duration and assigned worker."
+msgstr ""
+"Teknik: bu etkinliğin oluşturulduğu saha servis siparişi; etkinliği taşımak "
+"veya katılımcılarını değiştirmek o siparişin planlanan başlangıcını, "
+"süresini ve atanan çalışanını günceller."

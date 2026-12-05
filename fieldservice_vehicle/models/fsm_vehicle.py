@@ -11,7 +11,9 @@ class FSMVehicle(models.Model):
     person_id = fields.Many2one(
         "fsm.person",
         string="Assigned Driver",
-        help="Person Id. Linked record reference.",
+        help="Worker who drives this vehicle, shown in the Vehicles list and report. "
+        "It is not synced with the worker's Default Vehicle; with the Fleet "
+        "integration it is taken from the fleet vehicle's driver.",
     )
 
     _name_uniq = models.Constraint(

@@ -13,7 +13,9 @@ class FSMOrder(models.Model):
         "fsm.recurring",
         "Recurring Order",
         readonly=True,
-        help="Fsm Recurring Id. Linked record reference.",
+        help="Recurring order that generated this order; set automatically and "
+        "read-only. Open it with the Recurring Order button. The frequency set's "
+        "early and late buffers set this order's earliest and latest request dates.",
     )
 
     @api.model_create_multi

@@ -11,5 +11,7 @@ class FSMLocation(models.Model):
     fsm_route_id = fields.Many2one(
         comodel_name="fsm.route",
         string="Route",
-        help="Fsm Route Id. Linked record reference.",
+        help="The route that serves this location, e.g. route Utrecht-Noord. Orders "
+        "here take this route and its worker, can be added to the route's day routes, "
+        "and cannot be scheduled on the route's blackout days.",
     )

@@ -4,7 +4,7 @@
 {
     "name": "Field Service - Sub-Status",
     "summary": "Add sub-statuses to Field Service orders",
-    "version": "20.0.1.0.5",
+    "version": "20.0.1.0.6",
     "category": "Field Service",
     "author": "Open Source Integrators, "
     "Brian McMaster, "

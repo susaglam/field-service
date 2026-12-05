@@ -10,5 +10,8 @@ class FSMCategory(models.Model):
     skill_ids = fields.Many2many(
         "hr.skill",
         string="Required Skills",
-        help="Skill Ids. Many-to-many / one-to-many relation collection.",
+        help="Skills a worker needs for jobs in this category. When you set "
+        "categories on an order without a template, its Required Skills are replaced "
+        "by the skills of those categories. Example: the category Gas boiler requires "
+        "the skill Gas certificate.",
     )

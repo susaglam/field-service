@@ -14,7 +14,10 @@ class FSMVehicle(models.Model):
         string="Vehicle Details",
         required=True,
         ondelete="restrict",
-        help="Fleet Vehicle Id. Linked record reference.",
+        help="The Fleet app vehicle behind this Field Service vehicle; model, licence "
+        "plate and driver live on that record. Changing the Assigned Driver here also "
+        "changes its driver in Fleet. Usually filled by Convert to FSM Vehicle; that "
+        "vehicle cannot be deleted while linked.",
     )
 
     _fsm_vehicle_fleet_uniq = models.Constraint(

@@ -12,12 +12,16 @@ class FSMRoute(models.Model):
     fsm_person_id = fields.Many2one(
         comodel_name="fsm.person",
         string="Person",
-        help="Fsm Person Id. Linked record reference.",
+        help="The worker who drives this route. Orders that get a location on this "
+        "route are assigned to this worker (an empty value clears their worker), and "
+        "the route's day routes take this worker too.",
     )
     day_ids = fields.Many2many(
         comodel_name="fsm.route.day",
         string="Days",
-        help="Day Ids. Many-to-many / one-to-many relation collection.",
+        help="Weekdays on which this route is driven, e.g. Tuesday and Thursday for a "
+        "route through Utrecht-Noord. A day route of this route can only be dated on "
+        "one of these days.",
     )
     max_order = fields.Integer(
         string="Maximum Orders",

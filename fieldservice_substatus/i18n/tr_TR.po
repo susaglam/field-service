@@ -54,6 +54,19 @@ msgid "Field Service Stage"
 msgstr "Saha Servis Aşaması"
 
 #. module: fieldservice_substatus
+#: model:ir.model.fields,help:fieldservice_substatus.field_fsm_order__sub_stage_id
+msgid ""
+"Finer status within the order's stage, e.g. Waiting for parts or Customer "
+"not home. Moving the order to another stage sets that stage's default sub-"
+"status; the list offers only the sub-statuses allowed for the current stage."
+" Changes are logged in the chatter."
+msgstr ""
+"Siparişin aşaması içindeki daha ayrıntılı durum, ör. Parça bekleniyor veya "
+"Müşteri evde değil. Sipariş başka aşamaya geçince o aşamanın varsayılan alt-"
+"durumunu alır; liste yalnızca mevcut aşamada izin verilen alt-durumları "
+"sunar. Değişiklikler sohbet geçmişine kaydedilir."
+
+#. module: fieldservice_substatus
 #: model:ir.model.fields,field_description:fieldservice_substatus.field_fsm_order__id
 #: model:ir.model.fields,field_description:fieldservice_substatus.field_fsm_stage__id
 #: model:ir.model.fields,field_description:fieldservice_substatus.field_fsm_stage_status__id
@@ -91,6 +104,28 @@ msgstr "Olası Alt-Durumlar"
 #: model:ir.ui.menu,name:fieldservice_substatus.menu_fsm_stage_status
 msgid "Sub-Status"
 msgstr "Alt-Durum"
+
+#. module: fieldservice_substatus
+#: model:ir.model.fields,help:fieldservice_substatus.field_fsm_stage__sub_stage_id
+msgid ""
+"Sub-status an order gets when it enters this stage; new orders in the "
+"default stage start with it too. Choosing it resets Potential Sub-Statuses "
+"to just this one. Applies to order stages only."
+msgstr ""
+"Bir sipariş bu aşamaya geçtiğinde aldığı alt-durum; varsayılan aşamadaki "
+"yeni siparişler de bununla başlar. Seçmek Olası Alt-Durumlar listesini "
+"yalnızca bu değere sıfırlar. Yalnızca sipariş aşamaları için geçerlidir."
+
+#. module: fieldservice_substatus
+#: model:ir.model.fields,help:fieldservice_substatus.field_fsm_stage__sub_stage_ids
+msgid ""
+"Sub-statuses users can pick on an order while it is in this stage, besides "
+"the default one, e.g. Waiting for parts and Customer not home. Applies to "
+"order stages only."
+msgstr ""
+"Sipariş bu aşamadayken kullanıcıların varsayılan alt-duruma ek olarak "
+"seçebileceği alt-durumlar, ör. Parça bekleniyor ve Müşteri evde değil. "
+"Yalnızca sipariş aşamaları için geçerlidir."
 
 #. module: fieldservice_substatus
 #: model:mail.message.subtype,description:fieldservice_substatus.fso_substatus_changed
@@ -274,14 +309,3 @@ msgstr "Saha servis siparişlerine alt-durumlar ekleyin"
 #: model:ir.module.module,shortdesc:base.module_fieldservice_substatus
 msgid "Field Service - Sub-Status"
 msgstr "Saha Servis - Alt-Durum"
-
-#. module: fieldservice_substatus
-#: model:ir.model.fields,help:fieldservice_substatus.field_fsm_order__sub_stage_id
-#: model:ir.model.fields,help:fieldservice_substatus.field_fsm_stage__sub_stage_id
-msgid "Sub Stage Id. Linked record reference."
-msgstr "Bağlı kayıt: alt-durum."
-
-#. module: fieldservice_substatus
-#: model:ir.model.fields,help:fieldservice_substatus.field_fsm_stage__sub_stage_ids
-msgid "Sub Stage Ids. Many-to-many / one-to-many relation collection."
-msgstr "Bağlı kayıtlar: alt-durumlar."

@@ -35,6 +35,20 @@ msgid "Cancelled"
 msgstr "Geannuleerd"
 
 #. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_template__temp_activity_ids
+msgid ""
+"Checklist of steps for every work order made from this template, e.g. "
+"measure the room, check the water pressure, photograph the old installation."
+" Choosing the template on an order copies these steps to its Activities tab "
+"and replaces the ones already there."
+msgstr ""
+"Checklist van stappen voor elke werkbon die met dit sjabloon wordt gemaakt, "
+"bijvoorbeeld de ruimte opmeten, de waterdruk controleren, de oude "
+"installatie fotograferen. Als u het sjabloon op een werkbon kiest, worden "
+"deze stappen naar het tabblad Activiteiten gekopieerd en vervangen ze de "
+"stappen die er al stonden."
+
+#. module: fieldservice_activity
 #: model_terms:ir.ui.view,arch_db:fieldservice_activity.view_fsm_order_form_add_activity
 #: model_terms:ir.ui.view,arch_db:fieldservice_activity.view_fsm_template_form_add_activity
 msgid "Complete"
@@ -65,6 +79,15 @@ msgstr "Aangemaakt door"
 #: model:ir.model.fields,field_description:fieldservice_activity.field_fsm_activity__create_date
 msgid "Created on"
 msgstr "Aangemaakt op"
+
+#. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__completed_on
+msgid ""
+"Date and time the activity was marked Complete on the work order. Filled in "
+"automatically by the Complete button and cannot be edited."
+msgstr ""
+"Datum en tijd waarop de activiteit op de werkbon is voltooid. Wordt "
+"automatisch ingevuld door de knop Voltooien en kan niet worden gewijzigd."
 
 #. module: fieldservice_activity
 #: model:ir.model.fields,field_description:fieldservice_activity.field_fsm_activity__display_name
@@ -122,6 +145,18 @@ msgid "Name"
 msgstr "Naam"
 
 #. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__ref
+msgid ""
+"Optional code or reference for this step, such as a checklist item number or"
+" the number of the test form to fill in. Copied from the template to the "
+"order; editable while the activity is To Do."
+msgstr ""
+"Optionele code of referentie voor deze stap, zoals het nummer van een "
+"checklistpunt of van het testformulier dat moet worden ingevuld. Wordt van "
+"het sjabloon naar de werkbon gekopieerd; aanpasbaar zolang de activiteit op "
+"Te doen staat."
+
+#. module: fieldservice_activity
 #: model:ir.model.fields,field_description:fieldservice_activity.field_fsm_order__order_activity_ids
 msgid "Order Activities"
 msgstr "Orderactiviteiten"
@@ -145,6 +180,59 @@ msgstr "Volgorde"
 #: model:ir.model.fields,field_description:fieldservice_activity.field_fsm_activity__state
 msgid "State"
 msgstr "Status"
+
+#. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__fsm_template_id
+msgid ""
+"Technical: the template whose Activities tab lists this activity. Its "
+"activities are copied onto a work order when that template is chosen on the "
+"order."
+msgstr ""
+"Technisch: het sjabloon waarvan het tabblad Activiteiten deze activiteit "
+"toont. De activiteiten worden naar een werkbon gekopieerd zodra dat sjabloon"
+" op de werkbon wordt gekozen."
+
+#. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__fsm_order_id
+msgid ""
+"Technical: the work order whose Activities tab lists this activity. Empty "
+"for activities that belong to a template."
+msgstr ""
+"Technisch: de werkbon waarvan het tabblad Activiteiten deze activiteit "
+"toont. Leeg bij activiteiten die bij een sjabloon horen."
+
+#. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__completed
+msgid ""
+"Technical: ticked automatically when the activity is marked Complete. The "
+"visible progress is in the State column."
+msgstr ""
+"Technisch: wordt automatisch aangevinkt wanneer de activiteit wordt "
+"voltooid. De zichtbare voortgang staat in de kolom Status."
+
+#. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__completed_by
+msgid ""
+"The user who clicked Complete for this activity, for example the fitter who "
+"checked the water pressure. Filled in automatically and cannot be edited."
+msgstr ""
+"De gebruiker die bij deze activiteit op Voltooien heeft geklikt, "
+"bijvoorbeeld de monteur die de waterdruk heeft gecontroleerd. Wordt "
+"automatisch ingevuld en kan niet worden gewijzigd."
+
+#. module: fieldservice_activity
+#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__required
+msgid ""
+"Tick when this step must be done before the work order can be completed. "
+"Completing an order while a required activity is still To Do is refused; "
+"cancel the activity if it no longer applies. Set it on the template to apply"
+" it to every order made from it."
+msgstr ""
+"Vink aan als deze stap gedaan moet zijn voordat de werkbon kan worden "
+"voltooid. Een werkbon met een vereiste activiteit die nog op Te doen staat, "
+"kan niet worden voltooid; annuleer de activiteit als die niet meer van "
+"toepassing is. Stel het in op het sjabloon om het voor elke werkbon van dat "
+"sjabloon te laten gelden."
 
 #. module: fieldservice_activity
 #: model:ir.model.fields.selection,name:fieldservice_activity.selection__fsm_activity__state__todo
@@ -328,21 +416,6 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__completed_by
-msgid "Completed By."
-msgstr "Afgerond door."
-
-#. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__completed_on
-msgid "Completed On."
-msgstr "Afgerond op."
-
-#. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__completed
-msgid "Completed."
-msgstr "Afgerond."
-
-#. module: fieldservice_activity
 #: model:ir.module.module,summary:base.module_fieldservice_activity
 msgid ""
 "Field Service Activities are a set of actions\n"
@@ -352,31 +425,6 @@ msgstr ""
 "     die op een werkbon uitgevoerd moeten worden"
 
 #. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__fsm_order_id
-msgid "Fsm Order Id. Linked record reference."
-msgstr "Gekoppeld record: werkbon."
-
-#. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__fsm_template_id
-msgid "Fsm Template Id. Linked record reference."
-msgstr "Gekoppeld record: werkbonsjabloon."
-
-#. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__ref
-msgid "Ref."
-msgstr "Ref."
-
-#. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__required
-msgid "Required."
-msgstr "Verplicht."
-
-#. module: fieldservice_activity
 #: model:ir.model.fields,help:fieldservice_activity.field_fsm_activity__state
 msgid "State. Current state of the record."
 msgstr "Status. De huidige status van het record."
-
-#. module: fieldservice_activity
-#: model:ir.model.fields,help:fieldservice_activity.field_fsm_template__temp_activity_ids
-msgid "Temp Activity Ids. Many-to-many / one-to-many relation collection."
-msgstr "Gekoppelde records: sjabloonactiviteiten."

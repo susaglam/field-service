@@ -226,16 +226,34 @@ msgid "Field Service - CRM"
 msgstr "Saha Servis - CRM"
 
 #. module: fieldservice_crm
-#: model:ir.model.fields,help:fieldservice_crm.field_crm_lead__fsm_location_id
-msgid "Fsm Location Id. Linked record reference."
-msgstr "Bağlı kayıt: saha servis konumu."
-
-#. module: fieldservice_crm
 #: model:ir.model.fields,help:fieldservice_crm.field_crm_lead__fsm_order_ids
-msgid "Fsm Order Ids. Many-to-many / one-to-many relation collection."
-msgstr "Bağlı kayıtlar: saha servis siparişleri."
+msgid ""
+"Technical: the work orders whose Opportunity field points to this lead. On "
+"screen, the FS Orders button counts and opens them."
+msgstr ""
+"Teknik: Fırsat alanı bu adayı gösteren saha servis siparişleri. Ekranda FS "
+"Siparişleri düğmesi bunları sayar ve açar."
 
 #. module: fieldservice_crm
 #: model:ir.model.fields,help:fieldservice_crm.field_fsm_order__opportunity_id
-msgid "Opportunity Id. Linked record reference."
-msgstr "Bağlı kayıt: fırsat."
+msgid ""
+"The CRM opportunity this work order belongs to, e.g. the measuring visit for"
+" a renovation quote. Linked orders are counted on the opportunity's FS "
+"Orders button; changes to this field are tracked in the chatter."
+msgstr ""
+"Bu saha servis siparişinin ait olduğu CRM fırsatı, örneğin bir yenileme "
+"teklifi için ölçü ziyareti. Bağlı siparişler fırsatın FS Siparişleri "
+"düğmesinde sayılır; bu alandaki değişiklikler mesaj geçmişinde izlenir."
+
+#. module: fieldservice_crm
+#: model:ir.model.fields,help:fieldservice_crm.field_crm_lead__fsm_location_id
+msgid ""
+"The service location where the work for this opportunity would be done, e.g."
+" the customer's house for a bathroom renovation. Work orders created from "
+"the FS Orders button start with this location, and the location's "
+"Opportunities button lists this opportunity."
+msgstr ""
+"Bu fırsatın işinin yapılacağı servis konumu, örneğin banyo yenilemesinde "
+"müşterinin evi. FS Siparişleri düğmesinden oluşturulan saha servis "
+"siparişleri bu konumla başlar; konumdaki Fırsatlar düğmesi bu fırsatı "
+"listeler."

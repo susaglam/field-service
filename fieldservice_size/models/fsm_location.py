@@ -10,5 +10,8 @@ class FSMLocation(models.Model):
         "fsm.location.size",
         "location_id",
         string="Location Sizes",
-        help="Location Size Ids. Many-to-many / one-to-many relation collection.",
+        help="Measurements of this location, one line per size, e.g. Bathroom floor "
+        "area 6.5 m² or Radiators 4. A work order at this location copies the "
+        "quantity of the size set on the order (by default its order type's size) "
+        "into Order Size.",
     )

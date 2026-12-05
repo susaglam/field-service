@@ -10,10 +10,15 @@ class ResTerritory(models.Model):
     person_ids = fields.Many2many(
         "fsm.person",
         string="Field Service Workers",
-        help="Person Ids. Many-to-many / one-to-many relation collection.",
+        help="Field Service workers who cover this territory; the same link as the "
+        "Territories tab on the worker. With Auto-populate Workers on Location based "
+        "on Territory on, picking this territory on a location adds these workers to "
+        "its Preferred Workers.",
     )
     person_id = fields.Many2one(
         "fsm.person",
         string="Primary Assignment",
-        help="Person Id. Linked record reference.",
+        help="The main Field Service worker responsible for this territory. Every "
+        "location in the territory shows this worker as Primary Assignment on its "
+        "Territory tab; it does not assign orders by itself.",
     )

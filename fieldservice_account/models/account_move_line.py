@@ -15,5 +15,8 @@ class AccountMoveLine(models.Model):
         string="FSM Orders",
         readonly=True,
         copy=False,
-        help="Fsm Order Ids. Many-to-many / one-to-many relation collection.",
+        help="Field service orders billed by this invoice line. Filled automatically "
+        "when a sales order line that created a field service order is invoiced: its "
+        "orders that are not invoiced yet and sit in an invoiceable stage are linked. "
+        "The invoice's FSM Orders button lists them.",
     )

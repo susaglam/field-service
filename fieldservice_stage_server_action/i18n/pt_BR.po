@@ -170,11 +170,6 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_stage_server_action
-#: model:ir.model.fields,help:fieldservice_stage_server_action.field_fsm_stage__action_id
-msgid "Action Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_stage_server_action
 #: model:ir.model.fields,field_description:fieldservice_stage_server_action.field_fsm_order__display_name
 #: model:ir.model.fields,field_description:fieldservice_stage_server_action.field_fsm_stage__display_name
 msgid "Display Name"
@@ -194,4 +189,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:fieldservice_stage_server_action.field_fsm_order__id
 #: model:ir.model.fields,field_description:fieldservice_stage_server_action.field_fsm_stage__id
 msgid "ID"
+msgstr ""
+
+#. module: fieldservice_stage_server_action
+#: model:ir.model.fields,help:fieldservice_stage_server_action.field_fsm_stage__action_id
+msgid ""
+"Server action that runs automatically each time an order enters this stage, "
+"or is created in it, with that order as the record. Example: an action that "
+"emails the customer when the order reaches Completed. Only order stages "
+"trigger it; leave empty for no automation."
 msgstr ""

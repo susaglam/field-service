@@ -176,21 +176,39 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_distribution
-#: model:ir.model.fields,help:fieldservice_distribution.field_fsm_location__dist_parent_id
-msgid "Dist Parent Id. Linked record reference."
-msgstr "Gekoppeld record: bovenliggende distributielocatie."
-
-#. module: fieldservice_distribution
 #: model:ir.module.module,shortdesc:base.module_fieldservice_distribution
 msgid "Field Service - Distribution"
 msgstr "Buitendienst - Distributie"
 
 #. module: fieldservice_distribution
-#: model:ir.model.fields,help:fieldservice_distribution.field_fsm_location__is_a_distribution
-msgid "Is A Distribution. Boolean flag — true when the condition holds."
-msgstr "Is een distributielocatie: aangevinkt als de voorwaarde geldt."
-
-#. module: fieldservice_distribution
 #: model:ir.module.module,summary:base.module_fieldservice_distribution
 msgid "Manage your distribution structure"
 msgstr "Beheer uw distributiestructuur"
+
+#. module: fieldservice_distribution
+#: model:ir.model.fields,help:fieldservice_distribution.field_fsm_location__dist_parent_id
+msgid ""
+"The distribution location that feeds this one, e.g. the distribution board "
+"that supplies this apartment. Separate from the normal parent location. This"
+" location appears under the parent's Distributed To button only if it is "
+"itself ticked as Is a Distribution."
+msgstr ""
+"De distributielocatie die deze locatie voedt, bijvoorbeeld de verdeelkast "
+"van waaruit dit appartement wordt gevoed. Staat los van de gewone "
+"bovenliggende locatie. Deze locatie verschijnt alleen onder de knop "
+"Gedistribueerd Naar van de bovenliggende locatie als ze zelf als Is een "
+"Distributie is aangevinkt."
+
+#. module: fieldservice_distribution
+#: model:ir.model.fields,help:fieldservice_distribution.field_fsm_location__is_a_distribution
+msgid ""
+"Tick for a location that feeds other locations in a distribution network "
+"(water, electricity, gas, telephone, bandwidth), e.g. a street cabinet. Only"
+" ticked locations can be chosen as Distribution Parent, and they get a "
+"Distributed To button."
+msgstr ""
+"Vink aan voor een locatie die andere locaties voedt in een "
+"distributienetwerk (water, elektriciteit, gas, telefonie, bandbreedte), "
+"bijvoorbeeld een straatkast. Alleen aangevinkte locaties kunnen als "
+"Distributie-bovenliggende worden gekozen, en zij krijgen een knop "
+"Gedistribueerd Naar."

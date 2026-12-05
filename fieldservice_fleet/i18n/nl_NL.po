@@ -620,6 +620,19 @@ msgstr ""
 "brandstofvoertuigen)"
 
 #. module: fieldservice_fleet
+#: model:ir.model.fields,help:fieldservice_fleet.field_fleet_vehicle__is_fsm_vehicle
+msgid ""
+"Read-only: ticked when a Field Service vehicle exists for this vehicle, set "
+"by Action, Convert to FSM Vehicle. On conversion the driver becomes the "
+"Assigned Driver of the new Field Service vehicle and is added as a worker if"
+" needed."
+msgstr ""
+"Alleen-lezen: aangevinkt als er voor dit voertuig een Field Service-voertuig"
+" bestaat; wordt gezet via Actie, Converteren naar FSM-voertuig. Bij het "
+"converteren wordt de chauffeur de Toegewezen chauffeur van het nieuwe "
+"voertuig en zo nodig als medewerker toegevoegd."
+
+#. module: fieldservice_fleet
 #: model:ir.model.fields,field_description:fieldservice_fleet.field_fsm_vehicle__acquisition_date
 msgid "Registration Date"
 msgstr "Registratiedatum"
@@ -681,6 +694,20 @@ msgstr ""
 #: model:ir.model.fields,field_description:fieldservice_fleet.field_fsm_vehicle__tag_ids
 msgid "Tags"
 msgstr "Tags"
+
+#. module: fieldservice_fleet
+#: model:ir.model.fields,help:fieldservice_fleet.field_fsm_vehicle__fleet_vehicle_id
+msgid ""
+"The Fleet app vehicle behind this Field Service vehicle; model, licence "
+"plate and driver live on that record. Changing the Assigned Driver here also"
+" changes its driver in Fleet. Usually filled by Convert to FSM Vehicle; that"
+" vehicle cannot be deleted while linked."
+msgstr ""
+"Het voertuig in de app Wagenpark achter dit Field Service-voertuig; model, "
+"kenteken en chauffeur staan op dat record. Als u hier de Toegewezen "
+"chauffeur wijzigt, verandert ook de chauffeur in Wagenpark. Meestal ingevuld"
+" via Converteren naar FSM-voertuig; dat voertuig kan niet worden verwijderd "
+"zolang het gekoppeld is."
 
 #. module: fieldservice_fleet
 #: model:ir.model.fields,help:fieldservice_fleet.field_fsm_vehicle__country_code
@@ -910,12 +937,6 @@ msgid "Field Service Fleet"
 msgstr "Buitendienst - Wagenpark"
 
 #. module: fieldservice_fleet
-#: model:ir.model.fields,help:fieldservice_fleet.field_fsm_vehicle__fleet_vehicle_id
-msgid "Fleet Vehicle Id. Linked record reference."
-msgstr "Gekoppeld record: wagenparkvoertuig."
-
-#. module: fieldservice_fleet
-#: model:ir.model.fields,help:fieldservice_fleet.field_fleet_vehicle__is_fsm_vehicle
 #: model:ir.model.fields,help:fieldservice_fleet.field_fsm_vehicle__is_fsm_vehicle
 msgid "Is Fsm Vehicle. Boolean flag — true when the condition holds."
 msgstr "Is buitendienstvoertuig: aangevinkt als de voorwaarde geldt."

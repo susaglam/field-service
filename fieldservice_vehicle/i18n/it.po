@@ -107,6 +107,22 @@ msgid "Vehicle name already exists!"
 msgstr "Il nome del veicolo esiste già!"
 
 #. module: fieldservice_vehicle
+#: model:ir.model.fields,help:fieldservice_vehicle.field_fsm_person__vehicle_id
+msgid ""
+"Vehicle this worker normally uses, e.g. the van with the tile cutter. It is "
+"filled in on an order automatically when this worker is assigned to it on "
+"the form."
+msgstr ""
+
+#. module: fieldservice_vehicle
+#: model:ir.model.fields,help:fieldservice_vehicle.field_fsm_order__vehicle_id
+msgid ""
+"Vehicle used for this order. When you pick the assigned worker on the form, "
+"it is filled with that worker's default vehicle (or emptied if the worker "
+"has none); you can still change it afterwards."
+msgstr ""
+
+#. module: fieldservice_vehicle
 #: model:ir.actions.act_window,name:fieldservice_vehicle.action_fsm_report_vehicle
 #: model:ir.ui.menu,name:fieldservice_vehicle.menu_fsm_report_vehicle
 #: model:ir.ui.menu,name:fieldservice_vehicle.menu_fsm_vehicle
@@ -273,11 +289,8 @@ msgstr ""
 
 #. module: fieldservice_vehicle
 #: model:ir.model.fields,help:fieldservice_vehicle.field_fsm_vehicle__person_id
-msgid "Person Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_vehicle
-#: model:ir.model.fields,help:fieldservice_vehicle.field_fsm_order__vehicle_id
-#: model:ir.model.fields,help:fieldservice_vehicle.field_fsm_person__vehicle_id
-msgid "Vehicle Id. Linked record reference."
+msgid ""
+"Worker who drives this vehicle, shown in the Vehicles list and report. It is"
+" not synced with the worker's Default Vehicle; with the Fleet integration it"
+" is taken from the fleet vehicle's driver."
 msgstr ""
