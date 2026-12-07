@@ -38,7 +38,14 @@ class AccountPayment(models.Model):
             action["res_id"] = self.fsm_order_ids[0].id
         return action
 
+    @api.depends("reconciled_invoice_ids")
     def _compute_fsm_order_ids(self):
+        """The orders of the invoices this payment is matched with.
+
+        Without a dependency the link was computed once, when the payment was
+        created, which is before the Register Payment wizard matches it with
+        the invoice: a payment never reached its order by itself.
+        """
         for record in self:
             fsm_orders = record.reconciled_invoice_ids.mapped("fsm_order_ids")
             record.fsm_order_ids = [Command.set(fsm_orders.ids)]

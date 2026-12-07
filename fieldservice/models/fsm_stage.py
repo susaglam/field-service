@@ -57,7 +57,9 @@ class FSMStage(models.Model):
             ("worker", "Worker"),
         ],
         "Type",
-        help="Which entity this stage applies to (order / route / equipment).",
+        help="The kind of record this stage is for: orders, equipment, locations or "
+        "workers; Field Service Route adds day routes. Each kind has its own row of "
+        "stages.",
         required=True,
         default="order",
     )

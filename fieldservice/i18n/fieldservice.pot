@@ -3821,6 +3821,14 @@ msgid "The internal user in charge of this contact."
 msgstr ""
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_stage__stage_type
+msgid ""
+"The kind of record this stage is for: orders, equipment, locations or "
+"workers; Field Service Route adds day routes. Each kind has its own row of "
+"stages."
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__parent_id
 msgid ""
 "The larger location this one is part of, for nesting such as Building / "
@@ -4310,11 +4318,6 @@ msgstr ""
 #: model:ir.model.fields,help:fieldservice.field_fsm_stage__require_signature
 msgid ""
 "Whether to ask for a Customer Signature when the order is in this stage."
-msgstr ""
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_stage__stage_type
-msgid "Which entity this stage applies to (order / route / equipment)."
 msgstr ""
 
 #. module: fieldservice

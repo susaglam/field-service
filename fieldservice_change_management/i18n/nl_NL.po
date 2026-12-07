@@ -554,11 +554,6 @@ msgid "SMS Delivery error"
 msgstr "SMS-bezorgfout"
 
 #. module: fieldservice_change_management
-#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__stage_id
-msgid "Select the current stage of the Bandwidth Change."
-msgstr "Selecteer de huidige fase van de bandbreedte-wijziging."
-
-#. module: fieldservice_change_management
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log__stage_id
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log_stage__name
 #: model_terms:ir.ui.view,arch_db:fieldservice_change_management.change_log_view_search
@@ -693,6 +688,17 @@ msgstr ""
 "het moment waarop u de regel aanmaakt. De wijzigingsgeschiedenis wordt op "
 "deze datum gesorteerd, nieuwste eerst, en het rapport toont hem als "
 "Gewijzigd op."
+
+#. module: fieldservice_change_management
+#: model:ir.model.fields,help:fieldservice_change_management.field_change_log__stage_id
+msgid ""
+"Where the change stands, e.g. Active (shipped as an example). Grouping the "
+"change logs by stage lists every stage, empty ones too; the stages are kept "
+"under Change Logs, Configuration, Stages."
+msgstr ""
+"Waar de wijziging staat, bijv. Active (meegeleverd als voorbeeld). Bij "
+"groeperen van de wijzigingslogs op fase verschijnt elke fase, ook lege; de "
+"fases staan onder Wijzigingslogs, Configuratie, Fases."
 
 #. module: fieldservice_change_management
 #: model:ir.actions.act_window,name:fieldservice_change_management.change_log_tag_action

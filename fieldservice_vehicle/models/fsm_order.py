@@ -6,24 +6,26 @@ from odoo import api, fields, models
 class FSMOrder(models.Model):
     _inherit = "fsm.order"
 
-    @api.model
-    def _get_default_vehicle(self):
-        return self.person_id.vehicle_id.id or False
-
     vehicle_id = fields.Many2one(
         "fsm.vehicle",
         string="Vehicle",
-        default=lambda self: self._get_default_vehicle(),
         help="Vehicle used for this order. When you pick the assigned worker on the "
         "form, it is filled with that worker's default vehicle (or emptied if the "
-        "worker has none); you can still change it afterwards.",
+        "worker has none); an order created with a worker and no vehicle gets it "
+        "too. You can still change it afterwards.",
     )
 
     @api.model_create_multi
     def create(self, vals_list):
+        # The onchange below fills the form; an order created in code (a sale,
+        # a recurring order, an import) never runs it, and calling it here ran
+        # on an empty recordset and filled nothing.
+        persons = self.env["fsm.person"]
         for vals in vals_list:
             if not vals.get("vehicle_id") and vals.get("person_id"):
-                self._onchange_person_id()
+                vehicle = persons.browse(vals["person_id"]).vehicle_id
+                if vehicle:
+                    vals["vehicle_id"] = vehicle.id
         return super().create(vals_list)
 
     @api.onchange("person_id")

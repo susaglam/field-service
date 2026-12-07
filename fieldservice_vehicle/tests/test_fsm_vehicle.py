@@ -42,3 +42,21 @@ class FSMVehicleCase(TransactionCase):
             }
         )
         self.test_order._onchange_person_id()
+
+    def test_order_created_with_a_worker_takes_the_vehicle(self):
+        """An order created in code with a worker and no vehicle gets the
+        worker's vehicle, as the form does when the worker is picked; a vehicle
+        given at creation stays."""
+        order = self.env["fsm.order"].create(
+            {"location_id": self.test_location.id, "person_id": self.test_worker.id}
+        )
+        self.assertEqual(order.vehicle_id, self.test_vehicle)
+        other_van = self.env["fsm.vehicle"].create({"name": "Other van"})
+        order = self.env["fsm.order"].create(
+            {
+                "location_id": self.test_location.id,
+                "person_id": self.test_worker.id,
+                "vehicle_id": other_van.id,
+            }
+        )
+        self.assertEqual(order.vehicle_id, other_van)

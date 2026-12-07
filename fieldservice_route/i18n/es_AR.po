@@ -424,6 +424,14 @@ msgstr ""
 "La ruta del día está excediendo el número máximo de pedidos de la ruta."
 
 #. module: fieldservice_route
+#: model:ir.model.fields,help:fieldservice_route.field_fsm_stage__stage_type
+msgid ""
+"The kind of record this stage is for: orders, equipment, locations or "
+"workers; Field Service Route adds day routes. Each kind has its own row of "
+"stages."
+msgstr ""
+
+#. module: fieldservice_route
 #. odoo-python
 #: code:addons/fieldservice_route/models/fsm_route_dayroute.py:0
 msgid "The route %(route_name)s does not run on %(name)s!"

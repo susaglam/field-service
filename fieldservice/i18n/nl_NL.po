@@ -3511,6 +3511,17 @@ msgstr ""
 "De interne gebruiker die verantwoordelijk is voor deze contactpersoon."
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_stage__stage_type
+msgid ""
+"The kind of record this stage is for: orders, equipment, locations or "
+"workers; Field Service Route adds day routes. Each kind has its own row of "
+"stages."
+msgstr ""
+"Voor welk soort record deze fase is: werkbonnen, apparatuur, locaties of "
+"medewerkers; Buitendienst - Routes voegt dagroutes toe. Elk soort heeft zijn"
+" eigen reeks fases."
+
+#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__parent_id
 msgid ""
 "The larger location this one is part of, for nesting such as Building / "
@@ -4822,11 +4833,6 @@ msgstr "Waar de apparatuur zich nu bevindt."
 #: model:ir.model.fields,help:fieldservice.field_fsm_order__location_id
 msgid "Where the service will be performed."
 msgstr "Waar de dienst wordt uitgevoerd."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_stage__stage_type
-msgid "Which entity this stage applies to (order / route / equipment)."
-msgstr "Voor welk soort record deze fase geldt (order / route / apparatuur)."
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__territory_id

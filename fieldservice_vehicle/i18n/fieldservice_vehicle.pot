@@ -269,7 +269,8 @@ msgstr ""
 msgid ""
 "Vehicle used for this order. When you pick the assigned worker on the form, "
 "it is filled with that worker's default vehicle (or emptied if the worker "
-"has none); you can still change it afterwards."
+"has none); an order created with a worker and no vehicle gets it too. You "
+"can still change it afterwards."
 msgstr ""
 
 #. module: fieldservice_vehicle

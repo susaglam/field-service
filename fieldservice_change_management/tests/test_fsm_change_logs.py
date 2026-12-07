@@ -52,3 +52,18 @@ class FSMChangeLogCase(TransactionCase):
             }
         )
         self.test_location2.action_open_change_logs()
+
+    def test_grouped_by_stage_shows_every_stage(self):
+        """Grouping change logs by stage the way the web client does (with
+        read_group_expand in the context) lists every stage, empty ones too.
+        The stage field named a method that did not exist, so that grouping
+        raised an error instead."""
+        stages = self.env["change.log.stage"].search([])
+        self.assertTrue(stages)
+        result = self.cl.with_context(read_group_expand=True).web_read_group(
+            [], ["stage_id"]
+        )
+        shown = {
+            group["stage_id"][0] for group in result["groups"] if group["stage_id"]
+        }
+        self.assertEqual(shown, set(stages.ids))

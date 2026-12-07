@@ -1,7 +1,7 @@
 # Copyright (c) 2020 Pavlov Media <https://www.pavlovmedia.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class ChangeLog(models.Model):
@@ -75,5 +75,18 @@ class ChangeLog(models.Model):
             "fieldservice_change_management.change_log_stage_active"
         )
         or 0,
-        help="Select the current stage of the Bandwidth Change.",
+        help="Where the change stands, e.g. Active (shipped as an example). Grouping "
+        "the change logs by stage lists every stage, empty ones too; the stages are "
+        "kept under Change Logs, Configuration, Stages.",
     )
+
+    @api.model
+    def _read_group_stage_ids(self, stages, domain):
+        """Every stage as a column of a grouped list or kanban, empty ones too.
+
+        The stage field named this method before it existed, so grouping the
+        change logs by stage from the web client (which asks with
+        read_group_expand) raised AttributeError.
+        """
+        # a short configuration list, and every one of it is what the view asks for
+        return stages.search([], order=stages._order)  # pylint: disable=no-search-all

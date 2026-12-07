@@ -122,12 +122,14 @@ msgstr ""
 msgid ""
 "Vehicle used for this order. When you pick the assigned worker on the form, "
 "it is filled with that worker's default vehicle (or emptied if the worker "
-"has none); you can still change it afterwards."
+"has none); an order created with a worker and no vehicle gets it too. You "
+"can still change it afterwards."
 msgstr ""
 "Voertuig dat voor deze werkbon wordt gebruikt. Als u op het formulier de "
 "toegewezen medewerker kiest, wordt het standaardvoertuig van die medewerker "
-"ingevuld (of leeggemaakt als die er geen heeft); u kunt het daarna nog "
-"wijzigen."
+"ingevuld (of leeggemaakt als die er geen heeft); een werkbon die met een "
+"medewerker en zonder voertuig wordt aangemaakt, krijgt het ook. U kunt het "
+"daarna nog wijzigen."
 
 #. module: fieldservice_vehicle
 #: model:ir.actions.act_window,name:fieldservice_vehicle.action_fsm_report_vehicle

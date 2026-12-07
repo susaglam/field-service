@@ -31,8 +31,17 @@ class FSMOrder(models.Model):
 
     @api.depends("fsm_route_id")
     def _compute_person_id(self):
-        for item in self.filtered("fsm_route_id"):
-            item.person_id = item.fsm_route_id.fsm_person_id
+        """An open order at a location on a route gets the route's worker.
+
+        Only when the route has a worker, and never on a closed order: a route
+        without a worker used to clear the worker somebody had assigned, and
+        moving a location to another route rewrote who did every finished
+        order there. An order left out keeps its worker.
+        """
+        for item in self:
+            worker = item.fsm_route_id.fsm_person_id
+            if worker and not item.is_closed:
+                item.person_id = worker
 
     def prepare_dayroute_values(self, values):
         return {

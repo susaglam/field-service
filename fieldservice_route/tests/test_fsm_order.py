@@ -47,3 +47,45 @@ class FSMOrderRouteCase(common.TransactionCase):
         self.assertEqual(order.dayroute_id.person_id, order.person_id)
         self.assertEqual(order.dayroute_id.date, order.scheduled_date_start.date())
         self.assertEqual(order.dayroute_id.route_id, order.fsm_route_id)
+
+    def test_route_without_worker_keeps_the_assigned_worker(self):
+        """A location moved to a route without a worker leaves the worker of
+        its open orders alone. The worker used to be cleared."""
+        order = self.fsm_order_obj.create(
+            {"location_id": self.test_location.id, "scheduled_date_start": self.date}
+        )
+        self.assertEqual(order.person_id, self.test_person)
+        no_worker = self.fsm_route_obj.create(
+            {
+                "name": "Route without a worker",
+                "max_order": 10,
+                "day_ids": [(6, 0, self.days)],
+            }
+        )
+        self.test_location.fsm_route_id = no_worker
+        self.assertEqual(order.fsm_route_id, no_worker)
+        self.assertEqual(order.person_id, self.test_person)
+
+    def test_closed_order_keeps_its_worker_when_the_route_changes(self):
+        """Moving a location to another route gives its open orders the new
+        route's worker and leaves who did a finished order as it was."""
+        finished = self.fsm_order_obj.create(
+            {"location_id": self.test_location.id, "scheduled_date_start": self.date}
+        )
+        still_open = self.fsm_order_obj.create(
+            {"location_id": self.test_location.id, "scheduled_date_start": self.date}
+        )
+        finished.action_complete()
+        self.assertTrue(finished.is_closed)
+        second_fitter = self.env["fsm.person"].create({"name": "Second fitter"})
+        second_route = self.fsm_route_obj.create(
+            {
+                "name": "Second route",
+                "max_order": 10,
+                "fsm_person_id": second_fitter.id,
+                "day_ids": [(6, 0, self.days)],
+            }
+        )
+        self.test_location.fsm_route_id = second_route
+        self.assertEqual(finished.person_id, self.test_person)
+        self.assertEqual(still_open.person_id, second_fitter)

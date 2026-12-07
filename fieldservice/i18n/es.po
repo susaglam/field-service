@@ -3187,6 +3187,14 @@ msgid "The internal user in charge of this contact."
 msgstr "El usuario interno a cargo de este contacto."
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_stage__stage_type
+msgid ""
+"The kind of record this stage is for: orders, equipment, locations or "
+"workers; Field Service Route adds day routes. Each kind has its own row of "
+"stages."
+msgstr ""
+
+#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__parent_id
 msgid ""
 "The larger location this one is part of, for nesting such as Building / "
@@ -4552,11 +4560,6 @@ msgstr "Dónde se realizará el servicio."
 #: model:ir.model.fields,help:fieldservice.field_fsm_person__employee
 msgid "Whether this contact is an Employee."
 msgstr "Si este contacto es un empleado."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_stage__stage_type
-msgid "Which entity this stage applies to (order / route / equipment)."
-msgstr "A qué entidad se aplica esta etapa (orden / ruta / equipo)."
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__territory_id

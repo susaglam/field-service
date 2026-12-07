@@ -72,3 +72,29 @@ class FSMAccountPaymentCase(FSMAccountCase):
         payment2 = self.payment_model.browse(register_payment_action2.get("res_id"))
         order.payment_ids = [Command.set([payment.id, payment2.id])]
         order.action_view_payments()
+
+    def test_payment_reaches_the_order_by_itself(self):
+        """Registering the invoice's payment links it to the invoice's orders
+        without anybody setting the link by hand. The link was computed once,
+        when the payment was created, before it was matched with the invoice."""
+        self.test_invoice.invoice_line_ids[:1].fsm_order_ids = [
+            Command.set(self.test_order.ids)
+        ]
+        self.assertEqual(self.test_invoice.fsm_order_ids, self.test_order)
+        ctx = {
+            "active_model": "account.move",
+            "active_id": self.test_invoice.id,
+            "active_ids": self.test_invoice.ids,
+        }
+        wizard = self.register_payments_model.with_context(**ctx).create(
+            {
+                "payment_date": fields.Date.today(),
+                "journal_id": self.bank_journal.id,
+                "payment_method_line_id": self.inbound_payment_method_line.id,
+            }
+        )
+        payment = self.payment_model.browse(
+            wizard.action_create_payments().get("res_id")
+        )
+        self.assertEqual(payment.fsm_order_ids, self.test_order)
+        self.assertIn(payment, self.test_order.payment_ids)
