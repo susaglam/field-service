@@ -193,6 +193,7 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_size
+#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__type_id
 #: model:ir.model.fields,help:fieldservice_size.field_fsm_size__type_id
 msgid ""
 "The order type this size applies to, e.g. Floor area for the type Tiling. "
@@ -360,21 +361,12 @@ msgid "Manage Sizes for Field Service Locations and Orders"
 msgstr ""
 
 #. module: fieldservice_size
-#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__type_id
-msgid "Type Id. Linked record reference."
-msgstr ""
-
-#. module: fieldservice_size
+#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__uom_id
 #: model:ir.model.fields,help:fieldservice_size.field_fsm_size__uom_id
 msgid ""
 "Unit the size is measured in, e.g. m² for an area or Units for a count. It "
 "is shown next to the quantity on the location and preset as the unit of the "
 "Order Size on work orders."
-msgstr ""
-
-#. module: fieldservice_size
-#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__uom_id
-msgid "Uom Id. Linked record reference."
 msgstr ""
 
 #. module: fieldservice_size

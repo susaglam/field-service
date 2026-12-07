@@ -243,6 +243,7 @@ msgid "Serial Number"
 msgstr "Seri Numarası"
 
 #. module: fieldservice_maintenance
+#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__is_fsm_equipment
 #: model:ir.model.fields,help:fieldservice_maintenance.field_maintenance_equipment__is_fsm_equipment
 msgid ""
 "Set automatically when field service equipment is created for this "
@@ -466,11 +467,6 @@ msgstr "Saha Servis - Bakım"
 #: model:ir.module.module,summary:base.module_fieldservice_maintenance
 msgid "Integrate Field Service orders with maintenance requests"
 msgstr "Saha servis siparişlerini bakım talepleriyle bütünleştirin"
-
-#. module: fieldservice_maintenance
-#: model:ir.model.fields,help:fieldservice_maintenance.field_fsm_equipment__is_fsm_equipment
-msgid "Is Fsm Equipment. Boolean flag — true when the condition holds."
-msgstr "Saha servis ekipmanı mı: koşul sağlandığında işaretlidir."
 
 #. module: fieldservice_maintenance
 #: model:ir.model.fields,field_description:fieldservice_maintenance.field_fsm_equipment__equipment_req_properties_definition

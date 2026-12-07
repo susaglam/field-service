@@ -21,13 +21,6 @@ class ResCompany(models.Model):
         "technician sees what is installed there, for example the boiler and the "
         "shower pump. Only available when Manage Equipment is on.",
     )
-    search_on_complete_name = fields.Boolean(
-        string="Search Location By Hierarchy",
-        help="Has no effect in this version: searching for a location always matches "
-        "its full hierarchy name, parent locations and reference included. Typing "
-        "'Tower A' therefore also finds 'Tower A / Floor 2 / Unit 12', whether this "
-        "box is ticked or not.",
-    )
 
     fsm_order_request_late_lowest = fields.Float(
         string="Hours of Buffer for Lowest Priority FS Orders",

@@ -4,39 +4,65 @@ In May 2026 a script gave fields help texts that only repeated their name
 ("Parent Id. Linked record reference.", "Description."). They now explain the
 field. A plain ``-u`` writes the new English help but keeps the old Dutch and
 Turkish ones in ``ir_model_fields``, because the .po loader does not overwrite
-a translation that exists. This clears them; the module's .po files, loaded
-right after this script, fill in the new ones.
+a translation that exists. This clears them, also on the fields that inherit
+the help (related fields, delegated and mixin copies); the module's .po files,
+loaded right after this script, fill in the new ones. Where this module no
+longer sets a help, the field shows the help of the module that defines it,
+and that module's translation is reloaded. A view whose text was reworded has
+its terms reloaded from this module's .po.
 """
 
 import logging
 
 from odoo import api
+from odoo.tools.translate import TranslationImporter, get_po_paths
 
 _logger = logging.getLogger(__name__)
 
-# (model, field) whose help this module now words differently
+# (model, field) whose help changed, its own or inherited
 REWRITTEN = [
     ("fsm.category", "description"),
     ("fsm.category", "parent_id"),
+    ("fsm.equipment", "hide"),
     ("fsm.equipment", "managed_by_id"),
     ("fsm.equipment", "owned_by_id"),
+    ("fsm.equipment", "stage_id"),
     ("fsm.location", "contact_id"),
     ("fsm.location", "description"),
     ("fsm.location", "direction"),
+    ("fsm.location", "fsm_location"),
+    ("fsm.location", "fsm_location_ids"),
+    ("fsm.location", "fsm_person"),
+    ("fsm.location", "hide"),
+    ("fsm.location", "owned_location_ids"),
     ("fsm.location", "parent_id"),
     ("fsm.location", "parent_path"),
+    ("fsm.location", "service_location_id"),
+    ("fsm.location", "stage_id"),
+    ("fsm.location", "territory_manager_id"),
+    ("fsm.location", "type"),
+    ("fsm.location.person", "contact_id"),
     ("fsm.location.person", "location_id"),
     ("fsm.location.person", "person_id"),
     ("fsm.model.mixin", "hide"),
     ("fsm.model.mixin", "stage_id"),
     ("fsm.order", "current_date"),
+    ("fsm.order", "internal_type"),
     ("fsm.order", "person_ids"),
     ("fsm.order", "signature"),
     ("fsm.order", "signed_by"),
     ("fsm.order", "signed_on"),
     ("fsm.order.type", "internal_type"),
+    ("fsm.person", "fsm_location"),
+    ("fsm.person", "fsm_location_ids"),
+    ("fsm.person", "fsm_person"),
+    ("fsm.person", "hide"),
     ("fsm.person", "location_ids"),
+    ("fsm.person", "owned_location_ids"),
+    ("fsm.person", "service_location_id"),
+    ("fsm.person", "stage_id"),
     ("fsm.person", "territory_ids"),
+    ("fsm.person", "type"),
     ("fsm.person.calendar.filter", "person_checked"),
     ("fsm.person.calendar.filter", "person_id"),
     ("fsm.person.calendar.filter", "user_id"),
@@ -56,7 +82,12 @@ REWRITTEN = [
     ("res.company", "fsm_order_request_late_low"),
     ("res.company", "fsm_order_request_late_lowest"),
     ("res.company", "fsm_order_request_late_medium"),
-    ("res.company", "search_on_complete_name"),
+    ("res.config.settings", "auto_populate_equipments_on_order"),
+    ("res.config.settings", "auto_populate_persons_on_location"),
+    ("res.config.settings", "fsm_order_request_late_high"),
+    ("res.config.settings", "fsm_order_request_late_low"),
+    ("res.config.settings", "fsm_order_request_late_lowest"),
+    ("res.config.settings", "fsm_order_request_late_medium"),
     ("res.config.settings", "group_fsm_category"),
     ("res.config.settings", "group_fsm_equipment"),
     ("res.config.settings", "group_fsm_tag"),
@@ -94,6 +125,16 @@ REWRITTEN = [
     ("res.territory", "person_ids"),
 ]
 
+# (model, field, module): the help now comes from that module again
+DROPPED = []
+
+# views whose terms are reloaded from this module's .po
+VIEWS = [
+    "fieldservice.res_config_settings_view_form",
+]
+
+MODULE = "fieldservice"
+
 
 def migrate(cr, version):
     env = api.Environment(cr, api.SUPERUSER_ID, {})
@@ -104,15 +145,27 @@ def migrate(cr, version):
         return
     fields_model = env["ir.model.fields"]
     cleared = 0
-    pairs = REWRITTEN
+    pairs = REWRITTEN + [(model, name) for model, name, _module in DROPPED]
     for model, name in pairs:
         field = fields_model._get(model, name)
         if field:
             field.update_field_translations("help", dict.fromkeys(languages, False))
             cleared += 1
+    reload = [
+        (module, f"{module}.field_{model.replace('.', '_')}__{name}")
+        for model, name, module in DROPPED
+    ] + [(MODULE, xmlid) for xmlid in VIEWS]
+    if reload:
+        importer = TranslationImporter(cr, verbose=False)
+        for module, xmlid in reload:
+            for lang in languages:
+                for path in get_po_paths(module, lang):
+                    importer.load_file(path, lang, xmlids=[xmlid])
+        importer.save(overwrite=True, force_overwrite=True)
     _logger.info(
-        "%s: old help translations cleared on %s field(s) for %s",
-        __name__,
+        "%s: old help translations cleared on %s field(s) for %s, %s reloaded",
+        MODULE,
         cleared,
         ", ".join(languages),
+        len(reload),
     )

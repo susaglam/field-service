@@ -617,6 +617,7 @@ msgstr ""
 
 #. module: fieldservice_fleet
 #: model:ir.model.fields,help:fieldservice_fleet.field_fleet_vehicle__is_fsm_vehicle
+#: model:ir.model.fields,help:fieldservice_fleet.field_fsm_vehicle__is_fsm_vehicle
 msgid ""
 "Read-only: ticked when a Field Service vehicle exists for this vehicle, set "
 "by Action, Convert to FSM Vehicle. On conversion the driver becomes the "
@@ -929,11 +930,6 @@ msgstr "Müsait Olduğu Tarih"
 #: model:ir.module.module,shortdesc:base.module_fieldservice_fleet
 msgid "Field Service Fleet"
 msgstr "Saha Servis - Filo"
-
-#. module: fieldservice_fleet
-#: model:ir.model.fields,help:fieldservice_fleet.field_fsm_vehicle__is_fsm_vehicle
-msgid "Is Fsm Vehicle. Boolean flag — true when the condition holds."
-msgstr "Saha servis aracı mı: koşul sağlandığında işaretlidir."
 
 #. module: fieldservice_fleet
 #: model:ir.module.module,summary:base.module_fieldservice_fleet

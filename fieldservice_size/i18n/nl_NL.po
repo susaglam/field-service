@@ -193,6 +193,7 @@ msgstr ""
 "met deze grootte nemen deze waarde over als Ordergrootte."
 
 #. module: fieldservice_size
+#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__type_id
 #: model:ir.model.fields,help:fieldservice_size.field_fsm_size__type_id
 msgid ""
 "The order type this size applies to, e.g. Floor area for the type Tiling. "
@@ -373,11 +374,7 @@ msgid "Size name already exists!"
 msgstr "Deze maatnaam bestaat al!"
 
 #. module: fieldservice_size
-#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__type_id
-msgid "Type Id. Linked record reference."
-msgstr "Gekoppeld record: type."
-
-#. module: fieldservice_size
+#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__uom_id
 #: model:ir.model.fields,help:fieldservice_size.field_fsm_size__uom_id
 msgid ""
 "Unit the size is measured in, e.g. m² for an area or Units for a count. It "
@@ -387,11 +384,6 @@ msgstr ""
 "Eenheid waarin de grootte wordt gemeten, bijvoorbeeld m² voor een oppervlak "
 "of Stuks voor een aantal. Wordt naast het aantal op de locatie getoond en "
 "vooraf ingesteld als eenheid van de Ordergrootte op werkbonnen."
-
-#. module: fieldservice_size
-#: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__uom_id
-msgid "Uom Id. Linked record reference."
-msgstr "Gekoppeld record: eenheid."
 
 #. module: fieldservice_size
 #: model:ir.model.fields,help:fieldservice_size.field_fsm_location_size__size_id

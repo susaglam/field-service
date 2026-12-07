@@ -2,9 +2,12 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 import datetime
 
+from lxml import etree
+
 from odoo import fields
 from odoo.exceptions import ValidationError
 from odoo.tests import Form, new_test_user
+from odoo.tools.safe_eval import safe_eval
 
 from .test_fsm_sale_common import TestFSMSale
 
@@ -917,3 +920,34 @@ class TestFSMSaleOrder(TestFSMSale):
         self.assertTrue(fsm_order, "confirming as the seller created no FSM order")
         order.commitment_date = self.dt1
         self.assertEqual(fsm_order.scheduled_date_start, self.dt1)
+
+    def test_sale_order_button_on_both_kinds_of_order(self):
+        """The Sale Order button opens the sale for an order made once per sale
+        as well as for one made per sale line. It used to be hidden whenever
+        the order had no sale line, so orders made once per sale never showed
+        it, although action_view_sales handles them."""
+        self.sale_order_1.action_confirm()
+        self.sale_order_3.action_confirm()
+        per_sale = self.sale_order_1.fsm_order_ids
+        per_line = self.sale_order_3.fsm_order_ids[:1]
+        self.assertEqual(len(per_sale), 1)
+        self.assertFalse(per_sale.sale_line_id, "made once per sale")
+        self.assertTrue(per_line.sale_line_id, "made per sale line")
+        arch = self.env["fsm.order"].get_views([(False, "form")])["views"]["form"][
+            "arch"
+        ]
+        button = etree.fromstring(arch).xpath("//button[@name='action_view_sales']")
+        self.assertEqual(len(button), 1)
+        condition = button[0].get("invisible")
+        for order, sale in (
+            (per_sale, self.sale_order_1),
+            (per_line, self.sale_order_3),
+        ):
+            values = {
+                "sale_id": order.sale_id.id,
+                "sale_line_id": order.sale_line_id.id,
+            }
+            self.assertFalse(safe_eval(condition, values), order.name)
+            self.assertEqual(order.action_view_sales()["res_id"], sale.id)
+        nothing = {"sale_id": False, "sale_line_id": False}
+        self.assertTrue(safe_eval(condition, nothing), "an order without a sale")

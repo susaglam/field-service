@@ -217,11 +217,6 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.auto_populate_equipments_on_order",
         readonly=False,
     )
-    search_on_complete_name = fields.Boolean(
-        string="Search Location By Hierarchy",
-        related="company_id.search_on_complete_name",
-        readonly=False,
-    )
     fsm_order_request_late_lowest = fields.Float(
         string="Hours of Buffer for Lowest Priority FS Orders",
         related="company_id.fsm_order_request_late_lowest",

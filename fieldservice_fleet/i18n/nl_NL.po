@@ -621,6 +621,7 @@ msgstr ""
 
 #. module: fieldservice_fleet
 #: model:ir.model.fields,help:fieldservice_fleet.field_fleet_vehicle__is_fsm_vehicle
+#: model:ir.model.fields,help:fieldservice_fleet.field_fsm_vehicle__is_fsm_vehicle
 msgid ""
 "Read-only: ticked when a Field Service vehicle exists for this vehicle, set "
 "by Action, Convert to FSM Vehicle. On conversion the driver becomes the "
@@ -935,11 +936,6 @@ msgstr "Beschikbaar vanaf"
 #: model:ir.module.module,shortdesc:base.module_fieldservice_fleet
 msgid "Field Service Fleet"
 msgstr "Buitendienst - Wagenpark"
-
-#. module: fieldservice_fleet
-#: model:ir.model.fields,help:fieldservice_fleet.field_fsm_vehicle__is_fsm_vehicle
-msgid "Is Fsm Vehicle. Boolean flag — true when the condition holds."
-msgstr "Is buitendienstvoertuig: aangevinkt als de voorwaarde geldt."
 
 #. module: fieldservice_fleet
 #: model:ir.module.module,summary:base.module_fieldservice_fleet

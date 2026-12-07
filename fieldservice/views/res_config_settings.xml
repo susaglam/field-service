@@ -37,12 +37,6 @@
                         >
                             <field name="module_fieldservice_location_builder" />
                         </setting>
-                        <setting
-                            string="Search Location By Hierarchy"
-                            help="Search Locations based on their full hierarchy name"
-                        >
-                            <field name="search_on_complete_name" />
-                        </setting>
                     </block>
 
                     <block title="Equipments" name="equipments_setting_container">
@@ -105,6 +99,63 @@
                             <field name="auto_populate_equipments_on_order" />
                         </setting>
                         <setting
+                            id="fsm_order_request_late"
+                            string="Latest Request Date"
+                            help="Hours added to the earliest request date of a new order that has no latest request date, by the order's priority."
+                            company_dependent="1"
+                        >
+                            <div class="content-group">
+                                <div class="row mt-2">
+                                    <label
+                                        string="Normal"
+                                        for="fsm_order_request_late_lowest"
+                                        class="col-3 o_light_label"
+                                    />
+                                    <field
+                                        name="fsm_order_request_late_lowest"
+                                        class="col-2"
+                                    />
+                                    <span class="col">hours</span>
+                                </div>
+                                <div class="row mt-2">
+                                    <label
+                                        string="Low"
+                                        for="fsm_order_request_late_low"
+                                        class="col-3 o_light_label"
+                                    />
+                                    <field
+                                        name="fsm_order_request_late_low"
+                                        class="col-2"
+                                    />
+                                    <span class="col">hours</span>
+                                </div>
+                                <div class="row mt-2">
+                                    <label
+                                        string="High"
+                                        for="fsm_order_request_late_medium"
+                                        class="col-3 o_light_label"
+                                    />
+                                    <field
+                                        name="fsm_order_request_late_medium"
+                                        class="col-2"
+                                    />
+                                    <span class="col">hours</span>
+                                </div>
+                                <div class="row mt-2">
+                                    <label
+                                        string="Urgent"
+                                        for="fsm_order_request_late_high"
+                                        class="col-3 o_light_label"
+                                    />
+                                    <field
+                                        name="fsm_order_request_late_high"
+                                        class="col-2"
+                                    />
+                                    <span class="col">hours</span>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting
                             string="Manage Tags"
                             help="Manage tags on service orders"
                         >
@@ -136,7 +187,7 @@
                         </setting>
                         <setting
                             string="Manage Inventory Logistics"
-                            help="Manage materials and stock operations. Automatically activate Lots &amp; Serial Numbers."
+                            help="Send materials to the service location and take them back through stock transfers linked to the order."
                         >
                             <field name="module_fieldservice_stock" />
                         </setting>

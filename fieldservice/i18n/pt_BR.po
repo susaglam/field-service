@@ -30,6 +30,11 @@ msgid "'Service Order - %s' % (object.name)"
 msgstr "'Ordem de Serviço - %s' % (object.name)"
 
 #. module: fieldservice
+#: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
+msgid "<span class=\"col\">hours</span>"
+msgstr ""
+
+#. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.view_team_kanban
 msgid "<span>Reporting</span>"
 msgstr "<span>Relatórios</span>"
@@ -1250,15 +1255,6 @@ msgid "Has Message"
 msgstr "Tem Menssagem"
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_company__search_on_complete_name
-msgid ""
-"Has no effect in this version: searching for a location always matches its "
-"full hierarchy name, parent locations and reference included. Typing 'Tower "
-"A' therefore also finds 'Tower A / Floor 2 / Unit 12', whether this box is "
-"ticked or not."
-msgstr ""
-
-#. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_equipment__hide
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__hide
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_model_mixin__hide
@@ -1268,11 +1264,13 @@ msgstr "Ocultar"
 
 #. module: fieldservice
 #: model:ir.model.fields.selection,name:fieldservice.selection__fsm_order__priority__2
+#: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
 msgid "High"
 msgstr "Alta"
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_res_company__fsm_order_request_late_medium
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__fsm_order_request_late_medium
 msgid ""
 "Hours added to the Earliest Request Date to fill the Latest Request Date "
 "when a new order with priority High (2 stars) is created without one. "
@@ -1281,6 +1279,7 @@ msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_res_company__fsm_order_request_late_low
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__fsm_order_request_late_low
 msgid ""
 "Hours added to the Earliest Request Date to fill the Latest Request Date "
 "when a new order with priority Low (1 star) is created without one. Default "
@@ -1289,6 +1288,7 @@ msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_res_company__fsm_order_request_late_lowest
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__fsm_order_request_late_lowest
 msgid ""
 "Hours added to the Earliest Request Date to fill the Latest Request Date "
 "when a new order with priority Normal (no star) is created without one. "
@@ -1297,10 +1297,18 @@ msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_res_company__fsm_order_request_late_high
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__fsm_order_request_late_high
 msgid ""
 "Hours added to the Earliest Request Date to fill the Latest Request Date "
 "when a new order with priority Urgent (3 stars) is created without one. "
 "Default 8: a request made Monday 09:00 is due by Monday 17:00."
+msgstr ""
+
+#. module: fieldservice
+#: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
+msgid ""
+"Hours added to the earliest request date of a new order that has no latest "
+"request date, by the order's priority."
 msgstr ""
 
 #. module: fieldservice
@@ -1547,6 +1555,8 @@ msgid "Job Position"
 msgstr "Posição da Vaga"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__type
+#: model:ir.model.fields,help:fieldservice.field_fsm_person__type
 #: model:ir.model.fields,help:fieldservice.field_res_partner__type
 #: model:ir.model.fields,help:fieldservice.field_res_users__type
 msgid ""
@@ -1605,11 +1615,15 @@ msgstr "Lat:"
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_order__request_late
+#: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
 msgid "Latest Request Date"
 msgstr "Data da última solicitação"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_equipment__stage_id
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__stage_id
 #: model:ir.model.fields,help:fieldservice.field_fsm_model_mixin__stage_id
+#: model:ir.model.fields,help:fieldservice.field_fsm_person__stage_id
 msgid ""
 "Lifecycle step of this location, worker or equipment, for example Prospect, "
 "Active, Retired. Stages per type are set up under Configuration, Stages; the"
@@ -1750,6 +1764,7 @@ msgstr "Long:"
 
 #. module: fieldservice
 #: model:ir.model.fields.selection,name:fieldservice.selection__fsm_order__priority__1
+#: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
 msgid "Low"
 msgstr "Baixo"
 
@@ -1928,15 +1943,6 @@ msgstr "Gerencie diferentes equipes de trabalhadores do Serviço de Campo"
 #: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
 msgid "Manage equipments at the service location"
 msgstr "Gerenciar equipamentos no local de serviço"
-
-#. module: fieldservice
-#: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
-msgid ""
-"Manage materials and stock operations. Automatically activate Lots & Serial "
-"Numbers."
-msgstr ""
-"Gerencie materiais e operações de estoque. Ativa automaticamente lotes e "
-"números de série."
 
 #. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
@@ -2133,6 +2139,7 @@ msgstr "Próximo Estágio"
 
 #. module: fieldservice
 #: model:ir.model.fields.selection,name:fieldservice.selection__fsm_order__priority__0
+#: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
 msgid "Normal"
 msgstr "Normal"
 
@@ -2662,21 +2669,9 @@ msgid "Search FSM Workers"
 msgstr "Busca de Trabalhadores de GSC"
 
 #. module: fieldservice
-#: model:ir.model.fields,field_description:fieldservice.field_res_company__search_on_complete_name
-#: model:ir.model.fields,field_description:fieldservice.field_res_config_settings__search_on_complete_name
-#: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
-msgid "Search Location By Hierarchy"
-msgstr "Busca de Local por Hierarquia"
-
-#. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_location_person_search_view
 msgid "Search Location Worker"
 msgstr "Busca de Trabalhador do Local"
-
-#. module: fieldservice
-#: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
-msgid "Search Locations based on their full hierarchy name"
-msgstr "Pesquisar Locais baseados em seu nome hierárquico completo"
 
 #. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.partner_wizard_view
@@ -2707,6 +2702,13 @@ msgstr "Vender ordens de Serviço de Campo"
 #: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
 msgid "Sell products that generate field service orders"
 msgstr "Vender produtos que geram ordens de serviço de campo"
+
+#. module: fieldservice
+#: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
+msgid ""
+"Send materials to the service location and take them back through stock "
+"transfers linked to the order."
+msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location_person__sequence
@@ -3045,6 +3047,8 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__fsm_location_ids
+#: model:ir.model.fields,help:fieldservice.field_fsm_person__fsm_location_ids
 #: model:ir.model.fields,help:fieldservice.field_res_partner__fsm_location_ids
 #: model:ir.model.fields,help:fieldservice.field_res_users__fsm_location_ids
 msgid ""
@@ -3062,6 +3066,8 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__owned_location_ids
+#: model:ir.model.fields,help:fieldservice.field_fsm_person__owned_location_ids
 #: model:ir.model.fields,help:fieldservice.field_res_partner__owned_location_ids
 #: model:ir.model.fields,help:fieldservice.field_res_users__owned_location_ids
 msgid ""
@@ -3078,7 +3084,10 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_equipment__hide
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__hide
 #: model:ir.model.fields,help:fieldservice.field_fsm_model_mixin__hide
+#: model:ir.model.fields,help:fieldservice.field_fsm_person__hide
 msgid ""
 "Technical: turned on when a location, worker or equipment is moved to the "
 "last stage of its type through the form or the stage buttons, and off when "
@@ -3094,6 +3103,7 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_order__internal_type
 #: model:ir.model.fields,help:fieldservice.field_fsm_order_type__internal_type
 msgid ""
 "Tells Odoo which built-in flow work orders of this type follow. FSM is a "
@@ -3139,6 +3149,8 @@ msgid "Territory"
 msgstr "Território"
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__service_location_id
+#: model:ir.model.fields,help:fieldservice.field_fsm_person__service_location_id
 #: model:ir.model.fields,help:fieldservice.field_res_partner__service_location_id
 #: model:ir.model.fields,help:fieldservice.field_res_users__service_location_id
 msgid ""
@@ -3189,6 +3201,7 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__territory_manager_id
 #: model:ir.model.fields,help:fieldservice.field_res_territory__person_id
 msgid ""
 "The main Field Service worker responsible for this territory. Every location"
@@ -3198,6 +3211,7 @@ msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__contact_id
+#: model:ir.model.fields,help:fieldservice.field_fsm_location_person__contact_id
 msgid ""
 "The person to call or meet on site, for example the homeowner or the site "
 "manager. Only individual contacts can be chosen, not companies. With the "
@@ -3238,6 +3252,8 @@ msgstr ""
 "para exibir."
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__fsm_location
+#: model:ir.model.fields,help:fieldservice.field_fsm_person__fsm_location
 #: model:ir.model.fields,help:fieldservice.field_res_partner__fsm_location
 #: model:ir.model.fields,help:fieldservice.field_res_users__fsm_location
 msgid ""
@@ -3248,6 +3264,8 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_location__fsm_person
+#: model:ir.model.fields,help:fieldservice.field_fsm_person__fsm_person
 #: model:ir.model.fields,help:fieldservice.field_res_partner__fsm_person
 #: model:ir.model.fields,help:fieldservice.field_res_users__fsm_person
 msgid ""
@@ -3513,6 +3531,7 @@ msgstr "Atualizado em:"
 
 #. module: fieldservice
 #: model:ir.model.fields.selection,name:fieldservice.selection__fsm_order__priority__3
+#: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
 msgid "Urgent"
 msgstr "Urgente"
 
@@ -3582,6 +3601,7 @@ msgstr "Link do Site"
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_res_company__auto_populate_equipments_on_order
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__auto_populate_equipments_on_order
 msgid ""
 "When on, a new order that has no equipment yet gets all equipment currently "
 "placed at its location (same company) added automatically, so the technician"
@@ -3591,6 +3611,7 @@ msgstr ""
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_res_company__auto_populate_persons_on_location
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__auto_populate_persons_on_location
 msgid ""
 "When on, choosing or changing the Territory on a location form adds the "
 "Field Service workers of that territory to the location's Preferred Workers."
@@ -4087,24 +4108,6 @@ msgid "Address inline (without name)"
 msgstr "Endereço em linha (sem nome)"
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__auto_populate_equipments_on_order
-msgid ""
-"Auto Populate Equipments On Order. Automation toggle — when on, the related "
-"action happens automatically."
-msgstr ""
-"Preencher automaticamente os equipamentos na ordem. Opção de automação — "
-"quando ativada, a ação relacionada acontece automaticamente."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__auto_populate_persons_on_location
-msgid ""
-"Auto Populate Persons On Location. Automation toggle — when on, the related "
-"action happens automatically."
-msgstr ""
-"Preencher automaticamente as pessoas no local. Opção de automação — quando "
-"ativada, a ação relacionada acontece automaticamente."
-
-#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_order__scheduled_date_end
 msgid ""
 "Auto-computed from scheduled_date_start + scheduled_duration. Edit duration "
@@ -4146,11 +4149,6 @@ msgstr "ID da cidade"
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_person__contact_address_inline
 msgid "Complete Address inline"
 msgstr "Endereço completo em linha"
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_location_person__contact_id
-msgid "Contact Id. Linked record reference."
-msgstr "ID do contato. Referência ao registro vinculado."
 
 #. module: fieldservice
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_partner_fields
@@ -4247,46 +4245,6 @@ msgid "Free-text notes about the equipment."
 msgstr "Notas livres sobre o equipamento."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__fsm_location_ids
-#: model:ir.model.fields,help:fieldservice.field_fsm_person__fsm_location_ids
-msgid "Fsm Location Ids. Many-to-many / one-to-many relation collection."
-msgstr ""
-"IDs de locais de GSC. Coleção de relação muitos-para-muitos / um-para-"
-"muitos."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__fsm_location
-#: model:ir.model.fields,help:fieldservice.field_fsm_person__fsm_location
-msgid "Fsm Location."
-msgstr "Local de GSC."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__fsm_order_request_late_high
-msgid "Fsm Order Request Late High."
-msgstr "Margem de atraso para ordens de GSC de prioridade alta."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__fsm_order_request_late_low
-msgid "Fsm Order Request Late Low."
-msgstr "Margem de atraso para ordens de GSC de prioridade baixa."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__fsm_order_request_late_lowest
-msgid "Fsm Order Request Late Lowest."
-msgstr "Margem de atraso para ordens de GSC de prioridade mínima."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__fsm_order_request_late_medium
-msgid "Fsm Order Request Late Medium."
-msgstr "Margem de atraso para ordens de GSC de prioridade média."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__fsm_person
-#: model:ir.model.fields,help:fieldservice.field_fsm_person__fsm_person
-msgid "Fsm Person."
-msgstr "Pessoa de GSC."
-
-#. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__date_localization
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_person__date_localization
 msgid "Geolocation Updated On"
@@ -4297,13 +4255,6 @@ msgstr "Geolocalização Atualizado em"
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_person__has_vat
 msgid "Has Tax ID"
 msgstr "Possui CNPJ"
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_equipment__hide
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__hide
-#: model:ir.model.fields,help:fieldservice.field_fsm_person__hide
-msgid "Hide."
-msgstr "Ocultar."
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__street_number
@@ -4320,11 +4271,6 @@ msgid ""
 msgstr ""
 "Indica se o endereço do parceiro mudou; portanto, devemos geolocalizá-lo a "
 "partir do novo endereço."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_order__internal_type
-msgid "Internal Type."
-msgstr "Tipo interno."
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__is_in_call
@@ -4427,14 +4373,6 @@ msgstr ""
 "modelos."
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__owned_location_ids
-#: model:ir.model.fields,help:fieldservice.field_fsm_person__owned_location_ids
-msgid "Owned Location Ids. Many-to-many / one-to-many relation collection."
-msgstr ""
-"IDs de locais próprios. Coleção de relação muitos-para-muitos / um-para-"
-"muitos."
-
-#. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_location__owner_id
 #: model:ir.model.fields,help:fieldservice.field_fsm_location_person__owner_id
 msgid ""
@@ -4459,11 +4397,6 @@ msgstr ""
 #: model:ir.model.fields,help:fieldservice.field_fsm_equipment__parent_id
 msgid "Parent equipment (e.g. boiler → pump component)."
 msgstr "Equipamento pai (ex.: caldeira → componente de bomba)."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__territory_manager_id
-msgid "Person Id. Linked record reference."
-msgstr "ID da pessoa. Referência ao registro vinculado."
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__phone_mobile_search
@@ -4501,17 +4434,6 @@ msgid "Rtc Session"
 msgstr "Sessão RTC"
 
 #. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_res_config_settings__search_on_complete_name
-msgid "Search On Complete Name."
-msgstr "Pesquisar pelo nome completo."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__service_location_id
-#: model:ir.model.fields,help:fieldservice.field_fsm_person__service_location_id
-msgid "Service Location Id. Linked record reference."
-msgstr "ID do local de serviço. Referência ao registro vinculado."
-
-#. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__should_be_geolocalized
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_person__should_be_geolocalized
 msgid "Should Be Geolocalized"
@@ -4523,13 +4445,6 @@ msgid "Skill categories the order touches. Drives worker-matching."
 msgstr ""
 "Categorias de habilidades envolvidas na ordem. Definem a correspondência de "
 "profissionais."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_equipment__stage_id
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__stage_id
-#: model:ir.model.fields,help:fieldservice.field_fsm_person__stage_id
-msgid "Stage Id. Linked record reference."
-msgstr "ID do estágio. Referência ao registro vinculado."
 
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_location__application_statistics
@@ -4604,12 +4519,6 @@ msgid ""
 msgstr ""
 "Local atual rastreado (pode diferir de location_id se o equipamento foi "
 "movido)."
-
-#. module: fieldservice
-#: model:ir.model.fields,help:fieldservice.field_fsm_location__type
-#: model:ir.model.fields,help:fieldservice.field_fsm_person__type
-msgid "Type."
-msgstr "Tipo."
 
 #. module: fieldservice
 #: model:ir.model.fields,help:fieldservice.field_fsm_order__scheduled_date_start

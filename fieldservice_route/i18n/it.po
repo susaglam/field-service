@@ -432,6 +432,7 @@ msgstr "Il percorso %(route_name)s non passa per %(name)s!"
 
 #. module: fieldservice_route
 #: model:ir.model.fields,help:fieldservice_route.field_fsm_location__fsm_route_id
+#: model:ir.model.fields,help:fieldservice_route.field_fsm_order__fsm_route_id
 msgid ""
 "The route that serves this location, e.g. route Utrecht-Noord. Orders here "
 "take this route and its worker, can be added to the route's day routes, and "
@@ -641,11 +642,6 @@ msgid ""
 "This module is part of the `OCA/field-service <https://github.com/OCA/field-service/tree/saas-19.4/fieldservice_route>`_ project on GitHub.\n"
 "\n"
 "You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.\n"
-msgstr ""
-
-#. module: fieldservice_route
-#: model:ir.model.fields,help:fieldservice_route.field_fsm_order__fsm_route_id
-msgid "Fsm Route Id. Linked record reference."
 msgstr ""
 
 #. module: fieldservice_route

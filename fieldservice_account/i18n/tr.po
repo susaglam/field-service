@@ -17,6 +17,9 @@ msgstr ""
 "X-Generator: Weblate 5.10.4\n"
 
 #. module: fieldservice_account
+#: model:ir.model.fields,field_description:fieldservice_account.field_account_bank_statement_line__fsm_order_count
+#: model:ir.model.fields,field_description:fieldservice_account.field_account_move__fsm_order_count
+#: model:ir.model.fields,field_description:fieldservice_account.field_account_move_line__fsm_order_ids
 #: model_terms:ir.ui.view,arch_db:fieldservice_account.account_invoice_form
 #: model_terms:ir.ui.view,arch_db:fieldservice_account.invoice_search_view_fso
 msgid "FSM Orders"
@@ -55,14 +58,28 @@ msgstr "Yevmiye Öğesi"
 #. module: fieldservice_account
 #: model:ir.model.fields,field_description:fieldservice_account.field_account_move__display_name
 #: model:ir.model.fields,field_description:fieldservice_account.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:fieldservice_account.field_fsm_order__display_name
+#: model:ir.model.fields,field_description:fieldservice_account.field_fsm_stage__display_name
 msgid "Display Name"
 msgstr "Görünüm Adı"
 
 #. module: fieldservice_account
 #: model:ir.model.fields,field_description:fieldservice_account.field_account_move__id
 #: model:ir.model.fields,field_description:fieldservice_account.field_account_move_line__id
+#: model:ir.model.fields,field_description:fieldservice_account.field_fsm_order__id
+#: model:ir.model.fields,field_description:fieldservice_account.field_fsm_stage__id
 msgid "ID"
 msgstr "ID"
+
+#. module: fieldservice_account
+#: model:ir.module.module,shortdesc:base.module_fieldservice_account
+msgid "Field Service - Accounting"
+msgstr "Saha Servis - Muhasebe"
+
+#. module: fieldservice_account
+#: model:ir.module.module,summary:base.module_fieldservice_account
+msgid "Track invoices linked to Field Service orders"
+msgstr "Saha servis siparişlerine bağlı faturaları izleyin"
 
 #. module: fieldservice_account
 #: model:ir.module.module,description:base.module_fieldservice_account
@@ -90,13 +107,13 @@ msgid ""
 "    :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html\n"
 "    :alt: License: AGPL-3\n"
 ".. |badge3| image:: https://img.shields.io/badge/github-OCA%2Ffield--service-lightgray.png?logo=github\n"
-"    :target: https://github.com/OCA/field-service/tree/saas-19.4/fieldservice_account\n"
+"    :target: https://github.com/OCA/field-service/tree/20.0/fieldservice_account\n"
 "    :alt: OCA/field-service\n"
 ".. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png\n"
-"    :target: https://translation.odoo-community.org/projects/field-service-saas-19-4/field-service-saas-19-4-fieldservice_account\n"
+"    :target: https://translation.odoo-community.org/projects/field-service-20-0/field-service-20-0-fieldservice_account\n"
 "    :alt: Translate me on Weblate\n"
 ".. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png\n"
-"    :target: https://runboat.odoo-community.org/builds?repo=OCA/field-service&target_branch=saas-19.4\n"
+"    :target: https://runboat.odoo-community.org/builds?repo=OCA/field-service&target_branch=20.0\n"
 "    :alt: Try me on Runboat\n"
 "\n"
 "|badge1| |badge2| |badge3| |badge4| |badge5|\n"
@@ -129,7 +146,7 @@ msgid ""
 "Bugs are tracked on `GitHub Issues <https://github.com/OCA/field-service/issues>`_.\n"
 "In case of trouble, please check there if your issue has already been reported.\n"
 "If you spotted it first, help us to smash it by providing a detailed and welcomed\n"
-"`feedback <https://github.com/OCA/field-service/issues/new?body=module:%20fieldservice_account%0Aversion:%20saas-19.4%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.\n"
+"`feedback <https://github.com/OCA/field-service/issues/new?body=module:%20fieldservice_account%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.\n"
 "\n"
 "Do not contact contributors directly about support or help with technical issues.\n"
 "\n"
@@ -183,17 +200,70 @@ msgid ""
 "\n"
 "|maintainer-osimallen| |maintainer-brian10048| |maintainer-bodedra| \n"
 "\n"
-"This module is part of the `OCA/field-service <https://github.com/OCA/field-service/tree/saas-19.4/fieldservice_account>`_ project on GitHub.\n"
+"This module is part of the `OCA/field-service <https://github.com/OCA/field-service/tree/20.0/fieldservice_account>`_ project on GitHub.\n"
 "\n"
 "You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.\n"
 msgstr ""
 
 #. module: fieldservice_account
-#: model:ir.module.module,shortdesc:base.module_fieldservice_account
-msgid "Field Service - Accounting"
-msgstr "Saha Servis - Muhasebe"
+#: model:ir.model.fields,field_description:fieldservice_account.field_account_bank_statement_line__fsm_order_ids
+#: model:ir.model.fields,field_description:fieldservice_account.field_account_move__fsm_order_ids
+msgid "Field Service orders associated to this invoice"
+msgstr "Bu faturaya bağlı saha servis siparişleri"
 
 #. module: fieldservice_account
-#: model:ir.module.module,summary:base.module_fieldservice_account
-msgid "Track invoices linked to Field Service orders"
-msgstr "Saha servis siparişlerine bağlı faturaları izleyin"
+#: model:ir.model.fields,help:fieldservice_account.field_account_move_line__fsm_order_ids
+msgid ""
+"Field service orders billed by this invoice line. Filled automatically when "
+"a sales order line that created a field service order is invoiced: its "
+"orders that are not invoiced yet and sit in an invoiceable stage are linked."
+" The invoice's FSM Orders button lists them."
+msgstr ""
+"Bu fatura satırıyla faturalanan saha servis siparişleri. Saha servis "
+"siparişi oluşturmuş bir satış sipariş satırı faturalandığında otomatik "
+"doldurulur: henüz faturalanmamış ve faturalanabilir bir aşamadaki siparişler"
+" bağlanır. Faturadaki FSM Siparişleri düğmesi bunları listeler."
+
+#. module: fieldservice_account
+#: model:ir.model.fields,field_description:fieldservice_account.field_fsm_order__invoice_count
+msgid "Invoice Count"
+msgstr "Fatura Sayısı"
+
+#. module: fieldservice_account
+#: model:ir.model.fields,field_description:fieldservice_account.field_fsm_order__invoice_lines
+msgid "Invoice Lines"
+msgstr "Fatura Satırları"
+
+#. module: fieldservice_account
+#: model:ir.model.fields,field_description:fieldservice_account.field_fsm_order__invoice_ids
+msgid "Invoices"
+msgstr "Faturalar"
+
+#. module: fieldservice_account
+#: model:ir.model.fields,field_description:fieldservice_account.field_fsm_stage__is_invoiceable
+msgid "Is Invoiceable"
+msgstr "Faturalanabilir"
+
+#. module: fieldservice_account
+#: model:ir.model.fields,help:fieldservice_account.field_fsm_order__invoice_lines
+msgid ""
+"Technical: the invoice lines that bill this order, filled when the sale that"
+" created it is invoiced; feeds the Invoices/Bills button and keeps the order"
+" from being linked to a second invoice."
+msgstr ""
+"Teknik: bu siparişi faturalayan fatura satırları; siparişi oluşturan satış "
+"faturalandığında doldurulur, Faturalar düğmesini besler ve siparişin ikinci "
+"bir faturaya bağlanmasını önler."
+
+#. module: fieldservice_account
+#: model:ir.model.fields,help:fieldservice_account.field_fsm_stage__is_invoiceable
+msgid ""
+"Tick this on each stage in which an order is ready to invoice, e.g. "
+"Completed. When a sale that created field service orders is invoiced, only "
+"its orders in a ticked stage are linked to the invoice lines. If no stage is"
+" ticked, orders in any stage are linked."
+msgstr ""
+"Siparişin faturalanmaya hazır olduğu her aşamada bunu işaretleyin, örneğin "
+"Tamamlandı. Saha servis siparişi oluşturmuş bir satış faturalandığında "
+"yalnızca işaretli aşamadaki siparişler fatura satırlarına bağlanır. Hiçbir "
+"aşama işaretli değilse her aşamadaki siparişler bağlanır."
