@@ -307,3 +307,38 @@ class FSMRecurringCase(TransactionCase):
         fsm_order = self.env["fsm.order"].create(order_vals)
         self.env["fsm.order"].create(order_vals2)
         fsm_order.action_view_fsm_recurring()
+
+    def test_generated_order_keeps_the_recurring_values(self):
+        """An order generated from a recurring order keeps the recurring
+        order's duration and team; the template fills only what the recurring
+        order leaves empty. The template onchange run after create() replaced
+        them with the template's."""
+        order_type = self.env["fsm.order.type"].create({"name": "Maintenance visit"})
+        order_template = self.env["fsm.template"].create(
+            {
+                "name": "Order Template",
+                "instructions": "Instructions for the order template",
+                "duration": 1.5,
+                "team_id": self.env["fsm.team"].create({"name": "Template team"}).id,
+                "type_id": order_type.id,
+            }
+        )
+        recurring = self.Recurring.create(
+            {
+                "fsm_frequency_set_id": self.fr_set.id,
+                "location_id": self.test_location.id,
+                "start_date": fields.Datetime.now().replace(hour=12),
+                "fsm_order_template_id": order_template.id,
+                "scheduled_duration": 2.0,
+                "team_id": self.env["fsm.team"].create({"name": "Recurring team"}).id,
+            }
+        )
+        recurring.action_start()
+        order = recurring.fsm_order_ids[:1]
+        self.assertTrue(order)
+        self.assertEqual(order.todo, order_template.instructions)
+        self.assertEqual(order.scheduled_duration, 2.0)
+        self.assertEqual(order.team_id, recurring.team_id)
+        # what the template gave and the recurring order has no field for
+        self.assertEqual(order.type, order_type)
+        self.assertEqual(order.category_ids, order_template.category_ids)

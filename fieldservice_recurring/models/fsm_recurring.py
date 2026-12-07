@@ -235,7 +235,7 @@ class FSMRecurringOrder(models.Model):
         scheduled_duration = (
             self.scheduled_duration or self.fsm_order_template_id.duration
         )
-        return {
+        vals = {
             "fsm_recurring_id": self.id,
             "location_id": self.location_id.id,
             "team_id": self.team_id.id,
@@ -249,13 +249,20 @@ class FSMRecurringOrder(models.Model):
             "person_id": self.person_id.id,
             "equipment_ids": [(6, 0, self.equipment_ids.ids)],
         }
+        # The template's type, as its onchange gave it; a template without one
+        # leaves the order's default type.
+        if self.fsm_order_template_id.type_id:
+            vals["type"] = self.fsm_order_template_id.type_id.id
+        return vals
 
     def _create_order(self, date):
+        # No template onchange after create(): it replaced the duration and the
+        # team of the recurring order by the template's. The values above take
+        # the duration from the template only when the recurring order has none
+        # (its team is required), the instructions come from the template.
         self.ensure_one()
         vals = self._prepare_order_values(date)
-        order = self.env["fsm.order"].create(vals)
-        order._onchange_template_id()
-        return order
+        return self.env["fsm.order"].create(vals)
 
     def _generate_orders(self):
         """

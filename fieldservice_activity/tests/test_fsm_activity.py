@@ -141,3 +141,27 @@ class TestFSMActivity(TransactionCase):
         self.assertNotEqual(
             self.fso.order_activity_ids.ids, self.fso.template_id.temp_activity_ids.ids
         )
+
+    def test_create_order_keeps_values(self):
+        """An order created with a template gets the template's activities and
+        keeps the values given at creation. create() ran the template onchange
+        on every new order, which overwrote the duration, team, type and
+        categories given by the caller (a recurring order, a sale)."""
+        template = self.template_obj.create(
+            {
+                "name": "Template with duration",
+                "duration": 1.5,
+                "temp_activity_ids": [
+                    (0, 0, {"name": "Activity new", "ref": "Ref new", "state": "todo"})
+                ],
+            }
+        )
+        order = self.Order.create(
+            {
+                "location_id": self.test_location.id,
+                "template_id": template.id,
+                "scheduled_duration": 2.0,
+            }
+        )
+        self.assertEqual(order.order_activity_ids.mapped("name"), ["Activity new"])
+        self.assertEqual(order.scheduled_duration, 2.0)
