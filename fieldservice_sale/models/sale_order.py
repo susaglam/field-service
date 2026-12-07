@@ -1,6 +1,8 @@
 # Copyright (C) 2019 Brian McMaster
 # Copyright (C) 2019 Open Source Integrators
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -201,20 +203,24 @@ class SaleOrder(models.Model):
         Post messages to the Sale Order and the newly created FSM Orders
         """
         self.ensure_one()
-        msg_fsm_links = ""
+        # message_post_with_source logs a note in the order's chatter.
+        # message_mail_with_source (used before) is Odoo's mass-mail helper: it
+        # queued an e-mail without recipients per order, which failed in the
+        # outgoing queue, instead of a note.
         for fsm_order in fsm_orders:
-            fsm_order.message_mail_with_source(
+            fsm_order.message_post_with_source(
                 "mail.message_origin_link",
                 render_values={"self": fsm_order, "origin": self},
-                subtype_id=self.env.ref("mail.mt_note").id,
-                author_id=self.env.user.partner_id.id,
+                subtype_xmlid="mail.mt_note",
             )
-            msg_fsm_links += (
-                f" <a href=# data-oe-model=fsm.order data-oe-id={fsm_order.id}>"
-                f"{fsm_order.name}</a>,"
-            )
-        so_msg_body = self.env._("Field Service Order(s) Created: %s", msg_fsm_links)
-        self.message_post(body=so_msg_body[:-1])
+        # Markup links: a plain string body is escaped, so the sale order's
+        # chatter showed the <a> tags as text instead of links to the orders.
+        fsm_links = Markup("<br/>").join(
+            fsm_order._get_html_link(title=fsm_order.name) for fsm_order in fsm_orders
+        )
+        self.message_post(
+            body=self.env._("Field Service Order(s) Created: %s", fsm_links)
+        )
 
     def _action_confirm(self):
         """On SO confirmation, some lines generate field service orders."""

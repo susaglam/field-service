@@ -951,3 +951,45 @@ class TestFSMSaleOrder(TestFSMSale):
             self.assertEqual(order.action_view_sales()["res_id"], sale.id)
         nothing = {"sale_id": False, "sale_line_id": False}
         self.assertTrue(safe_eval(condition, nothing), "an order without a sale")
+
+    def test_confirmation_links_the_orders_in_the_sale_chatter(self):
+        """Confirming the sale posts one message on it with a real link to each
+        field service order, and a note on each order. The links used to show
+        as escaped HTML, and each order queued an e-mail without recipients
+        instead of the note."""
+        # sudo: the queue of outgoing mail is hidden from a sales user
+        mails_before = self.env["mail.mail"].sudo().search([])
+        self.sale_order_3.action_confirm()
+        fsm_orders = self.sale_order_3.fsm_order_ids
+        self.assertEqual(len(fsm_orders), 2)
+        message = self.sale_order_3.message_ids.filtered(
+            lambda m: "Field Service Order(s) Created" in str(m.body)
+        )
+        self.assertEqual(len(message), 1)
+        body = str(message.body)
+        self.assertNotIn("&lt;a", body)
+        for fsm_order in fsm_orders:
+            self.assertIn(f'data-oe-id="{fsm_order.id}"', body)
+            note = fsm_order.message_ids.filtered(
+                lambda m: self.sale_order_3.name in str(m.body)
+            )
+            self.assertEqual(len(note), 1)
+            self.assertEqual(note.subtype_id, self.env.ref("mail.mt_note"))
+            self.assertEqual(note.message_type, "notification")
+        self.assertFalse(
+            self.env["mail.mail"]
+            .sudo()
+            .search([("id", "not in", mails_before.ids), ("model", "=", "fsm.order")])
+        )
+
+    def test_copied_order_is_not_linked_to_the_sale(self):
+        """A duplicated order is new work: it must not carry the sale order or
+        the sale line of the order it was copied from."""
+        self.sale_order_3.action_confirm()
+        fsm_order = self.sale_order_3.fsm_order_ids[:1]
+        self.assertTrue(fsm_order.sale_id)
+        self.assertTrue(fsm_order.sale_line_id)
+        duplicate = fsm_order.copy()
+        self.assertFalse(duplicate.sale_id)
+        self.assertFalse(duplicate.sale_line_id)
+        self.assertNotIn(duplicate, self.sale_order_3.fsm_order_ids)
