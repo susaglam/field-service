@@ -10,5 +10,7 @@ class FSMStage(models.Model):
     portal_visible = fields.Boolean(
         string="Visible in Portal",
         default=True,
-        help="Enable to display field service orders based on it's stage in the portal",
+        help="Show the orders in this stage to the customer on the portal. Turn it "
+        "off for internal stages, for example a draft or planning stage, so the "
+        "customer only sees the orders that concern them.",
     )

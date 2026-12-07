@@ -1,6 +1,6 @@
 {
     "name": "Field Service - Portal",
-    "version": "20.0.1.0.9",
+    "version": "20.0.1.0.10",
     "summary": """
     Bridge module between fieldservice and portal.
     """,

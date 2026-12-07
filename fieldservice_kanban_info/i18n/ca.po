@@ -35,6 +35,7 @@ msgid "Field Service Order"
 msgstr "Ordre de servei de camp"
 
 #. module: fieldservice_kanban_info
+#: model:ir.model.fields,field_description:fieldservice_kanban_info.field_res_config_settings__schedule_time_range_format
 #: model_terms:ir.ui.view,arch_db:fieldservice_kanban_info.res_config_settings_view_form
 msgid "Schedule Time Range Format"
 msgstr "Format de rang d'horari"
@@ -43,6 +44,45 @@ msgstr "Format de rang d'horari"
 #: model:ir.model.fields.selection,name:fieldservice_kanban_info.selection__res_config_settings__schedule_time_range_format__time_only
 msgid "Time Range Only (e.g., 15:30 - 17:00)"
 msgstr "Només rang d'horari (p. ex., 15:30 - 17:00)"
+
+#. module: fieldservice_kanban_info
+#: model_terms:ir.ui.view,arch_db:fieldservice_kanban_info.inherit_fsm_order_kanban_view
+msgid "<i class=\"oi text-danger me-2\" data-icon=\"location_on\" title=\"Address\"/>"
+msgstr "<i class=\"oi text-danger me-2\" data-icon=\"location_on\" title=\"Adreça\"/>"
+
+#. module: fieldservice_kanban_info
+#: model_terms:ir.ui.view,arch_db:fieldservice_kanban_info.inherit_fsm_order_kanban_view
+msgid "<i class=\"oi text-dark me-1\" data-icon=\"schedule\" title=\"Scheduled time\"/>"
+msgstr "<i class=\"oi text-dark me-1\" data-icon=\"schedule\" title=\"Hora programada\"/>"
+
+#. module: fieldservice_kanban_info
+#: model_terms:ir.ui.view,arch_db:fieldservice_kanban_info.inherit_fsm_order_kanban_view
+msgid "<i class=\"oi text-info me-1\" data-icon=\"phone\" title=\"Phone\"/>"
+msgstr "<i class=\"oi text-info me-1\" data-icon=\"phone\" title=\"Telèfon\"/>"
+
+#. module: fieldservice_kanban_info
+#: model:ir.model.fields,field_description:fieldservice_kanban_info.field_fsm_order__display_name
+#: model:ir.model.fields,field_description:fieldservice_kanban_info.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nom mostrat"
+
+#. module: fieldservice_kanban_info
+#: model:ir.module.module,summary:base.module_fieldservice_kanban_info
+msgid "Display key service information on Field Service Kanban cards."
+msgstr ""
+"Mostra la informació clau del servei a les targetes kanban del Servei de "
+"camp."
+
+#. module: fieldservice_kanban_info
+#: model:ir.module.module,shortdesc:base.module_fieldservice_kanban_info
+msgid "Field Service - Kanban Info"
+msgstr "Servei de camp - Informació kanban"
+
+#. module: fieldservice_kanban_info
+#: model:ir.model.fields,field_description:fieldservice_kanban_info.field_fsm_order__id
+#: model:ir.model.fields,field_description:fieldservice_kanban_info.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
 
 #. module: fieldservice_kanban_info
 #: model:ir.module.module,description:base.module_fieldservice_kanban_info
@@ -70,13 +110,13 @@ msgid ""
 "    :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html\n"
 "    :alt: License: AGPL-3\n"
 ".. |badge3| image:: https://img.shields.io/badge/github-OCA%2Ffield--service-lightgray.png?logo=github\n"
-"    :target: https://github.com/OCA/field-service/tree/saas-19.4/fieldservice_kanban_info\n"
+"    :target: https://github.com/OCA/field-service/tree/20.0/fieldservice_kanban_info\n"
 "    :alt: OCA/field-service\n"
 ".. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png\n"
-"    :target: https://translation.odoo-community.org/projects/field-service-saas-19-4/field-service-saas-19-4-fieldservice_kanban_info\n"
+"    :target: https://translation.odoo-community.org/projects/field-service-20-0/field-service-20-0-fieldservice_kanban_info\n"
 "    :alt: Translate me on Weblate\n"
 ".. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png\n"
-"    :target: https://runboat.odoo-community.org/builds?repo=OCA/field-service&target_branch=saas-19.4\n"
+"    :target: https://runboat.odoo-community.org/builds?repo=OCA/field-service&target_branch=20.0\n"
 "    :alt: Try me on Runboat\n"
 "\n"
 "|badge1| |badge2| |badge3| |badge4| |badge5|\n"
@@ -143,7 +183,7 @@ msgid ""
 "Bugs are tracked on `GitHub Issues <https://github.com/OCA/field-service/issues>`_.\n"
 "In case of trouble, please check there if your issue has already been reported.\n"
 "If you spotted it first, help us to smash it by providing a detailed and welcomed\n"
-"`feedback <https://github.com/OCA/field-service/issues/new?body=module:%20fieldservice_kanban_info%0Aversion:%20saas-19.4%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.\n"
+"`feedback <https://github.com/OCA/field-service/issues/new?body=module:%20fieldservice_kanban_info%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.\n"
 "\n"
 "Do not contact contributors directly about support or help with technical issues.\n"
 "\n"
@@ -188,44 +228,17 @@ msgid ""
 "\n"
 "|maintainer-ppyczko| \n"
 "\n"
-"This module is part of the `OCA/field-service <https://github.com/OCA/field-service/tree/saas-19.4/fieldservice_kanban_info>`_ project on GitHub.\n"
+"This module is part of the `OCA/field-service <https://github.com/OCA/field-service/tree/20.0/fieldservice_kanban_info>`_ project on GitHub.\n"
 "\n"
 "You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.\n"
 msgstr ""
 
 #. module: fieldservice_kanban_info
-#: model_terms:ir.ui.view,arch_db:fieldservice_kanban_info.inherit_fsm_order_kanban_view
-msgid "<i class=\"oi text-danger me-2\" data-icon=\"location_on\" title=\"Address\"/>"
-msgstr "<i class=\"oi text-danger me-2\" data-icon=\"location_on\" title=\"Adreça\"/>"
-
-#. module: fieldservice_kanban_info
-#: model_terms:ir.ui.view,arch_db:fieldservice_kanban_info.inherit_fsm_order_kanban_view
-msgid "<i class=\"oi text-dark me-1\" data-icon=\"schedule\" title=\"Scheduled time\"/>"
-msgstr "<i class=\"oi text-dark me-1\" data-icon=\"schedule\" title=\"Hora programada\"/>"
-
-#. module: fieldservice_kanban_info
-#: model_terms:ir.ui.view,arch_db:fieldservice_kanban_info.inherit_fsm_order_kanban_view
-msgid "<i class=\"oi text-info me-1\" data-icon=\"phone\" title=\"Phone\"/>"
-msgstr "<i class=\"oi text-info me-1\" data-icon=\"phone\" title=\"Telèfon\"/>"
-
-#. module: fieldservice_kanban_info
-#: model:ir.model.fields,field_description:fieldservice_kanban_info.field_res_config_settings__display_name
-msgid "Display Name"
-msgstr "Nom mostrat"
-
-#. module: fieldservice_kanban_info
-#: model:ir.module.module,summary:base.module_fieldservice_kanban_info
-msgid "Display key service information on Field Service Kanban cards."
+#: model:ir.model.fields.selection,name:fieldservice_kanban_info.selection__res_config_settings__schedule_time_range_format__date_and_time
+msgid "Date and Time Range (e.g., 19/02/2025 15:30 - 17:00)"
 msgstr ""
-"Mostra la informació clau del servei a les targetes kanban del Servei de "
-"camp."
 
 #. module: fieldservice_kanban_info
-#: model:ir.module.module,shortdesc:base.module_fieldservice_kanban_info
-msgid "Field Service - Kanban Info"
-msgstr "Servei de camp - Informació kanban"
-
-#. module: fieldservice_kanban_info
-#: model:ir.model.fields,field_description:fieldservice_kanban_info.field_res_config_settings__id
-msgid "ID"
-msgstr "ID"
+#: model:ir.model.fields,field_description:fieldservice_kanban_info.field_fsm_order__schedule_time_range
+msgid "Schedule Time Range"
+msgstr ""
