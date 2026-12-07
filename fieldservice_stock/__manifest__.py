@@ -4,7 +4,7 @@
 {
     "name": "Field Service - Stock",
     "summary": "Integrate the logistics operations with Field Service",
-    "version": "20.0.2.1.5",
+    "version": "20.0.2.1.6",
     "category": "Field Service",
     "author": "Open Source Integrators, "
     "Brian McMaster, "
@@ -12,7 +12,6 @@
     "website": "https://github.com/OCA/field-service",
     "depends": ["fieldservice", "stock"],
     "data": [
-        "security/ir.access.csv",
         "data/fsm_stock_data.xml",
         "views/res_territory.xml",
         "views/fsm_location.xml",

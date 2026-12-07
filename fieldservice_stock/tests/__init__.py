@@ -4,3 +4,4 @@
 from . import test_fsm_stock
 from . import test_fsm_wizard
 from . import test_fsm_order_complete_stock
+from . import test_portal_access
