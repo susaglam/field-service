@@ -1,1 +1,6 @@
+# Every text file is LF in the repo and in the working tree, also on Windows: the
+# OCA hooks (oca-gen-addon-readme, oca-update-pre-commit-excluded-addons) write
+# CRLF there, and without this line every pre-commit run reported 68 changed
+# README files that differed only in line endings.
+* text=auto eol=lf
 test-requirements.txt merge=union
