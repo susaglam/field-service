@@ -410,3 +410,42 @@ class TestFSMOrder(TransactionCase):
             # Check that the signature has been updated
             self.assertEqual(order.signed_by, "Test Customer")
             self.assertEqual(order.signed_on, fields.Datetime.now())
+
+    def test_write_schedule_on_several_orders(self):
+        """A schedule written on several orders at once (a list's mass edit) is
+        worked out per order, from each order's own duration. It raised
+        "Expected singleton" before."""
+        orders = self.Order.create(
+            [
+                {"location_id": self.test_location.id, "scheduled_duration": 2.0},
+                {"location_id": self.location_1.id, "scheduled_duration": 3.0},
+            ]
+        )
+        start = fields.Datetime.to_datetime("2030-03-04 08:00:00")
+        orders.write({"scheduled_date_start": start})
+        self.assertEqual(
+            orders.mapped("scheduled_date_end"),
+            [start + timedelta(hours=2), start + timedelta(hours=3)],
+        )
+        end = fields.Datetime.to_datetime("2030-03-05 17:00:00")
+        orders.write({"scheduled_date_end": end})
+        self.assertEqual(
+            orders.mapped("scheduled_date_start"),
+            [end - timedelta(hours=2), end - timedelta(hours=3)],
+        )
+        orders.write({"scheduled_duration": 1.0})
+        self.assertEqual(
+            orders.mapped("scheduled_date_end"),
+            [end - timedelta(hours=1), end - timedelta(hours=2)],
+        )
+
+    def test_write_start_keeps_the_duration(self):
+        """A start written alone ends the order its duration later; the end
+        used to be set to the start itself."""
+        order = self.Order.create(
+            {"location_id": self.test_location.id, "scheduled_duration": 2.5}
+        )
+        start = fields.Datetime.to_datetime("2030-03-04 08:00:00")
+        order.write({"scheduled_date_start": start})
+        self.assertEqual(order.scheduled_date_end, start + timedelta(hours=2.5))
+        self.assertEqual(order.scheduled_duration, 2.5)

@@ -102,7 +102,9 @@ class FSMPerson(models.Model):
                                 "WHERE location_id in %s",
                                 [tuple(location_ids)],
                             )
-                    workers_ids = self.env.cr.fetchall()
+                    # fetchall() gives one tuple per row: browse the ids, not
+                    # the tuples (browse([(7,)]) is a record that never exists)
+                    workers_ids = [row[0] for row in self.env.cr.fetchall()]
                     return self.browse(workers_ids)._as_query()
         return res
 

@@ -21,6 +21,10 @@ from . import fsm_stage
 # HTTP request (tests, crons, the shell) may still pass the historical True.
 _COMPLETING = object()
 
+# The three values of an order's schedule; _calc_scheduled_dates() completes
+# the one a write leaves out from the order's other two.
+SCHEDULE_FIELDS = ("scheduled_date_start", "scheduled_duration", "scheduled_date_end")
+
 
 class FSMOrder(models.Model):
     _name = "fsm.order"
@@ -438,6 +442,16 @@ class FSMOrder(models.Model):
             and not self._may_complete_by_write()
         ):
             raise UserError(self.env._("Cannot move to completed from Kanban"))
+        if len(self) > 1 and any(key in vals for key in SCHEDULE_FIELDS):
+            # The part of the schedule that is not written (end, start or
+            # duration) comes from each order's own values, so a schedule
+            # written on several orders at once (a list's mass edit) is worked
+            # out and written order by order.
+            for order in self:
+                order_vals = dict(vals)
+                order._calc_scheduled_dates(order_vals)
+                super(FSMOrder, order).write(order_vals)
+            return True
         self._calc_scheduled_dates(vals)
         res = super().write(vals)
         return res
@@ -492,7 +506,9 @@ class FSMOrder(models.Model):
                     self.scheduled_date_start != vals.get("scheduled_date_start", False)
                 )
             ):
-                hours = vals.get("scheduled_duration", False)
+                # a start written without a duration keeps the order's own
+                # duration: the end used to land on the start itself
+                hours = vals.get("scheduled_duration", self.scheduled_duration) or 0
                 start_date_val = vals.get(
                     "scheduled_date_start", self.scheduled_date_start
                 )

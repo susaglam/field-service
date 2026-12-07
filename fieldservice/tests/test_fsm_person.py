@@ -60,11 +60,15 @@ class FSMPerson(TransactionCase):
         # Test search using a location ID
         search_domain = [("location_ids", "=", location_2.id)]
         workers = self.Worker.search(search_domain)
-        self.assertEqual(workers.id[0], person_2.id)
+        # real records: the search used to return records whose id was a
+        # (person_id,) tuple, which raised MissingError as soon as one was read
+        self.assertEqual(workers, person_2)
+        self.assertEqual(workers.name, person_2.name)
         # Test search using a location name
         search_domain = [("location_ids", "=", "Location")]
         workers = self.Worker.search(search_domain)
         self.assertEqual(len(workers), 3, "Incorrect search number result")
+        self.assertEqual(set(workers.ids), {person_1.id, person_2.id, person_3.id})
 
     def test_create_fsm_worker_from_form(self):
         """A worker can be saved from the Field Service form, in debug mode
