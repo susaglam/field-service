@@ -21,12 +21,13 @@ updated: 2026-12-08 · branch: 20.0 · written: by hand
 fieldservice_route_account change in the main checkout (fixes the 3 TestDayrouteAccount
 tests: payment counted when the wizard reconciles).
 
-**Next single step:** owner decision on the next erp deploy (below).
+**Next single step:** none pending in this lane; second erp deploy done 2026-12-08 13:00
+(base_territory 1.0.1, fieldservice 5.7.6, \_project 1.0.7, \_recurring 1.2.6, \_sale
+1.3.3, \_skill 1.0.5, \_stock 2.1.7; rehearsed on a copy, 0 ERROR, 0 5xx). erp now runs
+b0ca7edcc for every installed fork module.
 
 **Open owner decisions:**
 
-- Deploy the live modules changed since 10:25 (fieldservice, \_stock, \_project, \_sale,
-  \_recurring, base_territory) in one batch, same recipe (rehearse on a copy first).
 - Decided 2026-12-08 (owner, relayed by session cs-odoo-modules-13; cs-odoo-modules plan
   T2.9.6(b)): install fieldservice_purchase + fieldservice_substatus on erp when the
   first real fitter starts working there, not now (0 workers, 0 orders).
