@@ -27,8 +27,9 @@ tests: payment counted when the wizard reconciles).
 
 - Deploy the live modules changed since 10:25 (fieldservice, \_stock, \_project, \_sale,
   \_recurring, base_territory) in one batch, same recipe (rehearse on a copy first).
-- Install fieldservice_purchase + fieldservice_substatus on erp (were installed on
-  19.4).
+- Decided 2026-12-08 (owner, relayed by session cs-odoo-modules-13; cs-odoo-modules plan
+  T2.9.6(b)): install fieldservice_purchase + fieldservice_substatus on erp when the
+  first real fitter starts working there, not now (0 workers, 0 orders).
 - Port fieldservice_timeline (needs OCA web_timeline 20.0 in the addons bundle).
 - OCA features: appointment confirmation link (vs cs_appointment_fieldservice),
   equipment and signature on the order report, setting to skip the holiday check, cancel
@@ -40,8 +41,8 @@ transaction without worker (722aba124 sets it at create). polib writes CRLF on W
 run pre-commit on a copy and take its output. A full .pot export carries terms of
 optional modules: add only the changed msgids.
 
-**Don't touch:** the uncommitted fieldservice_route_account change in the main checkout,
-found.json, geospatial/, rma/.
+**Don't touch:** the uncommitted fieldservice_route_account change in the main checkout
+(session field-service-52), geospatial/, rma/.
 
 **Where things are:** memory notes oca-upstream-selective-port.md,
 deploy-field-service-fork.md (deploy recipe); host tools /root/odoo20/ (=
