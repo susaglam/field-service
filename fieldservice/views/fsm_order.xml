@@ -169,7 +169,6 @@
                                     name="location_directions"
                                     nolabel="1"
                                     colspan="2"
-                                    widget="html"
                                 />
                             </group>
                         </page>

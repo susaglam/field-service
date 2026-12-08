@@ -56,7 +56,7 @@
                             default_order='date, picking_id, sequence'
                         >
                             <field name="reference" />
-                            <field name="date" widget="date" />
+                            <field name="date" options="{'show_time': false}" />
                             <field name="picking_id" string="Reference" invisible="1" />
                             <field name="sequence" invisible="1" />
                             <field name="origin" />

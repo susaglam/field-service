@@ -8,7 +8,7 @@
     "website": "https://github.com/OCA/field-service",
     "category": "Field Service",
     "license": "AGPL-3",
-    "version": "20.0.1.0.3",
+    "version": "20.0.1.0.4",
     "depends": [
         "fieldservice",
         "purchase",

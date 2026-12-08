@@ -17,9 +17,12 @@ class FSMPerson(models.Model):
     # because the count below is computed for the smart button on that form.
     def _compute_pricelist_count(self):
         for worker in self:
-            worker.pricelist_count = self.env["product.supplierinfo"].search_count(
-                [("partner_id", "=", worker.partner_id.id)]
-            )
+            # _origin: a new worker's contact (a form being filled in) has a NewId,
+            # which a domain cannot use (20.0 logs a warning); it has none yet
+            partner_id = worker.partner_id._origin.id
+            worker.pricelist_count = partner_id and self.env[
+                "product.supplierinfo"
+            ].search_count([("partner_id", "=", partner_id)])
 
     def action_view_pricelists(self):
         for worker in self:

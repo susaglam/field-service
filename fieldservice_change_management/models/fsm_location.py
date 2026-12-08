@@ -21,10 +21,12 @@ class FSMLocation(models.Model):
 
     def _compute_change_log_count(self):
         for location in self:
-            res = self.env["change.log"].search_count(
-                [("location_id", "=", location.id)]
-            )
-            location.change_log_count = res or 0
+            # _origin: an unsaved record (a form being filled in) has a NewId,
+            # which a domain cannot use (20.0 logs a warning); it has none yet
+            location_id = location._origin.id
+            location.change_log_count = location_id and self.env[
+                "change.log"
+            ].search_count([("location_id", "=", location_id)])
 
     def action_open_change_logs(self):
         for location in self:

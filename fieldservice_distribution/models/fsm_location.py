@@ -30,10 +30,15 @@ class FSMLocation(models.Model):
 
     def _compute_distrib_sublocation_ids(self):
         for location in self:
-            location.distrib_count = self.env["fsm.location"].search_count(
+            # _origin: an unsaved record (a form being filled in) has a NewId,
+            # which a domain cannot use (20.0 logs a warning); it has none yet
+            location_id = location._origin.id
+            location.distrib_count = location_id and self.env[
+                "fsm.location"
+            ].search_count(
                 [
-                    ("dist_parent_id", "=", location.id),
-                    ("id", "!=", location.id),
+                    ("dist_parent_id", "=", location_id),
+                    ("id", "!=", location_id),
                     ("is_a_distribution", "=", True),
                 ]
             )

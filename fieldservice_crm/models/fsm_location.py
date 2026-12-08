@@ -13,6 +13,9 @@ class FSMLocation(models.Model):
 
     def _compute_opportunity_count(self):
         for fsm_location in self:
-            fsm_location.opportunity_count = self.env["crm.lead"].search_count(
-                [("fsm_location_id", "=", fsm_location.id)]
-            )
+            # _origin: an unsaved record (a form being filled in) has a NewId,
+            # which a domain cannot use (20.0 logs a warning); it has none yet
+            location_id = fsm_location._origin.id
+            fsm_location.opportunity_count = location_id and self.env[
+                "crm.lead"
+            ].search_count([("fsm_location_id", "=", location_id)])

@@ -13,9 +13,12 @@ class FSMLocation(models.Model):
 
     def _compute_project_count(self):
         for location in self:
-            location.project_count = self.env["project.project"].search_count(
-                [("fsm_location_id", "=", location.id)]
-            )
+            # _origin: an unsaved record (a form being filled in) has a NewId,
+            # which a domain cannot use (20.0 logs a warning); it has none yet
+            location_id = location._origin.id
+            location.project_count = location_id and self.env[
+                "project.project"
+            ].search_count([("fsm_location_id", "=", location_id)])
 
     def action_view_project(self):
         for location in self:
