@@ -1,11 +1,44 @@
 [project]
 name = "odoo-addons-oca-field-service"
-version = "19.0.20260205.0"
+version = "20.0.20261208.0"
 dependencies = [
-    "odoo-addon-base_territory==19.0.*",
+    "odoo-addon-base_territory==20.0.*",
+    "odoo-addon-fieldservice==20.0.*",
+    "odoo-addon-fieldservice_account==20.0.*",
+    "odoo-addon-fieldservice_account_payment==20.0.*",
+    "odoo-addon-fieldservice_activity==20.0.*",
+    "odoo-addon-fieldservice_availability==20.0.*",
+    "odoo-addon-fieldservice_calendar==20.0.*",
+    "odoo-addon-fieldservice_change_management==20.0.*",
+    "odoo-addon-fieldservice_crm==20.0.*",
+    "odoo-addon-fieldservice_distribution==20.0.*",
+    "odoo-addon-fieldservice_equipment_stock==20.0.*",
+    "odoo-addon-fieldservice_fleet==20.0.*",
+    "odoo-addon-fieldservice_kanban_info==20.0.*",
+    "odoo-addon-fieldservice_location_builder==20.0.*",
+    "odoo-addon-fieldservice_maintenance==20.0.*",
+    "odoo-addon-fieldservice_portal==20.0.*",
+    "odoo-addon-fieldservice_project==20.0.*",
+    "odoo-addon-fieldservice_purchase==20.0.*",
+    "odoo-addon-fieldservice_recurring==20.0.*",
+    "odoo-addon-fieldservice_repair==20.0.*",
+    "odoo-addon-fieldservice_route==20.0.*",
+    "odoo-addon-fieldservice_route_account==20.0.*",
+    "odoo-addon-fieldservice_route_availability==20.0.*",
+    "odoo-addon-fieldservice_route_stock==20.0.*",
+    "odoo-addon-fieldservice_sale==20.0.*",
+    "odoo-addon-fieldservice_sale_recurring==20.0.*",
+    "odoo-addon-fieldservice_sale_stock==20.0.*",
+    "odoo-addon-fieldservice_size==20.0.*",
+    "odoo-addon-fieldservice_skill==20.0.*",
+    "odoo-addon-fieldservice_stage_server_action==20.0.*",
+    "odoo-addon-fieldservice_stock==20.0.*",
+    "odoo-addon-fieldservice_substatus==20.0.*",
+    "odoo-addon-fieldservice_timesheet==20.0.*",
+    "odoo-addon-fieldservice_vehicle==20.0.*",
 ]
 classifiers=[
     "Programming Language :: Python",
     "Framework :: Odoo",
-    "Framework :: Odoo :: 19.0",
+    "Framework :: Odoo :: 20.0",
 ]
