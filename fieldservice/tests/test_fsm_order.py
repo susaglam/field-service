@@ -10,6 +10,8 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tests import Form
 from odoo.tests.common import TransactionCase
 
+from odoo.addons.fieldservice.models.fsm_order import FSMOrder
+
 TEST_IMAGE_BASE64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACklEQVR4nGP4DwABAQEAGN2N9wAAAABJRU5ErkJggg=="  # noqa: E501
 
 
@@ -410,6 +412,88 @@ class TestFSMOrder(TransactionCase):
             # Check that the signature has been updated
             self.assertEqual(order.signed_by, "Test Customer")
             self.assertEqual(order.signed_on, fields.Datetime.now())
+        # The printed order shows the signature, the signer and the equipment
+        # (OCA 7d3b0fece, 2b994987d)
+        order.equipment_ids = self.env["fsm.equipment"].create(
+            {
+                "name": "Test Boiler",
+                "current_location_id": self.test_location.id,
+                "location_id": self.test_location.id,
+            }
+        )
+        html = self.env["ir.actions.report"]._render_qweb_html(
+            "fieldservice.report_fsm_order", order.ids
+        )[0]
+        self.assertIn(b"Test Customer", html)
+        self.assertIn(b'id="signature"', html)
+        self.assertIn(b"data:image/png;base64,", html)
+        self.assertIn(b"Test Boiler", html)
+
+    def test_report_without_signature_or_equipment(self):
+        """An unsigned order without equipment prints neither section."""
+        html = self.env["ir.actions.report"]._render_qweb_html(
+            "fieldservice.report_fsm_order", self.order.ids
+        )[0]
+        self.assertNotIn(b'id="signature"', html)
+        self.assertNotIn(b'id="equipment"', html)
+
+    def test_holiday_allowed_by_company_setting(self):
+        """Orders on Holidays (OCA 96be09158): off, an order whose dates contain
+        a holiday is refused; on, it is saved. Turning it off again refuses the
+        next move of such an order, not the orders already saved."""
+        # Pin this module's rule: a module installed alongside may replace it.
+        self.patch(
+            type(self.Order),
+            "_check_day_refuses_holiday",
+            FSMOrder._check_day_refuses_holiday,
+        )
+        company = self.env.company
+        vals = {
+            "location_id": self.test_location.id,
+            "scheduled_date_start": self.p_leave.date_from - timedelta(minutes=1),
+            "scheduled_date_end": self.p_leave.date_to + timedelta(minutes=1),
+        }
+        company.fsm_order_allow_schedule_on_leave = False
+        with self.assertRaisesRegex(ValidationError, "is a holiday"):
+            self.Order.create(vals)
+        company.fsm_order_allow_schedule_on_leave = True
+        order = self.Order.create(vals)
+        self.assertEqual(order.scheduled_date_start, vals["scheduled_date_start"])
+        company.fsm_order_allow_schedule_on_leave = False
+        with self.assertRaisesRegex(ValidationError, "is a holiday"):
+            order.write(
+                {
+                    "scheduled_date_start": vals["scheduled_date_start"]
+                    - timedelta(minutes=1),
+                    "scheduled_date_end": vals["scheduled_date_end"]
+                    + timedelta(minutes=1),
+                }
+            )
+
+    def test_schedule_from_a_datetime_with_microseconds(self):
+        """A start given by code as a Python datetime (with microseconds, as
+        datetime.now() returns it) gets its end and start worked out. The
+        computed date was passed back as str(), which kept the microseconds,
+        and saving raised "unconverted data remains"."""
+        start = fields.Datetime.now().replace(microsecond=0) + timedelta(
+            days=2, microseconds=321508
+        )
+        order = self.Order.create(
+            {
+                "location_id": self.test_location.id,
+                "scheduled_date_start": start,
+                "scheduled_duration": 2.0,
+            }
+        )
+        self.assertEqual(
+            order.scheduled_date_end,
+            start.replace(microsecond=0) + timedelta(hours=2),
+        )
+        end = start + timedelta(hours=5)
+        order.write({"scheduled_date_end": end, "scheduled_duration": 1.0})
+        self.assertEqual(
+            order.scheduled_date_start, end.replace(microsecond=0) - timedelta(hours=1)
+        )
 
     def test_write_schedule_on_several_orders(self):
         """A schedule written on several orders at once (a list's mass edit) is

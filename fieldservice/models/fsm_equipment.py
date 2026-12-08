@@ -87,6 +87,12 @@ class FSMEquipment(models.Model):
         help="Sub-components of this equipment.",
     )
     color = fields.Integer("Color Index")
+    order_count = fields.Integer(
+        compute="_compute_order_count",
+        string="Orders",
+        help="Number of service orders that list this equipment, open and closed. "
+        "The Orders button on the form opens them.",
+    )
     company_id = fields.Many2one(
         "res.company",
         string="Company",
@@ -120,3 +126,25 @@ class FSMEquipment(models.Model):
     def _compute_region_id(self):
         for rec in self:
             rec.region_id = rec.district_id.region_id
+
+    def _compute_order_count(self):
+        # self.ids holds no NewId: an equipment being created counts 0.
+        groups = self.env["fsm.order"]._read_group(
+            [("equipment_ids", "in", self.ids)], ["equipment_ids"], ["__count"]
+        )
+        counts = {equipment.id: count for equipment, count in groups}
+        for equipment in self:
+            equipment.order_count = counts.get(equipment.id, 0)
+
+    def action_view_orders(self):
+        """The service orders of this equipment; a new one starts with it."""
+        self.ensure_one()
+        action = self.env["ir.actions.act_window"]._for_xml_id(
+            "fieldservice.action_fsm_operation_order"
+        )
+        action["domain"] = [("equipment_ids", "in", self.ids)]
+        action["context"] = {
+            "default_equipment_ids": self.ids,
+            "default_location_id": self.current_location_id.id,
+        }
+        return action

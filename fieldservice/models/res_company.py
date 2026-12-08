@@ -50,3 +50,10 @@ class ResCompany(models.Model):
         "Date when a new order with priority Urgent (3 stars) is created without one. "
         "Default 8: a request made Monday 09:00 is due by Monday 17:00.",
     )
+    fsm_order_allow_schedule_on_leave = fields.Boolean(
+        string="Allow FSM Orders to be scheduled during holidays",
+        help="Off (default): an order whose planned dates contain a holiday of the "
+        "working-hours calendar, for example Christmas Day, cannot be saved. On: "
+        "such an order is saved, for example an emergency repair agreed for that "
+        "day.",
+    )

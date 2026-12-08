@@ -90,3 +90,13 @@ Order templates allow you to create standard templates for your orders.
 2.  Create or select a template
 3.  Set the name
 4.  Set the standard order instructions
+
+### Schedule Orders during holidays
+
+By default an order whose planned dates contain a holiday of the
+working-hours calendar (for example Christmas Day) cannot be saved.
+
+1.  Go to *Field Service \> Configuration \> Settings*, section *Service
+    Orders*
+2.  Tick *Orders on Holidays* to let such orders be saved, for example
+    emergency repairs agreed for that day

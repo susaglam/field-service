@@ -144,6 +144,17 @@ Order templates allow you to create standard templates for your orders.
 3. Set the name
 4. Set the standard order instructions
 
+Schedule Orders during holidays
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+By default an order whose planned dates contain a holiday of the
+working-hours calendar (for example Christmas Day) cannot be saved.
+
+1. Go to *Field Service > Configuration > Settings*, section *Service
+   Orders*
+2. Tick *Orders on Holidays* to let such orders be saved, for example
+   emergency repairs agreed for that day
+
 Usage
 =====
 
@@ -178,6 +189,22 @@ service orders.
 3. Enter relevant details for the order
 4. Process order through each stage as defined by your business
    requirements
+
+Customer signature and the printed order
+----------------------------------------
+
+When the order's stage requires a signature, the *Sign* button opens a
+dialog where the customer types their name and draws, or picks the
+*Auto* signature made from that name. The printed service order shows
+the equipment of the order, the signature, the signer and the signing
+date.
+
+Orders of an equipment
+----------------------
+
+The *Orders* button on an equipment counts its service orders and opens
+them; a new order created from there starts with that equipment and its
+current location.
 
 Known issues / Roadmap
 ======================

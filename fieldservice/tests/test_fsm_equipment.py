@@ -80,3 +80,34 @@ class FSMEquipment(TransactionCase):
             )
         )
         self.assertTrue(data, "It should be able to read group")
+
+    def test_order_smart_button(self):
+        """The Orders button counts and opens the equipment's orders, and a new
+        order from there starts with the equipment (OCA 7f8334ee6)."""
+        equipment = self.Equipment.create(
+            {
+                "name": "Equipment with orders",
+                "current_location_id": self.current_location.id,
+            }
+        )
+        other = self.Equipment.create({"name": "Equipment without orders"})
+        orders = self.env["fsm.order"].create(
+            [
+                {
+                    "location_id": self.test_location.id,
+                    "equipment_ids": [(4, equipment.id)],
+                }
+                for _i in range(2)
+            ]
+        )
+        # An order with both counts once for each.
+        orders[0].equipment_ids |= other
+        self.assertEqual(equipment.order_count, 2)
+        self.assertEqual(other.order_count, 1)
+        self.assertEqual(self.Equipment.new({"name": "Unsaved"}).order_count, 0)
+        action = equipment.action_view_orders()
+        self.assertEqual(self.env["fsm.order"].search(action["domain"]), orders)
+        self.assertEqual(action["context"]["default_equipment_ids"], equipment.ids)
+        self.assertEqual(
+            action["context"]["default_location_id"], self.current_location.id
+        )

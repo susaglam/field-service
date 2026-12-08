@@ -522,7 +522,9 @@ class FSMOrder(models.Model):
                 date_to_with_delta = fields.Datetime.from_string(
                     vals.get("scheduled_date_end", False)
                 ) - timedelta(hours=hrs)
-                vals["scheduled_date_start"] = str(date_to_with_delta)
+                vals["scheduled_date_start"] = fields.Datetime.to_string(
+                    date_to_with_delta
+                )
 
             elif (
                 vals.get("scheduled_duration", False) is not None
@@ -539,7 +541,9 @@ class FSMOrder(models.Model):
                 )
                 start_date = fields.Datetime.from_string(start_date_val)
                 date_to_with_delta = start_date + timedelta(hours=hours)
-                vals["scheduled_date_end"] = str(date_to_with_delta)
+                vals["scheduled_date_end"] = fields.Datetime.to_string(
+                    date_to_with_delta
+                )
         elif vals.get("scheduled_date_start") is not None:
             vals["scheduled_date_end"] = False
 
@@ -561,7 +565,7 @@ class FSMOrder(models.Model):
             date_to_with_delta = fields.Datetime.from_string(
                 self.scheduled_date_end
             ) - timedelta(hours=self.scheduled_duration)
-            self.date_start = str(date_to_with_delta)
+            self.date_start = fields.Datetime.to_string(date_to_with_delta)
 
     @api.onchange("scheduled_date_start", "scheduled_duration")
     def onchange_scheduled_duration(self):
@@ -569,7 +573,7 @@ class FSMOrder(models.Model):
             date_to_with_delta = fields.Datetime.from_string(
                 self.scheduled_date_start
             ) + timedelta(hours=self.scheduled_duration)
-            self.scheduled_date_end = str(date_to_with_delta)
+            self.scheduled_date_end = fields.Datetime.to_string(date_to_with_delta)
         else:
             self.scheduled_date_end = self.scheduled_date_start
 
@@ -597,15 +601,17 @@ class FSMOrder(models.Model):
         """Whether check_day refuses this order when a holiday lies within its
         scheduled dates.
 
-        True here: such an order cannot be saved. A module that lets orders be
-        planned across a holiday on purpose (and warns instead) returns False
-        rather than replacing check_day, so the constraint stays declared and
-        the change of rule is made in one visible place.
+        True unless the order's company allows orders on holidays (Field
+        Service settings, OCA 96be09158): such an order cannot be saved. A
+        module that lets orders be planned across a holiday on purpose (and
+        warns instead) returns False rather than replacing check_day, so the
+        constraint stays declared and the change of rule is made in one
+        visible place.
         """
         self.ensure_one()
-        return True
+        return not self.company_id.fsm_order_allow_schedule_on_leave
 
-    @api.constrains("scheduled_date_start")
+    @api.constrains("scheduled_date_start", "company_id")
     def check_day(self):
         for rec in self:
             if not rec.scheduled_date_start or not rec._check_day_refuses_holiday():

@@ -1074,6 +1074,7 @@ msgstr "Voer de oplossing voor de order in..."
 #: model:ir.model.fields.selection,name:fieldservice.selection__fsm_stage__stage_type__equipment
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_equipment_form_view
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_location_form_view
+#: model_terms:ir.ui.view,arch_db:fieldservice.report_fsm_order_document
 msgid "Equipment"
 msgstr "Apparatuur"
 
@@ -2507,6 +2508,8 @@ msgstr ""
 #: model:ir.ui.menu,name:fieldservice.menu_fsm_report_order
 #: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_search_view
 #: model_terms:ir.ui.view,arch_db:fieldservice.view_team_kanban
+#: model:ir.model.fields,field_description:fieldservice.field_fsm_equipment__order_count
+#: model_terms:ir.ui.view,arch_db:fieldservice.fsm_equipment_form_view
 msgid "Orders"
 msgstr "Orders"
 
@@ -3101,6 +3104,7 @@ msgstr "Ondertekenen"
 #. module: fieldservice
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_order__signature
 #: model:ir.model.fields,field_description:fieldservice.field_fsm_order_sign_wizard__signature
+#: model_terms:ir.ui.view,arch_db:fieldservice.report_fsm_order_document
 msgid "Signature"
 msgstr "Handtekening"
 
@@ -4974,3 +4978,52 @@ msgid ""
 msgstr ""
 "Dit bedrijf heeft nog geen buitendienstteam, en elke order heeft er een "
 "nodig. Maak een team aan onder Buitendienst > Configuratie > Teams."
+
+#. module: fieldservice
+#: model_terms:ir.ui.view,arch_db:fieldservice.report_fsm_order_document
+msgid "<strong>Signature</strong>"
+msgstr "<strong>Handtekening</strong>"
+
+#. module: fieldservice
+#: model:ir.model.fields,field_description:fieldservice.field_res_company__fsm_order_allow_schedule_on_leave
+#: model:ir.model.fields,field_description:fieldservice.field_res_config_settings__fsm_order_allow_schedule_on_leave
+msgid "Allow FSM Orders to be scheduled during holidays"
+msgstr "Orders op feestdagen toestaan"
+
+#. module: fieldservice
+#: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
+msgid ""
+"Let an order be planned on a holiday of the working-hours calendar, for "
+"example an emergency repair on Christmas Day. Off: such an order cannot be "
+"saved."
+msgstr ""
+"Een order mag op een feestdag van de werktijdenkalender gepland worden, "
+"bijvoorbeeld een spoedreparatie op eerste kerstdag. Uit: zo'n order kan niet"
+" worden opgeslagen."
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_fsm_equipment__order_count
+msgid ""
+"Number of service orders that list this equipment, open and closed. The "
+"Orders button on the form opens them."
+msgstr ""
+"Aantal werkbonnen waarop deze apparatuur staat, open en afgesloten. De knop "
+"Orders op het formulier opent ze."
+
+#. module: fieldservice
+#: model:ir.model.fields,help:fieldservice.field_res_company__fsm_order_allow_schedule_on_leave
+#: model:ir.model.fields,help:fieldservice.field_res_config_settings__fsm_order_allow_schedule_on_leave
+msgid ""
+"Off (default): an order whose planned dates contain a holiday of the "
+"working-hours calendar, for example Christmas Day, cannot be saved. On: such"
+" an order is saved, for example an emergency repair agreed for that day."
+msgstr ""
+"Uit (standaard): een order waarvan de geplande data een feestdag van de "
+"werktijdenkalender bevatten, bijvoorbeeld eerste kerstdag, kan niet worden "
+"opgeslagen. Aan: zo'n order wordt opgeslagen, bijvoorbeeld een "
+"spoedreparatie die voor die dag is afgesproken."
+
+#. module: fieldservice
+#: model_terms:ir.ui.view,arch_db:fieldservice.res_config_settings_view_form
+msgid "Orders on Holidays"
+msgstr "Orders op feestdagen"

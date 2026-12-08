@@ -156,6 +156,12 @@
                             </div>
                         </setting>
                         <setting
+                            string="Orders on Holidays"
+                            help="Let an order be planned on a holiday of the working-hours calendar, for example an emergency repair on Christmas Day. Off: such an order cannot be saved."
+                        >
+                            <field name="fsm_order_allow_schedule_on_leave" />
+                        </setting>
+                        <setting
                             string="Manage Tags"
                             help="Manage tags on service orders"
                         >
