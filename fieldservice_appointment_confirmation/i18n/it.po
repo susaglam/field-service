@@ -1,0 +1,1339 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fieldservice_appointment_confirmation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-11-25 10:47+0000\n"
+"Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
+"Language-Team: none\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+msgid "<span class=\"text-muted\">days</span>"
+msgstr "<span class=\"text-muted\">giorni</span>"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+msgid "<span class=\"text-muted\">hours</span>"
+msgstr "<span class=\"text-muted\">ore</span>"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__access_warning
+msgid "Access warning"
+msgstr "Avviso di accesso"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirmed
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_rescheduled
+msgid "Add to my calendar (.ics)"
+msgstr "Aggiungi al mio calendario (.ics)"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_stage__allow_confirmation_request
+msgid "Allow Appointment Confirmation Request"
+msgstr "Consenti la richiesta di conferma dell’appuntamento"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+msgid "Appointment Confirmation"
+msgstr "Conferma appuntamento"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__appointment_confirmed_by
+msgid "Appointment Confirmed By"
+msgstr "Appuntamento confermato da"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__appointment_confirmed_date
+msgid "Appointment Confirmed On"
+msgstr "Appuntamento confermato il"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__appointment_state
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_form
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_list_view
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_search_view
+msgid "Appointment Status"
+msgstr "Stato appuntamento"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__appointment_state_label
+msgid "Appointment Status Label"
+msgstr "Etichetta dello stato dell’appuntamento"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirmed
+msgid "Appointment confirmed"
+msgstr "Appuntamento confermato"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_rescheduled
+msgid "Appointment rescheduled &amp; confirmed"
+msgstr "Appuntamento riprogrammato e confermato"
+
+#. module: fieldservice_appointment_confirmation
+#: model:mail.template,subject:fieldservice_appointment_confirmation.mail_template_appointment_confirmed
+msgid "Appointment {{ object.name }} confirmed"
+msgstr "Appuntamento {{ object.name }} confermato"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+msgid "Assigned worker"
+msgstr "Operatore assegnato"
+
+#. module: fieldservice_appointment_confirmation
+#. odoo-python
+#: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+msgid "Assigned worker: %s"
+msgstr "Operatore assegnato: %s"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__appointment_calendar_label
+msgid "Calendar Label"
+msgstr "Etichetta calendario"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__can_request_confirmation
+msgid "Can Request Confirmation"
+msgstr "Può richiedere la conferma"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model,name:fieldservice_appointment_confirmation.model_res_config_settings
+msgid "Config Settings"
+msgstr "Impostazioni configurazione"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+msgid "Confirm Appointment"
+msgstr "Conferma appuntamento"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_reschedule_page
+msgid "Confirm new date"
+msgstr "Conferma la nuova data"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+msgid "Confirm your appointment"
+msgstr "Conferma il tuo appuntamento"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields.selection,name:fieldservice_appointment_confirmation.selection__fsm_order__appointment_state__confirmed
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_form
+msgid "Confirmed"
+msgstr "Confermato"
+
+#. module: fieldservice_appointment_confirmation
+#. odoo-python
+#: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+msgid "Confirmed (rescheduled)"
+msgstr "Confermato (riprogrammato)"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_search_view
+msgid "Confirmed Appointments"
+msgstr "Appuntamenti confermati"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_order__access_url
+msgid "Customer Portal URL"
+msgstr "URL del portale cliente"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+msgid "Date &amp; time"
+msgstr "Data e ora"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__display_name
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_stage__display_name
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_mail_compose_message__display_name
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nome visualizzato"
+
+#. module: fieldservice_appointment_confirmation
+#: model:mail.template,name:fieldservice_appointment_confirmation.mail_template_appointment_request
+msgid "FSM Appointment: Confirmation Request"
+msgstr "FSM Appuntamento: richiesta di conferma"
+
+#. module: fieldservice_appointment_confirmation
+#: model:mail.template,name:fieldservice_appointment_confirmation.mail_template_appointment_confirmed
+msgid "FSM Appointment: Confirmed Notification"
+msgstr "FSM Appuntamento: notifica di conferma"
+
+#. module: fieldservice_appointment_confirmation
+#: model:mail.template,name:fieldservice_appointment_confirmation.mail_template_appointment_rescheduled
+msgid "FSM Appointment: Rescheduled (customer)"
+msgstr "FSM Appuntamento: riprogrammato (cliente)"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model,name:fieldservice_appointment_confirmation.model_fsm_order
+msgid "Field Service Order"
+msgstr "Ordine di assistenza sul campo"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model,name:fieldservice_appointment_confirmation.model_fsm_stage
+msgid "Field Service Stage"
+msgstr "Fase assistenza sul campo"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__id
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_stage__id
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_mail_compose_message__id
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_stage__allow_confirmation_request
+msgid ""
+"If enabled, field service orders in this stage display the button to request"
+" an appointment confirmation from the customer."
+msgstr ""
+"Se abilitata, gli ordini di assistenza sul campo in questa fase mostrano il "
+"pulsante per richiedere al cliente la conferma dell’appuntamento."
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+msgid "Order"
+msgstr "Ordine"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_order__appointment_calendar_label
+msgid ""
+"Order name shown in the calendar, prefixed with a mark when the appointment "
+"is confirmed."
+msgstr ""
+"Nome dell’ordine visualizzato nel calendario, preceduto da un simbolo quando"
+" l’appuntamento è confermato."
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields.selection,name:fieldservice_appointment_confirmation.selection__fsm_order__appointment_state__pending
+msgid "Pending"
+msgstr "In attesa"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_search_view
+msgid "Pending Confirmation"
+msgstr "In attesa di conferma"
+
+#. module: fieldservice_appointment_confirmation
+#: model:mail.template,subject:fieldservice_appointment_confirmation.mail_template_appointment_request
+msgid "Please confirm your appointment {{ object.name }}"
+msgstr "Conferma il tuo appuntamento {{ object.name }}"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_invalid
+msgid "Please contact us:"
+msgstr "Contattaci:"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+msgid "Please review the details and confirm."
+msgstr "Controlla i dettagli e conferma."
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__access_url
+msgid "Portal Access URL"
+msgstr "URL di accesso al portale"
+
+#. module: fieldservice_appointment_confirmation
+#. odoo-python
+#: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+msgid "Request Appointment Confirmation"
+msgstr "Richiedi conferma appuntamento"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_form
+msgid "Request Confirmation"
+msgstr "Richiedi conferma"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields.selection,name:fieldservice_appointment_confirmation.selection__fsm_order__appointment_state__requested
+msgid "Requested"
+msgstr "Richiesto"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+msgid "Reschedule"
+msgstr "Riprogramma"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__appointment_reschedule_count
+msgid "Reschedule Count"
+msgstr "Numero di riprogrammazioni"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+msgid "Reschedule Slot Duration"
+msgstr "Durata fascia di riprogrammazione"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_res_config_settings__fsm_appointment_slot_duration_hours
+msgid "Reschedule Slot Duration (hours)"
+msgstr "Durata fascia di riprogrammazione (ore)"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+msgid "Reschedule Window"
+msgstr "Intervallo di riprogrammazione"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_res_config_settings__fsm_appointment_reschedule_window_days
+msgid "Reschedule Window (days)"
+msgstr "Intervallo di riprogrammazione (giorni)"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_reschedule_page
+msgid "Reschedule your appointment"
+msgstr "Riprogramma il tuo appuntamento"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields.selection,name:fieldservice_appointment_confirmation.selection__fsm_order__appointment_state__rescheduled
+msgid "Rescheduled"
+msgstr "Riprogrammato"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.fsm_order_search_view
+msgid "Rescheduled Appointments"
+msgstr "Appuntamenti riprogrammati"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,field_description:fieldservice_appointment_confirmation.field_fsm_order__access_token
+msgid "Security Token"
+msgstr "Token di sicurezza"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirmed
+msgid "Thank you! Your appointment"
+msgstr "Grazie! Il tuo appuntamento"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_invalid
+msgid ""
+"The appointment link has expired or the order can no\n"
+"                            longer be modified online."
+msgstr ""
+"Il collegamento all’appuntamento è scaduto oppure \n"
+"                            l’ordine non può più essere modificato online."
+
+#. module: fieldservice_appointment_confirmation
+#. odoo-python
+#: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+msgid ""
+"The customer %(name)s confirmed the appointment scheduled for %(date)s."
+msgstr ""
+"Il cliente %(name)s ha confermato l’appuntamento programmato per il "
+"%(date)s."
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_reschedule_page
+msgid "The selected slot is no longer available. Please pick another one."
+msgstr ""
+"La fascia oraria selezionata non è più disponibile. Scegline un’altra."
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_reschedule_page
+msgid ""
+"There are no available slots at the moment. Please\n"
+"                                contact us to arrange a new date."
+msgstr ""
+"Al momento non ci sono fasce orarie disponibili. Contattaci\n"
+"                                per concordare una nuova data."
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_invalid
+msgid "This link is no longer available"
+msgstr "Questo collegamento non è più disponibile"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_rescheduled
+msgid "Your appointment"
+msgstr "Il tuo appuntamento"
+
+#. module: fieldservice_appointment_confirmation
+#: model:mail.template,subject:fieldservice_appointment_confirmation.mail_template_appointment_rescheduled
+msgid "Your appointment {{ object.name }} has been rescheduled and confirmed"
+msgstr ""
+"Il tuo appuntamento {{ object.name }} è stato riprogrammato e confermato"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirm_page
+msgid "Your name (optional)"
+msgstr "Il tuo nome (facoltativo)"
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_reschedule_page
+msgid ""
+"Your original appointment date has already passed.\n"
+"                                Please pick a new date and time below."
+msgstr ""
+"La data originale dell’appuntamento è già trascorsa.\n"
+"                                Seleziona una nuova data e un nuovo orario qui sotto."
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_rescheduled
+msgid "and confirmed."
+msgstr "ed è stato confermato."
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_confirmed
+msgid "has been confirmed."
+msgstr "è stato confermato."
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.appointment_rescheduled
+msgid "has been moved to"
+msgstr "è stato spostato al"
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.module.module,description:base.module_fieldservice_appointment_confirmation
+msgid ""
+".. image:: https://odoo-community.org/readme-banner-image\n"
+"   :target: https://odoo-community.org/get-involved?utm_source=readme\n"
+"   :alt: Odoo Community Association\n"
+"\n"
+"========================================\n"
+"Field Service - Appointment Confirmation\n"
+"========================================\n"
+"\n"
+".. \n"
+"   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
+"   !! This file is generated by oca-gen-addon-readme !!\n"
+"   !! changes will be overwritten.                   !!\n"
+"   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
+"   !! source digest: sha256:fbe44473db61ebdf2eb16c68ac07c0f64b29b7bbfe5ba077ab2c69d8eb7a0be9\n"
+"   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
+"\n"
+".. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png\n"
+"    :target: https://odoo-community.org/page/development-status\n"
+"    :alt: Beta\n"
+".. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png\n"
+"    :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html\n"
+"    :alt: License: AGPL-3\n"
+".. |badge3| image:: https://img.shields.io/badge/github-OCA%2Ffield--service-lightgray.png?logo=github\n"
+"    :target: https://github.com/OCA/field-service/tree/18.0/fieldservice_appointment_confirmation\n"
+"    :alt: OCA/field-service\n"
+".. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png\n"
+"    :target: https://translation.odoo-community.org/projects/field-service-18-0/field-service-18-0-fieldservice_appointment_confirmation\n"
+"    :alt: Translate me on Weblate\n"
+".. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png\n"
+"    :target: https://runboat.odoo-community.org/builds?repo=OCA/field-service&target_branch=18.0\n"
+"    :alt: Try me on Runboat\n"
+"\n"
+"|badge1| |badge2| |badge3| |badge4| |badge5|\n"
+"\n"
+"This module automates the confirmation of field service appointments\n"
+"with the final customer.\n"
+"\n"
+"From a field service order the coordinator can request a confirmation\n"
+"from the customer through a pre-filled, editable email (standard mail\n"
+"composer). The customer confirms or reschedules the visit from a secure\n"
+"tokenized link, without any login or portal user, and the order is\n"
+"updated accordingly:\n"
+"\n"
+"- the appointment status is tracked (Pending, Requested, Confirmed) with\n"
+"  a badge, a ribbon and calendar/list decorations; a confirmed\n"
+"  appointment that was rescheduled is shown as \"Confirmed\n"
+"  (rescheduled)\";\n"
+"- confirming and rescheduling are logged in the chatter and notify the\n"
+"  order followers and the assigned worker; the customer also receives a\n"
+"  confirmation email;\n"
+"- picking an available slot when rescheduling is treated as the\n"
+"  customer's acceptance, so the appointment is automatically confirmed\n"
+"  on the new date;\n"
+"- on confirmation (or reschedule) the customer can download an RFC 5545\n"
+"  ``.ics`` file to add the visit to Google Calendar, Outlook or Apple\n"
+"  Calendar;\n"
+"- rescheduling only offers slots where the assigned worker is actually\n"
+"  available, based on their working schedule and existing orders;\n"
+"- an appointment whose date has already passed can no longer be\n"
+"  confirmed online, only rescheduled to a future slot.\n"
+"\n"
+"The module is designed as a generic OCA contribution and only depends on\n"
+"``fieldservice``, ``mail``, ``resource`` and ``portal``.\n"
+"\n"
+"The appointment status is shown as a coloured badge in the list view and\n"
+"as a coloured event (prefixed with a check mark once confirmed) in the\n"
+"calendar:\n"
+"\n"
+"|Appointment status in the list view|\n"
+"\n"
+"|Confirmed appointments in the calendar|\n"
+"\n"
+".. |Appointment status in the list view| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/05_list_statuses.png\n"
+".. |Confirmed appointments in the calendar| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/07_calendar.png\n"
+"\n"
+"**Table of contents**\n"
+"\n"
+".. contents::\n"
+"   :local:\n"
+"\n"
+"Configuration\n"
+"=============\n"
+"\n"
+"To configure this module you need to:\n"
+"\n"
+"1. Go to *Field Service > Configuration > Stages* and tick **Allow\n"
+"   Appointment Confirmation Request** on the stages where the\n"
+"   confirmation button should be available.\n"
+"2. Optionally adjust, under *Settings > Field Service Appointments*:\n"
+"\n"
+"   - **Reschedule Window** – how many days ahead the customer is offered\n"
+"     available slots when rescheduling (default 14). A larger value lets\n"
+"     the customer book further into the future.\n"
+"   - **Reschedule Slot Duration** – the granularity, in hours, of the\n"
+"     slots offered to the customer; for example 1 hour produces 08:00,\n"
+"     09:00, 10:00… while 2 hours produces 08:00, 10:00, 12:00… (default\n"
+"     1).\n"
+"\n"
+"3. The request, confirmation and reschedule emails can be edited without\n"
+"   touching code in *Settings > Technical > Email Templates*\n"
+"   (``FSM Appointment: ...``).\n"
+"\n"
+"The customer email is taken from the partner linked to the order\n"
+"location, so make sure that partner has a valid email address.\n"
+"\n"
+"For rescheduling to offer time slots, the assigned worker must have a\n"
+"working schedule (*Working Hours* / ``resource.calendar``); the company\n"
+"working schedule is used as a fallback.\n"
+"\n"
+"|Enable \"Allow Appointment Confirmation Request\" on a stage|\n"
+"\n"
+"|Field Service Appointments settings|\n"
+"\n"
+".. |Enable \"Allow Appointment Confirmation Request\" on a stage| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/14_stage_allow_request.png\n"
+".. |Field Service Appointments settings| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/08_settings.png\n"
+"\n"
+"Usage\n"
+"=====\n"
+"\n"
+"The **Request Confirmation** button only appears on a field service\n"
+"order that has an assigned worker, a scheduled date, a customer email,\n"
+"and is in a stage where **Allow Appointment Confirmation Request** is\n"
+"ticked (see *Configuration*):\n"
+"\n"
+"1. Press **Request Confirmation**. A mail composer opens with the\n"
+"   pre-filled request template; edit it if needed and send it. The\n"
+"   appointment status becomes *Requested* and the customer receives the\n"
+"   email.\n"
+"\n"
+"   |Request Confirmation button on the order|\n"
+"\n"
+"   |Pre-filled mail composer|\n"
+"\n"
+"   |Confirmation request email|\n"
+"\n"
+"2. From the email (secure link, no login) the customer can:\n"
+"\n"
+"   - **Confirm Appointment**: the status becomes *Confirmed*, a note is\n"
+"     logged, the followers and the assigned worker are notified and the\n"
+"     customer is offered an ``.ics`` download.\n"
+"\n"
+"     |Customer confirmation page|\n"
+"\n"
+"     |Confirmation success with the .ics download|\n"
+"\n"
+"   - **Reschedule**: the customer picks an available slot of the\n"
+"     assigned worker; the order date is updated and the appointment is\n"
+"     **automatically confirmed** on the new date (shown as *Confirmed\n"
+"     (rescheduled)*). The customer receives a confirmation email and can\n"
+"     download the ``.ics``.\n"
+"\n"
+"     |Reschedule page with the worker available slots|\n"
+"\n"
+"     |Confirmed (rescheduled) badge on the order|\n"
+"\n"
+"3. If the appointment date has already passed, the confirmation link\n"
+"   redirects the customer to the reschedule page to pick a new future\n"
+"   slot. An invalid or expired token shows a friendly page instead:\n"
+"\n"
+"   |Invalid or expired link|\n"
+"\n"
+"Confirmed appointments are highlighted on the order form with a ribbon,\n"
+"and can be filtered or grouped by appointment status from the list view:\n"
+"\n"
+"|Confirmed ribbon on the order form|\n"
+"\n"
+"|Filters and group by appointment status|\n"
+"\n"
+".. |Request Confirmation button on the order| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/01_request_button.png\n"
+".. |Pre-filled mail composer| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/02_request_wizard.png\n"
+".. |Confirmation request email| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/13_email_request.png\n"
+".. |Customer confirmation page| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/09_portal_confirm.png\n"
+".. |Confirmation success with the .ics download| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/11_portal_confirmed.png\n"
+".. |Reschedule page with the worker available slots| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/10_portal_reschedule.png\n"
+".. |Confirmed (rescheduled) badge on the order| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/04_confirmed_rescheduled.png\n"
+".. |Invalid or expired link| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/12_portal_invalid.png\n"
+".. |Confirmed ribbon on the order form| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/03_confirmed_ribbon.png\n"
+".. |Filters and group by appointment status| image:: https://raw.githubusercontent.com/OCA/field-service/18.0/fieldservice_appointment_confirmation/static/img/readme/06_filters_groupby.png\n"
+"\n"
+"Known issues / Roadmap\n"
+"======================\n"
+"\n"
+"- Worker availability relies on the worker ``resource.calendar`` (with a\n"
+"  company fallback). Workers without any working schedule will not\n"
+"  expose slots.\n"
+"- Appointments are shown in the Field Service calendar only; they are\n"
+"  not pushed to the general Odoo calendar (``calendar.event`` /\n"
+"  Meetings).\n"
+"\n"
+"Bug Tracker\n"
+"===========\n"
+"\n"
+"Bugs are tracked on `GitHub Issues <https://github.com/OCA/field-service/issues>`_.\n"
+"In case of trouble, please check there if your issue has already been reported.\n"
+"If you spotted it first, help us to smash it by providing a detailed and welcomed\n"
+"`feedback <https://github.com/OCA/field-service/issues/new?body=module:%20fieldservice_appointment_confirmation%0Aversion:%2018.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.\n"
+"\n"
+"Do not contact contributors directly about support or help with technical issues.\n"
+"\n"
+"Credits\n"
+"=======\n"
+"\n"
+"Authors\n"
+"-------\n"
+"\n"
+"* Binhex\n"
+"\n"
+"Contributors\n"
+"------------\n"
+"\n"
+"- `Binhex <https://www.binhex.cloud>`__:\n"
+"\n"
+"  - Edilio Escalona Almira e.escalona@binhex.cloud\n"
+"\n"
+"Maintainers\n"
+"-----------\n"
+"\n"
+"This module is maintained by the OCA.\n"
+"\n"
+".. image:: https://odoo-community.org/logo.png\n"
+"   :alt: Odoo Community Association\n"
+"   :target: https://odoo-community.org\n"
+"\n"
+"OCA, or the Odoo Community Association, is a nonprofit organization whose\n"
+"mission is to support the collaborative development of Odoo features and\n"
+"promote its widespread use.\n"
+"\n"
+".. |maintainer-edescalona| image:: https://github.com/edescalona.png?size=40px\n"
+"    :target: https://github.com/edescalona\n"
+"    :alt: edescalona\n"
+"\n"
+"Current `maintainer <https://odoo-community.org/page/maintainer-role>`__:\n"
+"\n"
+"|maintainer-edescalona| \n"
+"\n"
+"This module is part of the `OCA/field-service <https://github.com/OCA/field-service/tree/18.0/fieldservice_appointment_confirmation>`_ project on GitHub.\n"
+"\n"
+"You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.\n"
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:mail.template,body_html:fieldservice_appointment_confirmation.mail_template_appointment_request
+msgid ""
+"<div style=\"margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#333;\">\n"
+"                <p>Dear <t t-out=\"object.location_id.partner_id.name or ''\"/>,</p>\n"
+"                <p>We would like to confirm the details of your upcoming\n"
+"                        service appointment. Please review the information below\n"
+"                        and let us know whether it works for you.</p>\n"
+"                <table style=\"border-collapse:collapse;margin:16px 0;width:100%;max-width:520px;\">\n"
+"                    <tr>\n"
+"                        <td style=\"padding:6px 12px;font-weight:bold;\">Order</td>\n"
+"                        <td style=\"padding:6px 12px;\">\n"
+"                            <t t-out=\"object.name or ''\"/>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td style=\"padding:6px 12px;font-weight:bold;\">Date &amp; time</td>\n"
+"                        <td style=\"padding:6px 12px;\">\n"
+"                            <t t-out=\"format_datetime(object.scheduled_date_start, tz=object.location_id.tz) or ''\"/>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td style=\"padding:6px 12px;font-weight:bold;\">Estimated duration</td>\n"
+"                        <td style=\"padding:6px 12px;\">\n"
+"                                <t t-out=\"object.scheduled_duration or 0\"/> h\n"
+"                            </td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td style=\"padding:6px 12px;font-weight:bold;\">Address</td>\n"
+"                        <td style=\"padding:6px 12px;\">\n"
+"                            <t t-out=\"object.street or ''\"/>\n"
+"                            <t t-out=\"object.city and (', ' + object.city) or ''\"/>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td style=\"padding:6px 12px;font-weight:bold;\">Assigned worker</td>\n"
+"                        <td style=\"padding:6px 12px;\">\n"
+"                            <t t-out=\"object.person_id.name or ''\"/>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"                <div style=\"margin:24px 0;\">\n"
+"                    <a t-att-href=\"object._get_appointment_url('confirm')\" style=\"background-color:#875A7B;color:#fff;text-decoration:none;padding:12px 22px;border-radius:4px;font-weight:bold;display:inline-block;margin-right:8px;\">Confirm Appointment</a>\n"
+"                    <a t-att-href=\"object._get_appointment_url('reschedule')\" style=\"background-color:#E7E9ED;color:#374151;text-decoration:none;padding:12px 22px;border-radius:4px;font-weight:bold;display:inline-block;\">Reschedule</a>\n"
+"                </div>\n"
+"                <p style=\"color:#888;font-size:12px;\">If the buttons do not work,\n"
+"                        please contact us and we will be happy to help.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:mail.template,body_html:fieldservice_appointment_confirmation.mail_template_appointment_rescheduled
+msgid ""
+"<div style=\"margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#333;\">\n"
+"                <p>Dear <t t-out=\"object.location_id.partner_id.name or ''\"/>,</p>\n"
+"                <p>Your service appointment has been <strong>rescheduled and\n"
+"                        confirmed</strong>. Here are the new details:</p>\n"
+"                <table style=\"border-collapse:collapse;margin:16px 0;width:100%;max-width:520px;\">\n"
+"                    <tr>\n"
+"                        <td style=\"padding:6px 12px;font-weight:bold;\">Order</td>\n"
+"                        <td style=\"padding:6px 12px;\">\n"
+"                            <t t-out=\"object.name or ''\"/>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td style=\"padding:6px 12px;font-weight:bold;\">New date &amp; time</td>\n"
+"                        <td style=\"padding:6px 12px;\">\n"
+"                            <t t-out=\"format_datetime(object.scheduled_date_start, tz=object.location_id.tz) or ''\"/>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                    <tr>\n"
+"                        <td style=\"padding:6px 12px;font-weight:bold;\">Assigned worker</td>\n"
+"                        <td style=\"padding:6px 12px;\">\n"
+"                            <t t-out=\"object.person_id.name or ''\"/>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"                <div style=\"margin:24px 0;\">\n"
+"                    <a t-att-href=\"object._get_appointment_url('reschedule')\" style=\"background-color:#E7E9ED;color:#374151;text-decoration:none;padding:12px 22px;border-radius:4px;font-weight:bold;display:inline-block;\">Change date again</a>\n"
+"                </div>\n"
+"                <p style=\"color:#888;font-size:12px;\">If you did not request this\n"
+"                        change, please contact us.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:mail.template,body_html:fieldservice_appointment_confirmation.mail_template_appointment_confirmed
+msgid ""
+"<div style=\"margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#333;\">\n"
+"                <p>The customer has <strong>confirmed</strong> the appointment.</p>\n"
+"                <ul>\n"
+"                    <li>Order: <t t-out=\"object.name or ''\"/></li>\n"
+"                    <li>Confirmed on:\n"
+"                            <t t-out=\"format_datetime(object.appointment_confirmed_date, tz=object.location_id.tz) or ''\"/>\n"
+"                        </li>\n"
+"                    <li>Scheduled for:\n"
+"                            <t t-out=\"format_datetime(object.scheduled_date_start, tz=object.location_id.tz) or ''\"/>\n"
+"                        </li>\n"
+"                    <li>Assigned worker: <t t-out=\"object.person_id.name or ''\"/></li>\n"
+"                </ul>\n"
+"            </div>\n"
+"        "
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_order__appointment_state_label
+msgid ""
+"Appointment Status as shown on the order, with 'Confirmed (rescheduled)' for"
+" a visit the customer moved and confirmed."
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#. odoo-python
+#: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+msgid "Contact: %s"
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+msgid "Days ahead the customer may move an appointment to."
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model,name:fieldservice_appointment_confirmation.model_mail_compose_message
+msgid "Email composition wizard"
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.module.module,shortdesc:base.module_fieldservice_appointment_confirmation
+msgid "Field Service - Appointment Confirmation"
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_res_config_settings__fsm_appointment_reschedule_window_days
+msgid ""
+"How many days ahead the customer may move an appointment to. Default 14: on "
+"1 March the customer can pick a slot up to 15 March."
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_order__appointment_reschedule_count
+msgid ""
+"How many times the customer moved the visit to another slot through the "
+"confirmation link."
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_order__appointment_confirmed_by
+msgid ""
+"Name the customer typed when confirming, for example the neighbour who will "
+"open the door; the location's contact when left empty."
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#. odoo-python
+#: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+msgid ""
+"Order %(name)s cannot ask for a confirmation yet. It needs a stage with "
+"Allow Appointment Confirmation Request ticked, an assigned worker, a "
+"scheduled date, and an e-mail address on the location's contact. Fill in "
+"what is missing and try again."
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#. odoo-python
+#: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+msgid ""
+"Order %(name)s has no assigned worker, so its appointment cannot be "
+"confirmed or rescheduled. Assign a worker to the order first."
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.module.module,summary:base.module_fieldservice_appointment_confirmation
+msgid ""
+"Request, confirm and reschedule field service appointments with the customer"
+" through a secure tokenized link."
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model_terms:ir.ui.view,arch_db:fieldservice_appointment_confirmation.res_config_settings_view_form
+msgid "Step between the start times offered when rescheduling."
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_res_config_settings__fsm_appointment_slot_duration_hours
+msgid ""
+"Step, in hours, between the start times offered to the customer when "
+"rescheduling. 1 offers 08:00, 09:00, 10:00...; 2 offers 08:00, 10:00, "
+"12:00..."
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#. odoo-python
+#: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+msgid ""
+"The customer rescheduled and confirmed the appointment.%(br)sOriginal date: "
+"%(old)s%(br)sNew date: %(new)s"
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#. odoo-python
+#: code:addons/fieldservice_appointment_confirmation/models/fsm_order.py:0
+msgid "The selected time slot is no longer available. Pick another slot."
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_order__appointment_confirmed_date
+msgid ""
+"When the customer confirmed the visit, or picked a new slot, through the "
+"link in the confirmation e-mail."
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_order__appointment_state
+msgid ""
+"Where the customer's confirmation of the visit stands. Pending: nothing "
+"asked yet. Requested: the confirmation e-mail was sent. Confirmed: the "
+"customer confirmed, or picked a new slot, through the link in that e-mail."
+msgstr ""
+
+#. module: fieldservice_appointment_confirmation
+#: model:ir.model.fields,help:fieldservice_appointment_confirmation.field_fsm_order__can_request_confirmation
+msgid ""
+"Whether Request Confirmation can be used: the stage allows it, a worker is "
+"assigned, the visit is scheduled, the location's contact has an e-mail "
+"address and the visit is not confirmed yet."
+msgstr ""
+
+#~ msgid ""
+#~ "<div style=\"margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#333;\">\n"
+#~ "                <p>Dear <t t-out=\"object.location_id.partner_id.name or ''\"/>,</p>\n"
+#~ "                <p>We would like to confirm the details of your upcoming\n"
+#~ "                        service appointment. Please review the information below\n"
+#~ "                        and let us know whether it works for you.</p>\n"
+#~ "                <table style=\"border-collapse:collapse;margin:16px 0;width:100%;max-width:520px;\">\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Order</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"object.name or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Date &amp; time</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"format_datetime(object.scheduled_date_start) or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Estimated duration</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                                <t t-out=\"object.scheduled_duration or 0\"/> h\n"
+#~ "                            </td>\n"
+#~ "                    </tr>\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Address</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"object.street or ''\"/>\n"
+#~ "                            <t t-out=\"object.city and (', ' + object.city) or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Assigned worker</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"object.person_id.name or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                </table>\n"
+#~ "                <div style=\"margin:24px 0;\">\n"
+#~ "                    <a t-att-href=\"object._get_appointment_url('confirm')\" style=\"background-color:#875A7B;color:#fff;text-decoration:none;padding:12px 22px;border-radius:4px;font-weight:bold;display:inline-block;margin-right:8px;\">Confirm Appointment</a>\n"
+#~ "                    <a t-att-href=\"object._get_appointment_url('reschedule')\" style=\"background-color:#E7E9ED;color:#374151;text-decoration:none;padding:12px 22px;border-radius:4px;font-weight:bold;display:inline-block;\">Reschedule</a>\n"
+#~ "                </div>\n"
+#~ "                <p style=\"color:#888;font-size:12px;\">If the buttons do not work,\n"
+#~ "                        please contact us and we will be happy to help.</p>\n"
+#~ "            </div>\n"
+#~ "        "
+#~ msgstr ""
+#~ "<div style=\"margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#333;\">\n"
+#~ "                <p>Gentile <t t-out=\"object.location_id.partner_id.name or ''\"/>,</p>\n"
+#~ "                <p>desideriamo confermare i dettagli del prossimo\n"
+#~ "                        intervento di assistenza. Controllare le informazioni riportate di seguito\n"
+#~ "                        e comunicateci se sono corrette.</p>\n"
+#~ "                <table style=\"border-collapse:collapse;margin:16px 0;width:100%;max-width:520px;\">\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Ordine</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"object.name or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Data e ora</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"format_datetime(object.scheduled_date_start) or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Durata prevista</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                                <t t-out=\"object.scheduled_duration or 0\"/> h\n"
+#~ "                            </td>\n"
+#~ "                    </tr>\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Indirizzo</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"object.street or ''\"/>\n"
+#~ "                            <t t-out=\"object.city and (', ' + object.city) or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Operatore assegnato</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"object.person_id.name or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                </table>\n"
+#~ "                <div style=\"margin:24px 0;\">\n"
+#~ "                    <a t-att-href=\"object._get_appointment_url('confirm')\" style=\"background-color:#875A7B;color:#fff;text-decoration:none;padding:12px 22px;border-radius:4px;font-weight:bold;display:inline-block;margin-right:8px;\">Conferma appuntamento</a>\n"
+#~ "                    <a t-att-href=\"object._get_appointment_url('reschedule')\" style=\"background-color:#E7E9ED;color:#374151;text-decoration:none;padding:12px 22px;border-radius:4px;font-weight:bold;display:inline-block;\">Riprogramma</a>\n"
+#~ "                </div>\n"
+#~ "                <p style=\"color:#888;font-size:12px;\">Se i pulsanti non funzionano,\n"
+#~ "                        contattateci: saremo lieti di aiutarvi.</p>\n"
+#~ "            </div>\n"
+#~ "        "
+
+#~ msgid ""
+#~ "<div style=\"margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#333;\">\n"
+#~ "                <p>Dear <t t-out=\"object.location_id.partner_id.name or ''\"/>,</p>\n"
+#~ "                <p>Your service appointment has been <strong>rescheduled and\n"
+#~ "                        confirmed</strong>. Here are the new details:</p>\n"
+#~ "                <table style=\"border-collapse:collapse;margin:16px 0;width:100%;max-width:520px;\">\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Order</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"object.name or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">New date &amp; time</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"format_datetime(object.scheduled_date_start) or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Assigned worker</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"object.person_id.name or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                </table>\n"
+#~ "                <div style=\"margin:24px 0;\">\n"
+#~ "                    <a t-att-href=\"object._get_appointment_url('reschedule')\" style=\"background-color:#E7E9ED;color:#374151;text-decoration:none;padding:12px 22px;border-radius:4px;font-weight:bold;display:inline-block;\">Change date again</a>\n"
+#~ "                </div>\n"
+#~ "                <p style=\"color:#888;font-size:12px;\">If you did not request this\n"
+#~ "                        change, please contact us.</p>\n"
+#~ "            </div>\n"
+#~ "        "
+#~ msgstr ""
+#~ "<div style=\"margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#333;\">\n"
+#~ "                <p>Gentile <t t-out=\"object.location_id.partner_id.name or ''\"/>,</p>\n"
+#~ "                <p>Il tuo intervento di assistenza è stato <strong>riprogrammato e\n"
+#~ "                        confermato</strong>. Ecco i nuovi dettagli:</p>\n"
+#~ "                <table style=\"border-collapse:collapse;margin:16px 0;width:100%;max-width:520px;\">\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Ordine</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"object.name or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Nuova data e ora</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"format_datetime(object.scheduled_date_start) or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                    <tr>\n"
+#~ "                        <td style=\"padding:6px 12px;font-weight:bold;\">Operatore assegnato</td>\n"
+#~ "                        <td style=\"padding:6px 12px;\">\n"
+#~ "                            <t t-out=\"object.person_id.name or ''\"/>\n"
+#~ "                        </td>\n"
+#~ "                    </tr>\n"
+#~ "                </table>\n"
+#~ "                <div style=\"margin:24px 0;\">\n"
+#~ "                    <a t-att-href=\"object._get_appointment_url('reschedule')\" style=\"background-color:#E7E9ED;color:#374151;text-decoration:none;padding:12px 22px;border-radius:4px;font-weight:bold;display:inline-block;\">Modifica nuovamente la data</a>\n"
+#~ "                </div>\n"
+#~ "                <p style=\"color:#888;font-size:12px;\">Se non hai richiesto questa\n"
+#~ "                        modifica, contattaci.</p>\n"
+#~ "            </div>\n"
+#~ "        "
+
+#~ msgid ""
+#~ "<div style=\"margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#333;\">\n"
+#~ "                <p>The customer has <strong>confirmed</strong> the appointment.</p>\n"
+#~ "                <ul>\n"
+#~ "                    <li>Order: <t t-out=\"object.name or ''\"/></li>\n"
+#~ "                    <li>Confirmed on:\n"
+#~ "                            <t t-out=\"format_datetime(object.appointment_confirmed_date) or ''\"/>\n"
+#~ "                        </li>\n"
+#~ "                    <li>Scheduled for:\n"
+#~ "                            <t t-out=\"format_datetime(object.scheduled_date_start) or ''\"/>\n"
+#~ "                        </li>\n"
+#~ "                    <li>Assigned worker: <t t-out=\"object.person_id.name or ''\"/></li>\n"
+#~ "                </ul>\n"
+#~ "            </div>\n"
+#~ "        "
+#~ msgstr ""
+#~ "<div style=\"margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#333;\">\n"
+#~ "                <p>Il cliente ha <strong>confermato</strong> l’appuntamento.</p>\n"
+#~ "                <ul>\n"
+#~ "                    <li>Ordine: <t t-out=\"object.name or ''\"/></li>\n"
+#~ "                    <li>Confermato il:\n"
+#~ "                            <t t-out=\"format_datetime(object.appointment_confirmed_date) or ''\"/>\n"
+#~ "                        </li>\n"
+#~ "                    <li>Programmato per:\n"
+#~ "                            <t t-out=\"format_datetime(object.scheduled_date_start) or ''\"/>\n"
+#~ "                        </li>\n"
+#~ "                    <li>Operatore assegnato: <t t-out=\"object.person_id.name or ''\"/></li>\n"
+#~ "                </ul>\n"
+#~ "            </div>\n"
+#~ "        "
+
+#~ msgid "Active domain"
+#~ msgstr "Dominio attivo"
+
+#~ msgid "Add signature"
+#~ msgstr "Aggiungi firma"
+
+#~ msgid "Additional Contacts"
+#~ msgstr "Contatti aggiuntivi"
+
+#~ msgid "Alias Domain"
+#~ msgstr "Dominio alias"
+
+#~ msgid "Attachments"
+#~ msgstr "Allegati"
+
+#~ msgid "Author"
+#~ msgstr "Autore"
+
+#~ msgid ""
+#~ "Author of the message. If not set, email_from may hold an email address that"
+#~ " did not match any partner."
+#~ msgstr ""
+#~ "Autore del messaggio. Se non impostato, email_from può contenere un "
+#~ "indirizzo e-mail non associato ad alcun contatto."
+
+#~ msgid "Batch composition"
+#~ msgstr "Composizione in batch"
+
+#~ msgid "Body content is the same as the template"
+#~ msgstr "Il contenuto del corpo è uguale a quello del modello"
+
+#~ msgid "Can Edit Body"
+#~ msgstr "Può modificare il corpo"
+
+#~ msgid "Cancel"
+#~ msgstr "Annulla"
+
+#~ msgid "Check Exclusion List"
+#~ msgstr "Controlla l’elenco di esclusione"
+
+#~ msgid "Company"
+#~ msgstr "Azienda"
+
+#~ msgid "Composition mode"
+#~ msgstr "Modalità di composizione"
+
+#~ msgid "Considers answers as new thread"
+#~ msgstr "Considera le risposte come una nuova discussione"
+
+#~ msgid "Contents"
+#~ msgstr "Contenuti"
+
+#~ msgid "Created by"
+#~ msgstr "Creato da"
+
+#~ msgid "Created on"
+#~ msgstr "Creato il"
+
+#~ msgid "Days ahead offered to the customer when rescheduling."
+#~ msgstr ""
+#~ "Numero di giorni futuri proposti al cliente in caso di riprogrammazione."
+
+#~ msgid "Delete Emails"
+#~ msgstr "Elimina e-mail"
+
+#~ msgid "Email Notification Layout"
+#~ msgstr "Layout della notifica e-mail"
+
+#~ msgid ""
+#~ "Email address of the sender. This field is set when no matching partner is "
+#~ "found and replaces the author_id field in the chatter."
+#~ msgstr ""
+#~ "Indirizzo e-mail del mittente. Questo campo viene impostato quando non viene"
+#~ " trovato alcun contatto corrispondente e sostituisce il campo author_id nel "
+#~ "chatter."
+
+#~ msgid "FSM Appointment Confirmation Composer"
+#~ msgstr "Compositore di conferma appuntamento FSM"
+
+#~ msgid "Field Service Appointments"
+#~ msgstr "Appuntamenti assistenza sul campo"
+
+#~ msgid "From"
+#~ msgstr "Da"
+
+#~ msgid "Granularity of the time slots offered when rescheduling."
+#~ msgstr "Granularità delle fasce orarie proposte in caso di riprogrammazione."
+
+#~ msgid ""
+#~ "Granularity, in hours, of the time slots offered to the customer when "
+#~ "rescheduling an appointment."
+#~ msgstr ""
+#~ "Granularità, in ore, delle fasce orarie proposte al cliente per "
+#~ "riprogrammare un appuntamento."
+
+#~ msgid ""
+#~ "In comment mode: if set, postpone notifications sending. In mass mail mode: "
+#~ "if sent, send emails after that date. This date is considered as being in "
+#~ "UTC timezone."
+#~ msgstr ""
+#~ "In modalità commento: se impostata, posticipa l’invio delle notifiche. In "
+#~ "modalità invio massivo: se impostata, invia le e-mail dopo questa data. La "
+#~ "data è considerata nel fuso orario UTC."
+
+#~ msgid "Is Editor"
+#~ msgstr "È un editor"
+
+#~ msgid "Is a log"
+#~ msgstr "È un log"
+
+#~ msgid "Keep Message Copy"
+#~ msgstr "Conserva copia del messaggio"
+
+#~ msgid ""
+#~ "Keep a copy of the email content if emails are removed (mass mailing only)"
+#~ msgstr ""
+#~ "Conserva una copia del contenuto dell’e-mail se le e-mail vengono eliminate "
+#~ "(solo invio massivo)"
+
+#~ msgid "Language"
+#~ msgstr "Lingua"
+
+#~ msgid "Last Updated by"
+#~ msgstr "Ultimo aggiornamento di"
+
+#~ msgid "Last Updated on"
+#~ msgstr "Ultimo aggiornamento il"
+
+#~ msgid "Mail Activity Type"
+#~ msgstr "Tipo di attività e-mail"
+
+#~ msgid ""
+#~ "Manage answers as new incoming emails instead of replies going to the same "
+#~ "thread."
+#~ msgstr ""
+#~ "Gestisci le risposte come nuove e-mail in arrivo anziché come risposte nella"
+#~ " stessa discussione."
+
+#~ msgid ""
+#~ "Message type: email for email message, notification for system message, "
+#~ "comment for other messages such as user replies"
+#~ msgstr ""
+#~ "Tipo di messaggio: e-mail per i messaggi di posta elettronica, notifica per "
+#~ "i messaggi di sistema, commento per altri messaggi come le risposte degli "
+#~ "utenti"
+
+#~ msgid ""
+#~ "Number of days ahead offered to the customer when rescheduling an "
+#~ "appointment."
+#~ msgstr ""
+#~ "Numero di giorni futuri proposti al cliente per riprogrammare un "
+#~ "appuntamento."
+
+#~ msgid ""
+#~ "Optional translation language (ISO code) to select when sending out an "
+#~ "email. If not set, the english version will be used. This should usually be "
+#~ "a placeholder expression that provides the appropriate language, e.g. {{ "
+#~ "object.partner_id.lang }}."
+#~ msgstr ""
+#~ "Lingua di traduzione facoltativa (codice ISO) da selezionare per l’invio di "
+#~ "un’e-mail. Se non impostata, verrà utilizzata la versione inglese. Di norma "
+#~ "dovrebbe essere un’espressione segnaposto che restituisce la lingua "
+#~ "appropriata, ad es. {{ object.partner_id.lang }}."
+
+#~ msgid ""
+#~ "Order %(name)s has no assigned worker, so its appointment cannot be "
+#~ "confirmed or rescheduled."
+#~ msgstr ""
+#~ "L’ordine %(name)s non ha un operatore assegnato, quindi il relativo "
+#~ "appuntamento non può essere confermato o riprogrammato."
+
+#~ msgid ""
+#~ "Original Discussion: Answers go in the original document discussion thread. \n"
+#~ " Another Email Address: Answers go to the email address mentioned in the tracking message-id instead of original document discussion thread. \n"
+#~ " This has an impact on the generated message-id."
+#~ msgstr ""
+#~ "Discussione originale: le risposte vengono inserite nella discussione del documento originale. \n"
+#~ " Un altro indirizzo e-mail: le risposte vengono inviate all’indirizzo e-mail indicato nel message-id di tracciamento anziché nella discussione del documento originale. \n"
+#~ " Questa impostazione influisce sul message-id generato."
+
+#~ msgid "Outgoing mail server"
+#~ msgstr "Server di posta in uscita"
+
+#~ msgid "Parent Message"
+#~ msgstr "Messaggio principale"
+
+#~ msgid "Record Name"
+#~ msgstr "Nome del record"
+
+#~ msgid "Related Document IDs"
+#~ msgstr "ID dei documenti correlati"
+
+#~ msgid "Related Document Model"
+#~ msgstr "Modello del documento correlato"
+
+#~ msgid "Rendering Model"
+#~ msgstr "Modello di rendering"
+
+#~ msgid "Replies"
+#~ msgstr "Risposte"
+
+#~ msgid "Reply To"
+#~ msgstr "Rispondi a"
+
+#~ msgid ""
+#~ "Reply email address. Setting the reply_to bypasses the automatic thread "
+#~ "creation."
+#~ msgstr ""
+#~ "Indirizzo e-mail a cui rispondere. L’impostazione di reply_to evita la "
+#~ "creazione automatica della discussione."
+
+#~ msgid "Responsible"
+#~ msgstr "Responsabile"
+
+#~ msgid "Scheduled Date"
+#~ msgstr "Data programmata"
+
+#~ msgid "Send"
+#~ msgstr "Invia"
+
+#~ msgid "Send mailing or notifications directly"
+#~ msgstr "Invia direttamente e-mail o notifiche"
+
+#~ msgid "Subject"
+#~ msgstr "Oggetto"
+
+#~ msgid "Subject..."
+#~ msgstr "Oggetto..."
+
+#~ msgid "Subtype"
+#~ msgstr "Sottotipo"
+
+#~ msgid "Template Name"
+#~ msgstr "Nome modello"
+
+#~ msgid ""
+#~ "The customer rescheduled and confirmed the appointment.<br/>Original date: "
+#~ "%(old)s<br/>New date: %(new)s"
+#~ msgstr ""
+#~ "Il cliente ha riprogrammato e confermato l’appuntamento.<br/>Data originale:"
+#~ " %(old)s<br/>Nuova data: %(new)s"
+
+#~ msgid "The selected time slot is no longer available."
+#~ msgstr "La fascia oraria selezionata non è più disponibile."
+
+#~ msgid ""
+#~ "This option permanently removes any track of email after it's been sent, "
+#~ "including from the Technical menu in the Settings, in order to preserve "
+#~ "storage space of your Odoo database."
+#~ msgstr ""
+#~ "Questa opzione elimina definitivamente ogni traccia dell’e-mail dopo "
+#~ "l’invio, anche dal menu Tecnico nelle Impostazioni, per preservare lo spazio"
+#~ " di archiviazione del database Odoo."
+
+#~ msgid ""
+#~ "This order does not meet the prerequisites to request an appointment "
+#~ "confirmation (enabled stage, assigned worker, scheduled date and customer "
+#~ "email)."
+#~ msgstr ""
+#~ "Questo ordine non soddisfa i requisiti per richiedere la conferma "
+#~ "dell’appuntamento (fase abilitata, operatore assegnato, data programmata ed "
+#~ "e-mail del cliente)."
+
+#~ msgid "Thread-Enabled"
+#~ msgstr "Con gestione delle discussioni"
+
+#~ msgid "Type"
+#~ msgstr "Tipo"
+
+#~ msgid "Use template"
+#~ msgstr "Usa modello"
+
+#~ msgid "Used as context used to evaluate composer domain"
+#~ msgstr "Utilizzato come contesto per valutare il dominio del compositore"
+
+#~ msgid "\\nContact: %s"
+#~ msgstr "\\nContatto: %s"

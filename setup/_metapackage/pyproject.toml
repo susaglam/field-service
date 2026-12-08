@@ -1,12 +1,13 @@
 [project]
 name = "odoo-addons-oca-field-service"
-version = "20.0.20261208.0"
+version = "20.0.20261208.1"
 dependencies = [
     "odoo-addon-base_territory==20.0.*",
     "odoo-addon-fieldservice==20.0.*",
     "odoo-addon-fieldservice_account==20.0.*",
     "odoo-addon-fieldservice_account_payment==20.0.*",
     "odoo-addon-fieldservice_activity==20.0.*",
+    "odoo-addon-fieldservice_appointment_confirmation==20.0.*",
     "odoo-addon-fieldservice_availability==20.0.*",
     "odoo-addon-fieldservice_calendar==20.0.*",
     "odoo-addon-fieldservice_change_management==20.0.*",

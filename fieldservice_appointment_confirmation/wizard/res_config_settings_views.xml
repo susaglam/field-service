@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Binhex
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.fsm.appointment.confirmation</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="fieldservice.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <!-- A block in Field Service's own settings app: a second <app>
+                 would show as a separate entry in the settings sidebar. -->
+            <xpath expr="//app[@name='fieldservice']" position="inside">
+                <block
+                    title="Appointment Confirmation"
+                    name="fsm_appointment_confirmation_setting"
+                >
+                    <setting
+                        string="Reschedule Window"
+                        help="Days ahead the customer may move an appointment to."
+                    >
+                        <field name="fsm_appointment_reschedule_window_days" />
+                        <span class="text-muted">days</span>
+                    </setting>
+                    <setting
+                        string="Reschedule Slot Duration"
+                        help="Step between the start times offered when rescheduling."
+                    >
+                        <field name="fsm_appointment_slot_duration_hours" />
+                        <span class="text-muted">hours</span>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
