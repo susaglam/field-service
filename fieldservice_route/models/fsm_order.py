@@ -71,6 +71,11 @@ class FSMOrder(models.Model):
         return [
             ("person_id", "=", values["person_id"]),
             ("date", "=", values["date"]),
+            # a route with Maximum Orders 0 has no limit: its day route is
+            # always found again (it used to be skipped, and a new day route
+            # was opened for every order and every later save)
+            "|",
+            ("max_order", "=", 0),
             ("order_remaining", ">", 0),
         ]
 
@@ -88,11 +93,18 @@ class FSMOrder(models.Model):
             if self._can_create_dayroute(values):
                 dayroute = dayroute_obj.create(self.prepare_dayroute_values(values))
                 vals.update({"dayroute_id": dayroute.id})
-        # If this was the last order of the dayroute,
-        # delete the dayroute
-        if self.dayroute_id and not self.dayroute_id.order_ids:
-            self.dayroute_id.unlink()
         return vals
+
+    @api.model
+    def _dayroute_trigger_fields(self):
+        """The fields whose write re-evaluates the order's day route.
+
+        Any other write leaves dayroute_id alone. Re-running the search on
+        every write moved an order whose day route was full onto a new day
+        route at an unrelated save (a stage change, the calendar link) and
+        left the old one behind.
+        """
+        return {"person_id", "scheduled_date_start"}
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -100,22 +112,40 @@ class FSMOrder(models.Model):
             if not vals.get("fsm_route_id") and vals.get("location_id"):
                 location = self.env["fsm.location"].browse(vals["location_id"])
                 vals.update({"fsm_route_id": location.fsm_route_id.id})
+            if "person_id" not in vals and vals.get("location_id"):
+                # the route's worker at creation, as the form's onchange gives
+                # it: left to the stored compute, it was only worked out later,
+                # and an order closed in between (same transaction) never got
+                # one - the compute leaves closed orders alone - nor a day route
+                location = self.env["fsm.location"].browse(vals["location_id"])
+                if worker := location.fsm_route_id.fsm_person_id:
+                    vals["person_id"] = worker.id
 
             if vals.get("person_id") and vals.get("scheduled_date_start"):
                 vals = self._manage_fsm_route(vals)
         return super().create(vals_list)
 
     def write(self, vals):
+        if not self._dayroute_trigger_fields() & vals.keys():
+            return super().write(vals)
+        old_dayroutes = self.dayroute_id
         for rec in self:
-            if vals.get("route_id", False):
-                route = self.env["fsm.route"].browse(vals.get("route_id"))
-                vals.update(
-                    {
-                        "scheduled_date_start": route.date,
-                    }
-                )
-            if (vals.get("person_id", False) or rec.person_id) and (
-                vals.get("scheduled_date_start", False) or rec.scheduled_date_start
+            # each order its own copy: one shared dict put every order of a
+            # multi-record write on the day route computed for the last one
+            rec_vals = dict(vals)
+            unassigning = any(
+                field in vals and not vals[field]
+                for field in ("person_id", "scheduled_date_start")
+            )
+            if unassigning:
+                # no worker or no date: the order is on no day route
+                rec_vals["dayroute_id"] = False
+            elif (rec_vals.get("person_id") or rec.person_id) and (
+                rec_vals.get("scheduled_date_start") or rec.scheduled_date_start
             ):
-                vals = rec._manage_fsm_route(vals)
-        return super().write(vals)
+                rec_vals = rec._manage_fsm_route(rec_vals)
+            super(FSMOrder, rec).write(rec_vals)
+        # only now have the orders left their old day routes: delete the
+        # ones left empty (checked before the move, none ever was)
+        old_dayroutes._unlink_removable()
+        return True

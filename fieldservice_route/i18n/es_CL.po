@@ -254,16 +254,6 @@ msgid "Maximum Orders"
 msgstr "Pedidos Máximos"
 
 #. module: fieldservice_route
-#: model:ir.model.fields,help:fieldservice_route.field_fsm_route__max_order
-msgid "Maximum number of orders per day route."
-msgstr "Número máximo de pedidos por ruta diaria"
-
-#. module: fieldservice_route
-#: model:ir.model.fields,help:fieldservice_route.field_fsm_route_dayroute__max_order
-msgid "Maximum numbers of orders that can be added to this day route."
-msgstr "Número máximo de pedidos que se pueden agregar a esta ruta de día."
-
-#. module: fieldservice_route
 #: model:ir.model.fields.selection,name:fieldservice_route.selection__fsm_route_day__name__monday
 msgid "Monday"
 msgstr "Lunes"
@@ -517,6 +507,16 @@ msgid "orders per day route"
 msgstr "pedidos por día ruta"
 
 #. module: fieldservice_route
+#: model:ir.module.module,summary:base.module_fieldservice_route
+msgid "Organize the routes of each day."
+msgstr ""
+
+#. module: fieldservice_route
+#: model:ir.model.fields,help:fieldservice_route.field_fsm_order__person_id
+msgid "Worker assigned to this order."
+msgstr ""
+
+#. module: fieldservice_route
 #: model:ir.module.module,description:base.module_fieldservice_route
 msgid ""
 ".. image:: https://odoo-community.org/readme-banner-image\n"
@@ -542,13 +542,13 @@ msgid ""
 "    :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html\n"
 "    :alt: License: AGPL-3\n"
 ".. |badge3| image:: https://img.shields.io/badge/github-OCA%2Ffield--service-lightgray.png?logo=github\n"
-"    :target: https://github.com/OCA/field-service/tree/saas-19.4/fieldservice_route\n"
+"    :target: https://github.com/OCA/field-service/tree/20.0/fieldservice_route\n"
 "    :alt: OCA/field-service\n"
 ".. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png\n"
-"    :target: https://translation.odoo-community.org/projects/field-service-saas-19-4/field-service-saas-19-4-fieldservice_route\n"
+"    :target: https://translation.odoo-community.org/projects/field-service-20-0/field-service-20-0-fieldservice_route\n"
 "    :alt: Translate me on Weblate\n"
 ".. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png\n"
-"    :target: https://runboat.odoo-community.org/builds?repo=OCA/field-service&target_branch=saas-19.4\n"
+"    :target: https://runboat.odoo-community.org/builds?repo=OCA/field-service&target_branch=20.0\n"
 "    :alt: Try me on Runboat\n"
 "\n"
 "|badge1| |badge2| |badge3| |badge4| |badge5|\n"
@@ -593,7 +593,7 @@ msgid ""
 "Bugs are tracked on `GitHub Issues <https://github.com/OCA/field-service/issues>`_.\n"
 "In case of trouble, please check there if your issue has already been reported.\n"
 "If you spotted it first, help us to smash it by providing a detailed and welcomed\n"
-"`feedback <https://github.com/OCA/field-service/issues/new?body=module:%20fieldservice_route%0Aversion:%20saas-19.4%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.\n"
+"`feedback <https://github.com/OCA/field-service/issues/new?body=module:%20fieldservice_route%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.\n"
 "\n"
 "Do not contact contributors directly about support or help with technical issues.\n"
 "\n"
@@ -644,17 +644,21 @@ msgid ""
 "\n"
 "|maintainer-max3903| \n"
 "\n"
-"This module is part of the `OCA/field-service <https://github.com/OCA/field-service/tree/saas-19.4/fieldservice_route>`_ project on GitHub.\n"
+"This module is part of the `OCA/field-service <https://github.com/OCA/field-service/tree/20.0/fieldservice_route>`_ project on GitHub.\n"
 "\n"
 "You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.\n"
 msgstr ""
 
 #. module: fieldservice_route
-#: model:ir.module.module,summary:base.module_fieldservice_route
-msgid "Organize the routes of each day."
+#: model:ir.model.fields,help:fieldservice_route.field_fsm_route__max_order
+msgid ""
+"How many orders one day route of this route may hold, e.g. 8 for a fitter "
+"who does eight visits a day; 0 means no limit."
 msgstr ""
 
 #. module: fieldservice_route
-#: model:ir.model.fields,help:fieldservice_route.field_fsm_order__person_id
-msgid "Worker assigned to this order."
+#: model:ir.model.fields,help:fieldservice_route.field_fsm_route_dayroute__max_order
+msgid ""
+"How many orders this day route may hold, taken from its route's Maximum "
+"Orders; 0 means no limit."
 msgstr ""

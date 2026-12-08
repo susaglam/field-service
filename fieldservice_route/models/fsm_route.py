@@ -26,7 +26,8 @@ class FSMRoute(models.Model):
     max_order = fields.Integer(
         string="Maximum Orders",
         default=0,
-        help="Maximum number of orders per day route.",
+        help="How many orders one day route of this route may hold, e.g. 8 for "
+        "a fitter who does eight visits a day; 0 means no limit.",
     )
 
     def run_on(self, date):

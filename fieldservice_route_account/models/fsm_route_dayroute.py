@@ -69,6 +69,13 @@ class FSMRouteDayRoute(models.Model):
                 move.action_post()
         return result
 
+    def _is_removable(self):
+        """A day route whose orders all moved away is deleted
+        (fieldservice_route), and its cash counts would go with it (they are
+        deleted with their day route). Keep a day route that has any: the
+        money a worker collected must stay accounted for."""
+        return super()._is_removable() and not self.dayroute_payment_ids
+
     @api.depends("order_ids.invoice_count")
     def _compute_invoice_count(self):
         for dayroute in self:

@@ -123,7 +123,8 @@ class FSMRouteDayRoute(models.Model):
         related="route_id.max_order",
         string="Maximum Capacity",
         store=True,
-        help="Maximum numbers of orders that can be added to this day route.",
+        help="How many orders this day route may hold, taken from its route's "
+        "Maximum Orders; 0 means no limit.",
     )
 
     def _default_team_id(self):
@@ -142,7 +143,9 @@ class FSMRouteDayRoute(models.Model):
             [("stage_type", "=", "route"), ("is_default", "=", True)], limit=1
         )
 
-    @api.depends("route_id", "order_ids")
+    # max_order too: raising a route's maximum left its full day routes at
+    # Available Capacity 0, so the next order opened a second day route
+    @api.depends("route_id", "order_ids", "max_order")
     def _compute_order_count(self):
         for rec in self:
             rec.order_count = len(rec.order_ids)
@@ -211,10 +214,28 @@ class FSMRouteDayRoute(models.Model):
     @api.constrains("route_id", "max_order", "order_count")
     def check_capacity(self):
         for rec in self:
-            if rec.route_id and rec.order_count > rec.max_order:
+            # Maximum Orders 0 means no limit (the field's default); see
+            # fsm.order._get_dayroute_domain(), which reads it the same way
+            if rec.route_id and rec.max_order and rec.order_count > rec.max_order:
                 raise ValidationError(
                     self.env._(
                         "The day route is exceeding the maximum number of "
                         "orders of the route."
                     )
                 )
+
+    def _is_removable(self):
+        """Whether this day route, now possibly empty, may be deleted.
+
+        A hook rather than an inline check: a module that keeps other
+        records on a day route (fieldservice_route_account's cash counts)
+        overrides it to keep the day route alive.
+        """
+        self.ensure_one()
+        return not self.order_ids
+
+    def _unlink_removable(self):
+        """Delete the day routes of self that _is_removable() allows."""
+        return (
+            self.exists().filtered(lambda dayroute: dayroute._is_removable()).unlink()
+        )
