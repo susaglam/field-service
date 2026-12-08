@@ -65,6 +65,11 @@ jobs:
         run: manifestoo -d . check-licenses
       - name: Check development status
         run: manifestoo -d . check-dev-status --default-dev-status=Beta
+      - name: Install demo data with the modules
+        # Odoo 20 installs no demo data unless asked; the tests use it
+        # (fieldservice.test_location, ...). OCA's 20.0 template has no step
+        # for it yet: the image's config file takes it.
+        run: echo "with_demo = True" >> "$ODOO_RC"
       - name: Initialize test db
         run: oca_init_test_database
       - name: Run tests
