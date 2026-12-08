@@ -24,8 +24,12 @@ class FSMOrder(models.Model):
             action_id = order.stage_id.action_id
             if not action_id:
                 continue
+            # active_ids too: inherited from the caller (an order created
+            # from another record), they made an action on `records` run on
+            # those records instead of the order (OCA ea8955c43)
             ctx = {
                 "active_model": self._name,
                 "active_id": order.id,
+                "active_ids": [order.id],
             }
             action_id.with_context(**ctx).run()
