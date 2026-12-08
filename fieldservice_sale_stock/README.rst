@@ -63,6 +63,9 @@ Usage
 - Field Service orders linked to SO lines are created
 - The pickings for storable products will get linked to the newly
   created field service order
+- A Sale Order cancelled and confirmed again links its new pickings to
+  the new open field service order; the cancelled pickings stay with the
+  cancelled order
 
 Known issues / Roadmap
 ======================

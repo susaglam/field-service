@@ -438,3 +438,9 @@ msgstr ""
 "%(order)s saha servis siparişi oluşturan ürünler içeriyor ama Servis Konumu "
 "yok. Servis Konumu'nu (teslimat adresinin altında) doldurun ve yeniden "
 "onaylayın."
+
+#. module: fieldservice_sale
+#. odoo-python
+#: code:addons/fieldservice_sale/models/sale_order.py:0
+msgid "Cancelled with sale order %s."
+msgstr "%s satış siparişiyle birlikte iptal edildi."

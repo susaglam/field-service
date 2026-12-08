@@ -410,3 +410,9 @@ msgid ""
 "Location. Set the Service Location (under the delivery address) and confirm "
 "again."
 msgstr ""
+
+#. module: fieldservice_sale
+#. odoo-python
+#: code:addons/fieldservice_sale/models/sale_order.py:0
+msgid "Cancelled with sale order %s."
+msgstr ""

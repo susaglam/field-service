@@ -455,6 +455,17 @@ indicating this line is ready for invoicing.</div>
 </div>
 </li>
 </ul>
+<p><strong>Cancelling and confirming a Sale Order again</strong></p>
+<ul class="simple">
+<li>Cancel a confirmed Sale Order: its Field Service orders that are still
+open move to <em>Cancelled</em>, with a note naming the sale. Completed
+orders keep their stage.</li>
+<li>Set the Sale Order back to Quotation and confirm it again: the lines
+whose Field Service order was cancelled get a new one. A line whose
+order was completed keeps it, with its delivered quantity, so nobody
+is sent for work already done. The cancelled orders stay linked to the
+Sale Order.</li>
+</ul>
 </div>
 <div class="section" id="known-issues-roadmap">
 <h2><a class="toc-backref" href="#toc-entry-4">Known issues / Roadmap</a></h2>

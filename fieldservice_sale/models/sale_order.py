@@ -125,8 +125,14 @@ class SaleOrder(models.Model):
         new_fsm_orders = self.env["fsm.order"]
 
         if new_fsm_sol:
+            # An open one only: the sale's order that was cancelled with the
+            # sale, or completed, is not planned anew (OCA 263b6f8e0).
             fsm_by_sale = self.env["fsm.order"].search(
-                [("sale_id", "=", self.id), ("sale_line_id", "=", False)]
+                [
+                    ("sale_id", "=", self.id),
+                    ("sale_line_id", "=", False),
+                    ("is_closed", "=", False),
+                ]
             )
             if not fsm_by_sale:
                 templates = new_fsm_sol.product_id.fsm_order_template_id
@@ -166,14 +172,14 @@ class SaleOrder(models.Model):
         # Process lines set to FSM Sale
         new_fsm_sale_sol = self.order_line.filtered(
             lambda L: L.product_id.field_service_tracking == "sale"
-            and not L.fsm_order_id
+            and L._needs_new_fsm_order()
         )
         new_fsm_orders |= self._field_service_generate_sale_fsm_orders(new_fsm_sale_sol)
 
         # Create new FSM Order for lines set to FSM Line
         new_fsm_line_sol = self.order_line.filtered(
             lambda L: L.product_id.field_service_tracking == "line"
-            and not L.fsm_order_id
+            and L._needs_new_fsm_order()
         )
 
         new_fsm_orders |= self._field_service_generate_line_fsm_orders(new_fsm_line_sol)
@@ -259,6 +265,28 @@ class SaleOrder(models.Model):
         """
         self.check_access("write")
         return self.sudo()._field_service_generation()
+
+    def _action_cancel(self, *args, **kwargs):
+        """A cancelled sale cancels its field service orders that are still open
+        (OCA 263b6f8e0), so nobody is sent for work that was called off.
+        Completed and already cancelled orders keep their stage.
+
+        Elevated like _field_service_generation_as_system(): a seller may cancel
+        the sale without rights on field service orders.
+        """
+        res = super()._action_cancel(*args, **kwargs)
+        for sale in self.sudo():
+            open_orders = sale.fsm_order_ids.filtered(lambda order: not order.is_closed)
+            open_orders.action_cancel()
+            # The stage change alone does not say why: the dispatcher sees it.
+            for fsm_order in open_orders:
+                fsm_order.message_post(
+                    body=self.env._(
+                        "Cancelled with sale order %s.", sale._get_html_link()
+                    ),
+                    subtype_xmlid="mail.mt_note",
+                )
+        return res
 
     def action_view_fsm_order(self):
         fsm_orders = self.mapped("fsm_order_ids")

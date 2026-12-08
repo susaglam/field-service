@@ -437,3 +437,9 @@ msgstr ""
 "%(order)s bevat producten die buitendienstorders aanmaken, maar heeft geen "
 "servicelocatie. Vul de Servicelocatie in (onder het afleveradres) en "
 "bevestig opnieuw."
+
+#. module: fieldservice_sale
+#. odoo-python
+#: code:addons/fieldservice_sale/models/sale_order.py:0
+msgid "Cancelled with sale order %s."
+msgstr "Geannuleerd met verkooporder %s."

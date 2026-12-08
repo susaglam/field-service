@@ -3,7 +3,7 @@
 
 {
     "name": "Field Service - Sale Stock",
-    "version": "20.0.1.1.1",
+    "version": "20.0.1.1.2",
     "summary": "Sell stockable items linked to field service orders.",
     "category": "Field Service",
     "author": "Brian McMaster, Odoo Community Association (OCA)",

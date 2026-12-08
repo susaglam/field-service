@@ -50,6 +50,23 @@ class SaleOrderLine(models.Model):
                 line.qty_delivered = line.product_uom_qty
         return res
 
+    def _needs_new_fsm_order(self):
+        """Whether confirming the sale gives this line a field service order.
+
+        True when the line has none, or when its order was closed without being
+        completed: cancelled with the sale, the visit is planned anew when the
+        sale is confirmed again (OCA 263b6f8e0). A completed order stays the
+        line's order: the work was done, and the delivered quantity counts it.
+        OCA also replaces a completed order; that would send a fitter again for
+        work already done and reset the line's delivered quantity.
+        """
+        self.ensure_one()
+        order = self.fsm_order_id
+        return not order or (
+            order.is_closed
+            and order.stage_id != self.env.ref("fieldservice.fsm_stage_completed")
+        )
+
     @api.model_create_multi
     def create(self, vals_list):
         lines = super().create(vals_list)

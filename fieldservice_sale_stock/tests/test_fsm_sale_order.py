@@ -463,3 +463,27 @@ class TestFSMSaleOrder(TestFSMSale):
         move_vals = self.sale_order_1.prepare_fsm_values_for_stock_move(fsm_order)
         self.assertEqual(picking_vals, {"fsm_order_id": fsm_order.id})
         self.assertEqual(move_vals, {"fsm_order_id": fsm_order.id})
+
+    def test_cancel_and_confirm_again_links_the_new_transfer(self):
+        """A sale cancelled and confirmed again holds two orders: the new
+        transfer goes to the open one, the cancelled transfer stays with the
+        cancelled order (OCA 00da9ddf7). Both were searched before, and
+        confirming again raised "Expected singleton"."""
+        sale = self.sale_order_1
+        sale.action_confirm()
+        old_order = sale.fsm_order_ids
+        old_pickings = sale.picking_ids
+        self.assertEqual(old_pickings.fsm_order_id, old_order)
+        sale.action_cancel()
+        self.assertEqual(set(old_pickings.mapped("state")), {"cancel"})
+        sale.action_draft()
+        sale.action_confirm()
+        sale.invalidate_recordset(["fsm_order_ids"])
+        new_order = sale.fsm_order_ids.filtered(lambda o: not o.is_closed)
+        self.assertEqual(len(new_order), 1)
+        self.assertNotEqual(new_order, old_order)
+        new_pickings = sale.picking_ids - old_pickings
+        self.assertTrue(new_pickings)
+        self.assertEqual(new_pickings.fsm_order_id, new_order)
+        self.assertEqual(new_pickings.move_ids.fsm_order_id, new_order)
+        self.assertEqual(old_pickings.fsm_order_id, old_order)

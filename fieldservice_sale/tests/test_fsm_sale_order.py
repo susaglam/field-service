@@ -993,3 +993,90 @@ class TestFSMSaleOrder(TestFSMSale):
         self.assertFalse(duplicate.sale_id)
         self.assertFalse(duplicate.sale_line_id)
         self.assertNotIn(duplicate, self.sale_order_3.fsm_order_ids)
+
+    def _complete(self, fsm_order):
+        if self._isp_account_installed():  # pragma: no cover
+            fsm_order = self._fulfill_order(fsm_order)
+        fsm_order.write({"date_end": fields.Datetime.today(), "resolution": "Done"})
+        fsm_order.action_complete()
+
+    def test_sale_order_cancel(self):
+        """Cancelling the sale cancels its open order and says why; confirmed
+        again, the sale gets a new order while the cancelled one stays linked
+        (OCA 263b6f8e0)."""
+        sale = self.sale_order_1
+        sale.action_confirm()
+        fsm_order = sale.fsm_order_ids
+        self.assertEqual(len(fsm_order), 1)
+
+        sale.action_cancel()
+        self.assertEqual(sale.state, "cancel")
+        self.assertEqual(
+            fsm_order.stage_id, self.env.ref("fieldservice.fsm_stage_cancelled")
+        )
+        note = fsm_order.message_ids.filtered(
+            lambda m: "Cancelled with sale order" in str(m.body)
+        )
+        self.assertTrue(note, "the cancelled order does not say why")
+        # A link to the sale, not its HTML as text.
+        self.assertIn(f'data-oe-id="{sale.id}"', str(note.body))
+        self.assertIn('data-oe-model="sale.order"', str(note.body))
+
+        sale.action_draft()
+        sale.action_confirm()
+        sale.invalidate_recordset(["fsm_order_ids"])
+        self.assertEqual(len(sale.fsm_order_ids), 2)
+        new_order = sale.fsm_order_ids - fsm_order
+        self.assertFalse(new_order.is_closed)
+        self.assertEqual(self.sol_service_per_order_1.fsm_order_id, new_order)
+
+    def test_sale_order_cancel_keeps_completed_work(self):
+        """A completed order keeps its stage when the sale is cancelled, and
+        stays the line's order when the sale is confirmed again: the work was
+        done (OCA would plan it anew and reset the delivered quantity). The
+        other lines get new orders: one per line, one for the sale."""
+        sale = self.sale_order_4
+        sale.action_confirm()
+        done_line = self.sol_service_per_line_4
+        open_line = self.sol_service_per_line_5
+        done_order = done_line.fsm_order_id
+        open_line_order = open_line.fsm_order_id
+        sale_level_order = self.sol_service_per_order_2.fsm_order_id
+        self.assertEqual(sale_level_order, self.sol_service_per_order_3.fsm_order_id)
+        self._complete(done_order)
+        completed = self.env.ref("fieldservice.fsm_stage_completed")
+        cancelled = self.env.ref("fieldservice.fsm_stage_cancelled")
+
+        sale.action_cancel()
+        self.assertEqual(done_order.stage_id, completed)
+        self.assertEqual(open_line_order.stage_id, cancelled)
+        self.assertEqual(sale_level_order.stage_id, cancelled)
+
+        sale.action_draft()
+        sale.action_confirm()
+        self.assertEqual(done_line.fsm_order_id, done_order)
+        done_line.invalidate_recordset(["qty_delivered"])
+        self.assertEqual(done_line.qty_delivered, done_line.product_uom_qty)
+        self.assertNotEqual(open_line.fsm_order_id, open_line_order)
+        self.assertFalse(open_line.fsm_order_id.is_closed)
+        new_sale_level = self.sol_service_per_order_2.fsm_order_id
+        self.assertNotEqual(new_sale_level, sale_level_order)
+        self.assertFalse(new_sale_level.is_closed)
+        self.assertEqual(self.sol_service_per_order_3.fsm_order_id, new_sale_level)
+
+    def test_sale_order_cancel_salesman_without_fsm_rights(self):
+        """A seller without field service rights cancels the sale, and its open
+        order is cancelled with it."""
+        seller = new_test_user(
+            self.env,
+            login="fsm_sale_cancel_seller",
+            groups="base.group_user,sales_team.group_sale_salesman_all_leads",
+        )
+        self.assertFalse(self.env["fsm.order"].with_user(seller).has_access("write"))
+        self.sale_order_1.action_confirm()
+        fsm_order = self.sale_order_1.fsm_order_ids
+        self.sale_order_1.with_user(seller).action_cancel()
+        self.assertEqual(self.sale_order_1.state, "cancel")
+        self.assertEqual(
+            fsm_order.stage_id, self.env.ref("fieldservice.fsm_stage_cancelled")
+        )
