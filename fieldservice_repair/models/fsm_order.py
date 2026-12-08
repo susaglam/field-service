@@ -76,7 +76,12 @@ class FSMOrder(models.Model):
                 continue
             if not rec.equipment_ids:
                 raise ValidationError(
-                    self.env._("Equipments must be set to create Repair Orders.")
+                    self.env._(
+                        "%(order)s is a repair, and a repair order is made for each "
+                        "piece of equipment on it. Add the equipment to repair to "
+                        "the order.",
+                        order=rec.name,
+                    )
                 )
             for equipment in rec.equipment_ids:
                 if not equipment.current_stock_location_id:

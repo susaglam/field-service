@@ -55,8 +55,9 @@ class FSMPersonSkill(models.Model):
             if record.skill_id not in record.skill_type_id.skill_ids:
                 raise ValidationError(
                     self.env._(
-                        "The skill '%(skill)s' \
-                        and skill type '%(skilltype)s' doesn't match",
+                        "Skill %(skill)s is not one of the skills of skill type "
+                        "%(skilltype)s. Pick a skill of that type, or add the skill "
+                        "to the type under Employees > Configuration > Skill Types.",
                         skill=record.skill_id.name,
                         skilltype=record.skill_type_id.name,
                     )
@@ -68,8 +69,8 @@ class FSMPersonSkill(models.Model):
             if record.skill_level_id not in record.skill_type_id.skill_level_ids:
                 raise ValidationError(
                     self.env._(
-                        "The skill level '%(skilllevel)s' \
-                        is not valid for skill type: '%(skilltype)s' ",
+                        "Level %(skilllevel)s is not a level of skill type "
+                        "%(skilltype)s. Pick one of that type's levels.",
                         skilllevel=record.skill_level_id.name,
                         skilltype=record.skill_type_id.name,
                     )

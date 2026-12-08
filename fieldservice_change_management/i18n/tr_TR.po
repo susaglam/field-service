@@ -92,11 +92,6 @@ msgid "Change Log Impact"
 msgstr "Değişiklik Kaydı Etkisi"
 
 #. module: fieldservice_change_management
-#: model:ir.actions.act_window,name:fieldservice_change_management.change_log_impact_action
-msgid "Change Log Impact Action"
-msgstr "Değişiklik Kaydı Etki Eylemi"
-
-#. module: fieldservice_change_management
 #: model:ir.model,name:fieldservice_change_management.model_change_log_stage
 #: model_terms:ir.ui.view,arch_db:fieldservice_change_management.change_log_stage_view_form
 msgid "Change Log Stage"
@@ -112,11 +107,6 @@ msgstr "Değişiklik Kaydı Etiketleri"
 #: model_terms:ir.ui.view,arch_db:fieldservice_change_management.change_log_type_view_form
 msgid "Change Log Type"
 msgstr "Değişiklik Kaydı Türü"
-
-#. module: fieldservice_change_management
-#: model:ir.actions.act_window,name:fieldservice_change_management.change_log_type_action
-msgid "Change Log Type Action"
-msgstr "Değişiklik Kaydı Tür Eylemi"
 
 #. module: fieldservice_change_management
 #: model_terms:ir.ui.view,arch_db:fieldservice_change_management.change_log_impact_view_form
@@ -377,6 +367,7 @@ msgstr "Etki"
 
 #. module: fieldservice_change_management
 #: model:ir.ui.menu,name:fieldservice_change_management.change_log_impact_menu
+#: model:ir.actions.act_window,name:fieldservice_change_management.change_log_impact_action
 msgid "Impacts"
 msgstr "Etkiler"
 
@@ -586,6 +577,7 @@ msgstr ""
 #. module: fieldservice_change_management
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log__tag_ids
 #: model:ir.ui.menu,name:fieldservice_change_management.change_log_tag_menu
+#: model:ir.actions.act_window,name:fieldservice_change_management.change_log_tag_action
 msgid "Tags"
 msgstr "Etiketler"
 
@@ -696,11 +688,6 @@ msgstr ""
 "kayıtları aşamaya göre gruplandığında boş olanlar dahil her aşama "
 "listelenir; aşamalar Değişiklik Kayıtları, Yapılandırma, Aşamalar altında "
 "tutulur."
-
-#. module: fieldservice_change_management
-#: model:ir.actions.act_window,name:fieldservice_change_management.change_log_tag_action
-msgid "tags"
-msgstr "etiketler"
 
 #. module: fieldservice_change_management
 #: model:ir.module.module,description:base.module_fieldservice_change_management
@@ -914,3 +901,63 @@ msgstr ""
 "değişikliklerini takip etmek için bu kayıt defterini kullanın. Her giriş bir"
 " aşama (Taslak → Devam Ediyor → Uygulandı), bir etki seviyesi, bir tür ve "
 "serbest metin açıklama içerir."
+
+#. module: fieldservice_change_management
+#: model:ir.actions.act_window,name:fieldservice_change_management.change_log_type_action
+msgid "Change Types"
+msgstr "Değişiklik Türleri"
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_type_action
+msgid ""
+"Change types say what kind of change was made, e.g. Installation, "
+"Configuration or Repair."
+msgstr ""
+"Değişiklik türleri, ne tür bir değişiklik yapıldığını söyler, örn. Kurulum, "
+"Yapılandırma veya Tamir."
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_type_action
+msgid "Create a change type"
+msgstr "Bir değişiklik türü oluşturun"
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_stage_action
+msgid "Create a stage"
+msgstr "Bir aşama oluşturun"
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_tag_action
+msgid "Create a tag"
+msgstr "Bir etiket oluşturun"
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_impact_action
+msgid "Create an impact level"
+msgstr "Bir etki düzeyi oluşturun"
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_impact_action
+msgid ""
+"Impact levels rate how much a change affects the location or the customer, "
+"e.g. Low, Medium, High."
+msgstr ""
+"Etki düzeyleri, bir değişikliğin konumu ya da müşteriyi ne kadar "
+"etkilediğini derecelendirir, örn. Düşük, Orta, Yüksek."
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_stage_action
+msgid ""
+"Stages are the steps a change log goes through, e.g. Planned, Active, Done."
+msgstr ""
+"Aşamalar, bir değişiklik kaydının geçtiği adımlardır, örn. Planlandı, Etkin,"
+" Bitti."
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_tag_action
+msgid ""
+"Tags are free labels to group and find change logs, e.g. Plumbing or "
+"Electrical."
+msgstr ""
+"Etiketler, değişiklik kayıtlarını gruplamak ve bulmak için serbest "
+"etiketlerdir, örn. Tesisat veya Elektrik."

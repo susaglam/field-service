@@ -39,9 +39,14 @@
     </record>
 
     <record id="change_log_impact_action" model="ir.actions.act_window">
-        <field name="name">Change Log Impact Action</field>
+        <field name="name">Impacts</field>
         <field name="res_model">change.log.impact</field>
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an impact level</p>
+            <p
+            >Impact levels rate how much a change affects the location or the customer, e.g. Low, Medium, High.</p>
+        </field>
     </record>
 
     <menuitem

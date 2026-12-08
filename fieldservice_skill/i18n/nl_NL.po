@@ -239,26 +239,6 @@ msgstr ""
 "Medewerkervaardigheden vat ze per medewerker samen."
 
 #. module: fieldservice_skill
-#. odoo-python
-#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
-msgid ""
-"The skill '%(skill)s'                         and skill type '%(skilltype)s'"
-" doesn't match"
-msgstr ""
-"De vaardigheid '%(skill)s' en vaardigheidstype '%(skilltype)s' komen niet "
-"overeen"
-
-#. module: fieldservice_skill
-#. odoo-python
-#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
-msgid ""
-"The skill level '%(skilllevel)s'                         is not valid for "
-"skill type: '%(skilltype)s' "
-msgstr ""
-"Het vaardigheidsniveau '%(skilllevel)s' is niet geldig voor "
-"vaardigheidstype: '%(skilltype)s' "
-
-#. module: fieldservice_skill
 #: model:ir.actions.act_window,name:fieldservice_skill.action_fsm_person_skill_report
 #: model:ir.ui.menu,name:fieldservice_skill.menu_fsm_person_skill_reporting
 #: model_terms:ir.ui.view,arch_db:fieldservice_skill.fsm_person_skill_form
@@ -441,3 +421,25 @@ msgstr "Beheer de vaardigheden van uw buitendienstmedewerkers"
 #: model:ir.model.constraint,message:fieldservice_skill.constraint_fsm_person_skill_person_skill_uniq
 msgid "This person already has that skill!"
 msgstr "Deze medewerker heeft die vaardigheid al!"
+
+#. module: fieldservice_skill
+#. odoo-python
+#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
+msgid ""
+"Level %(skilllevel)s is not a level of skill type %(skilltype)s. Pick one of"
+" that type's levels."
+msgstr ""
+"Niveau %(skilllevel)s is geen niveau van vaardigheidstype %(skilltype)s. "
+"Kies een van de niveaus van dat type."
+
+#. module: fieldservice_skill
+#. odoo-python
+#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
+msgid ""
+"Skill %(skill)s is not one of the skills of skill type %(skilltype)s. Pick a"
+" skill of that type, or add the skill to the type under Employees > "
+"Configuration > Skill Types."
+msgstr ""
+"Vaardigheid %(skill)s hoort niet bij vaardigheidstype %(skilltype)s. Kies "
+"een vaardigheid van dat type, of voeg de vaardigheid toe aan het type onder "
+"Werknemers > Configuratie > Vaardigheidstypes."

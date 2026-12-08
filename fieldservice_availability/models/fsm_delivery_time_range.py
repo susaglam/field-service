@@ -47,5 +47,9 @@ class FSMDeliveryTimeRange(models.Model):
         for record in self:
             if record.start_time >= record.end_time:
                 raise ValidationError(
-                    self.env._("The start time must be earlier than the end time.")
+                    self.env._(
+                        "A delivery time range starts before it ends, e.g. 08:00 "
+                        "to 12:00; %(range)s does not.",
+                        range=record.name,
+                    )
                 )

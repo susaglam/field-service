@@ -10,7 +10,7 @@
     "author": "Pavlov Media, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/field-service",
     "category": "Field Service",
-    "version": "20.0.1.0.7",
+    "version": "20.0.1.0.8",
     "license": "AGPL-3",
     "depends": [
         "fieldservice",

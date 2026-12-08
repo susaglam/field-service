@@ -11,3 +11,4 @@ from . import test_fsm_category
 from . import test_res_partner
 from . import test_fsm_order_access
 from . import test_ui
+from . import test_fsm_stage

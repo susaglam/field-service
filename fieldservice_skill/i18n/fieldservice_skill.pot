@@ -371,22 +371,6 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_skill
-#. odoo-python
-#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
-msgid ""
-"The skill '%(skill)s'                         and skill type '%(skilltype)s'"
-" doesn't match"
-msgstr ""
-
-#. module: fieldservice_skill
-#. odoo-python
-#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
-msgid ""
-"The skill level '%(skilllevel)s'                         is not valid for "
-"skill type: '%(skilltype)s' "
-msgstr ""
-
-#. module: fieldservice_skill
 #: model:ir.model.constraint,message:fieldservice_skill.constraint_fsm_person_skill_person_skill_uniq
 msgid "This person already has that skill!"
 msgstr ""
@@ -403,4 +387,21 @@ msgstr ""
 #. module: fieldservice_skill
 #: model_terms:ir.actions.act_window,help:fieldservice_skill.action_fsm_person_skill_report
 msgid "Worker Skills Report"
+msgstr ""
+
+#. module: fieldservice_skill
+#. odoo-python
+#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
+msgid ""
+"Level %(skilllevel)s is not a level of skill type %(skilltype)s. Pick one of"
+" that type's levels."
+msgstr ""
+
+#. module: fieldservice_skill
+#. odoo-python
+#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
+msgid ""
+"Skill %(skill)s is not one of the skills of skill type %(skilltype)s. Pick a"
+" skill of that type, or add the skill to the type under Employees > "
+"Configuration > Skill Types."
 msgstr ""

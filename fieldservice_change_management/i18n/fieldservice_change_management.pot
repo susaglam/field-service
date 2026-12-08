@@ -246,11 +246,6 @@ msgid "Change Log Impact"
 msgstr ""
 
 #. module: fieldservice_change_management
-#: model:ir.actions.act_window,name:fieldservice_change_management.change_log_impact_action
-msgid "Change Log Impact Action"
-msgstr ""
-
-#. module: fieldservice_change_management
 #: model:ir.model,name:fieldservice_change_management.model_change_log_stage
 #: model_terms:ir.ui.view,arch_db:fieldservice_change_management.change_log_stage_view_form
 msgid "Change Log Stage"
@@ -265,11 +260,6 @@ msgstr ""
 #: model:ir.model,name:fieldservice_change_management.model_change_log_type
 #: model_terms:ir.ui.view,arch_db:fieldservice_change_management.change_log_type_view_form
 msgid "Change Log Type"
-msgstr ""
-
-#. module: fieldservice_change_management
-#: model:ir.actions.act_window,name:fieldservice_change_management.change_log_type_action
-msgid "Change Log Type Action"
 msgstr ""
 
 #. module: fieldservice_change_management
@@ -513,6 +503,7 @@ msgstr ""
 
 #. module: fieldservice_change_management
 #: model:ir.ui.menu,name:fieldservice_change_management.change_log_impact_menu
+#: model:ir.actions.act_window,name:fieldservice_change_management.change_log_impact_action
 msgid "Impacts"
 msgstr ""
 
@@ -727,6 +718,7 @@ msgstr ""
 #. module: fieldservice_change_management
 #: model:ir.model.fields,field_description:fieldservice_change_management.field_change_log__tag_ids
 #: model:ir.ui.menu,name:fieldservice_change_management.change_log_tag_menu
+#: model:ir.actions.act_window,name:fieldservice_change_management.change_log_tag_action
 msgid "Tags"
 msgstr ""
 
@@ -836,6 +828,53 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_change_management
-#: model:ir.actions.act_window,name:fieldservice_change_management.change_log_tag_action
-msgid "tags"
+#: model:ir.actions.act_window,name:fieldservice_change_management.change_log_type_action
+msgid "Change Types"
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_type_action
+msgid ""
+"Change types say what kind of change was made, e.g. Installation, "
+"Configuration or Repair."
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_type_action
+msgid "Create a change type"
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_stage_action
+msgid "Create a stage"
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_tag_action
+msgid "Create a tag"
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_impact_action
+msgid "Create an impact level"
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_impact_action
+msgid ""
+"Impact levels rate how much a change affects the location or the customer, "
+"e.g. Low, Medium, High."
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_stage_action
+msgid ""
+"Stages are the steps a change log goes through, e.g. Planned, Active, Done."
+msgstr ""
+
+#. module: fieldservice_change_management
+#: model_terms:ir.actions.act_window,help:fieldservice_change_management.change_log_tag_action
+msgid ""
+"Tags are free labels to group and find change logs, e.g. Plumbing or "
+"Electrical."
 msgstr ""

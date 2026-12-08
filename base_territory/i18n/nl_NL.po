@@ -320,3 +320,63 @@ msgstr "Postcode"
 #: model:ir.model,name:base_territory.model_res_branch
 msgid "branch"
 msgstr "filiaal"
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_branch
+msgid ""
+"A branch groups territories inside a district, e.g. North-East in district "
+"North, with its own manager. A territory names its branch; district and "
+"region follow from it."
+msgstr ""
+"Een filiaal groepeert gebieden binnen een district, bijv. Noordoost in "
+"district Noord, met een eigen manager. Een gebied noemt zijn filiaal; "
+"district en regio volgen daaruit."
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_district
+msgid ""
+"A district groups branches inside a region, e.g. North in region Benelux. A "
+"branch names its district."
+msgstr ""
+"Een district groepeert filialen binnen een regio, bijv. Noord in regio "
+"Benelux. Een filiaal noemt zijn district."
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_region
+msgid ""
+"A region is the top of the territory hierarchy: region, district, branch, "
+"territory. For example Benelux."
+msgstr ""
+"Een regio is de top van de gebiedsindeling: regio, district, filiaal, "
+"gebied. Bijvoorbeeld Benelux."
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_territory
+msgid ""
+"A territory is the area a team or a worker serves, e.g. Utrecht, defined by "
+"ZIP codes or countries. Service locations and workers are assigned to "
+"territories."
+msgstr ""
+"Een gebied is het werkgebied van een team of medewerker, bijv. Utrecht, "
+"vastgelegd met postcodes of landen. Servicelocaties en medewerkers worden "
+"aan gebieden toegewezen."
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_branch
+msgid "Create a branch"
+msgstr "Maak een filiaal aan"
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_district
+msgid "Create a district"
+msgstr "Maak een district aan"
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_region
+msgid "Create a region"
+msgstr "Maak een regio aan"
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_territory
+msgid "Create a territory"
+msgstr "Maak een gebied aan"

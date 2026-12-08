@@ -320,3 +320,63 @@ msgid ""
 msgstr ""
 "Bu modülle saha servisi ya da satış için sahaları, şubeleri, ilçeleri ve "
 "bölgeleri tanımlarsınız."
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_branch
+msgid ""
+"A branch groups territories inside a district, e.g. North-East in district "
+"North, with its own manager. A territory names its branch; district and "
+"region follow from it."
+msgstr ""
+"Şube, bir ilçe içindeki sahaları kendi yöneticisiyle bir araya getirir, örn."
+" Kuzey ilçesinde Kuzeydoğu. Saha şubesini belirtir; ilçe ve bölge ondan "
+"gelir."
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_district
+msgid ""
+"A district groups branches inside a region, e.g. North in region Benelux. A "
+"branch names its district."
+msgstr ""
+"İlçe, bir bölge içindeki şubeleri gruplar, örn. Benelüks bölgesinde Kuzey. "
+"Şube ilçesini belirtir."
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_region
+msgid ""
+"A region is the top of the territory hierarchy: region, district, branch, "
+"territory. For example Benelux."
+msgstr ""
+"Bölge, saha hiyerarşisinin en üstüdür: bölge, ilçe, şube, saha. Örneğin "
+"Benelüks."
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_territory
+msgid ""
+"A territory is the area a team or a worker serves, e.g. Utrecht, defined by "
+"ZIP codes or countries. Service locations and workers are assigned to "
+"territories."
+msgstr ""
+"Saha, bir ekibin ya da çalışanın hizmet verdiği alandır, örn. Utrecht; posta"
+" kodları veya ülkelerle tanımlanır. Servis konumları ve çalışanlar sahalara "
+"atanır."
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_branch
+msgid "Create a branch"
+msgstr "Bir şube oluşturun"
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_district
+msgid "Create a district"
+msgstr "Bir ilçe oluşturun"
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_region
+msgid "Create a region"
+msgstr "Bir bölge oluşturun"
+
+#. module: base_territory
+#: model_terms:ir.actions.act_window,help:base_territory.action_res_territory
+msgid "Create a territory"
+msgstr "Bir saha oluşturun"

@@ -236,12 +236,6 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_availability
-#. odoo-python
-#: code:addons/fieldservice_availability/models/fsm_delivery_time_range.py:0
-msgid "The start time must be earlier than the end time."
-msgstr "L'hora d'inici ha de ser anterior a l'hora de finalització."
-
-#. module: fieldservice_availability
 #: model:ir.module.module,description:base.module_fieldservice_availability
 msgid ""
 ".. image:: https://odoo-community.org/readme-banner-image\n"
@@ -391,4 +385,12 @@ msgid ""
 "Time of day this delivery slot ends, e.g. 12:00 for the morning slot 08:00 -"
 " 12:00 and 17:00 for the afternoon slot 12:00 - 17:00. Must be later than "
 "the start time; slots may overlap."
+msgstr ""
+
+#. module: fieldservice_availability
+#. odoo-python
+#: code:addons/fieldservice_availability/models/fsm_delivery_time_range.py:0
+msgid ""
+"A delivery time range starts before it ends, e.g. 08:00 to 12:00; %(range)s "
+"does not."
 msgstr ""

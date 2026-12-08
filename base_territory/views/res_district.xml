@@ -42,5 +42,10 @@
         <field name="res_model">res.district</field>
         <field name="view_id" ref="res_district_tree_view" />
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a district</p>
+            <p
+            >A district groups branches inside a region, e.g. North in region Benelux. A branch names its district.</p>
+        </field>
     </record>
 </odoo>

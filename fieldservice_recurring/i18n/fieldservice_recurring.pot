@@ -16,12 +16,6 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: fieldservice_recurring
-#. odoo-python
-#: code:addons/fieldservice_recurring/models/fsm_frequency.py:0
-msgid "'Day of Month must be between 1 and 31"
-msgstr ""
-
-#. module: fieldservice_recurring
 #: model:ir.module.module,description:base.module_fieldservice_recurring
 msgid ""
 ".. image:: https://odoo-community.org/readme-banner-image\n"
@@ -869,12 +863,6 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_recurring
-#. odoo-python
-#: code:addons/fieldservice_recurring/models/fsm_frequency.py:0
-msgid "Position must be between -366 and 366"
-msgstr ""
-
-#. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__rating_ids
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency_set__rating_ids
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_recurring__rating_ids
@@ -1380,4 +1368,32 @@ msgstr ""
 #. module: fieldservice_recurring
 #: model:ir.model.fields.selection,name:fieldservice_recurring.selection__fsm_frequency__interval_type__yearly
 msgid "Yearly"
+msgstr ""
+
+#. module: fieldservice_recurring
+#: model_terms:ir.actions.act_window,help:fieldservice_recurring.action_recurring_list
+msgid ""
+"A recurring order creates work orders on a schedule, e.g. a yearly boiler "
+"check. The recurring orders of this team are listed here."
+msgstr ""
+
+#. module: fieldservice_recurring
+#. odoo-python
+#: code:addons/fieldservice_recurring/models/fsm_frequency.py:0
+msgid ""
+"By Position must be between -365 and 365, e.g. 1 for the first matching day "
+"of the period and -1 for the last; it is %(position)s."
+msgstr ""
+
+#. module: fieldservice_recurring
+#. odoo-python
+#: code:addons/fieldservice_recurring/models/fsm_frequency.py:0
+msgid ""
+"Day of Month must be between 1 and 31; it is %(day)s. A month without that "
+"day is skipped (31 runs in seven months only)."
+msgstr ""
+
+#. module: fieldservice_recurring
+#: model_terms:ir.actions.act_window,help:fieldservice_recurring.action_recurring_list
+msgid "No recurring orders for this team yet"
 msgstr ""

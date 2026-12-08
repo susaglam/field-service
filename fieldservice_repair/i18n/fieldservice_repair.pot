@@ -178,12 +178,6 @@ msgid "Display Name"
 msgstr ""
 
 #. module: fieldservice_repair
-#. odoo-python
-#: code:addons/fieldservice_repair/models/fsm_order.py:0
-msgid "Equipments must be set to create Repair Orders."
-msgstr ""
-
-#. module: fieldservice_repair
 #: model:ir.module.module,shortdesc:base.module_fieldservice_repair
 msgid "Field Service - Repair"
 msgstr ""
@@ -271,4 +265,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/fieldservice_repair/models/fsm_order.py:0
 msgid "id"
+msgstr ""
+
+#. module: fieldservice_repair
+#. odoo-python
+#: code:addons/fieldservice_repair/models/fsm_order.py:0
+msgid ""
+"%(order)s is a repair, and a repair order is made for each piece of "
+"equipment on it. Add the equipment to repair to the order."
 msgstr ""

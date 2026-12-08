@@ -81,7 +81,7 @@ class TestFSMRepairCommon(TransactionCase):
     def test_fsm_repair_order_fails_if_no_equipment(self):
         with self.assertRaisesRegex(
             ValidationError,
-            "Equipments must be set to create Repair Orders.",
+            "Add the equipment to repair to the order.",
         ):
             order_vals = self._prepare_fsm_order_vals(self.equipment_1)
             order_vals.pop("equipment_ids")

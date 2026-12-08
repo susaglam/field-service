@@ -136,7 +136,13 @@ class FSMRouteDayRoute(models.Model):
         if teams:
             return teams
         else:
-            raise ValidationError(self.env._("You must create a FSM team first."))
+            raise ValidationError(
+                self.env._(
+                    "There is no field service team for this company yet, and every "
+                    "order needs one. Create a team under Field Service > "
+                    "Configuration > Teams."
+                )
+            )
 
     def _default_stage_id(self):
         return self.env["fsm.stage"].search(
@@ -205,7 +211,9 @@ class FSMRouteDayRoute(models.Model):
                 if day.id not in rec.route_id.day_ids.ids:
                     raise ValidationError(
                         self.env._(
-                            "The route %(route_name)s does not run on %(name)s!",
+                            "Route %(route_name)s does not run on %(name)s. Pick a "
+                            "date on one of its days, or add %(name)s to the route's "
+                            "days.",
                             route_name=rec.route_id.name,
                             name=day.name,
                         )
@@ -219,8 +227,13 @@ class FSMRouteDayRoute(models.Model):
             if rec.route_id and rec.max_order and rec.order_count > rec.max_order:
                 raise ValidationError(
                     self.env._(
-                        "The day route is exceeding the maximum number of "
-                        "orders of the route."
+                        "Day route %(dayroute)s would hold %(count)s orders; its "
+                        "route allows %(max)s (Maximum Orders). Plan the order on "
+                        "another day or worker, or raise the route's Maximum Orders "
+                        "(0 means no limit).",
+                        dayroute=rec.name,
+                        count=rec.order_count,
+                        max=rec.max_order,
                     )
                 )
 

@@ -112,12 +112,6 @@ msgid "Name"
 msgstr "Nombre"
 
 #. module: fieldservice_size
-#. odoo-python
-#: code:addons/fieldservice_size/models/fsm_size.py:0
-msgid "Only one default order size per type is allowed."
-msgstr "Solo se permite un tamaño de pedido predeterminado por tipo."
-
-#. module: fieldservice_size
 #: model:ir.model.constraint,message:fieldservice_size.constraint_fsm_location_size_one_size_per_location
 msgid "Only one size of same type allowed per location"
 msgstr "Solo se permite un tamaño del mismo tipo por ubicación"
@@ -375,4 +369,12 @@ msgid ""
 "Which size this line measures, chosen from Configuration, Sizes; its unit "
 "and order type come from that size. Each size can appear only once per "
 "location."
+msgstr ""
+
+#. module: fieldservice_size
+#. odoo-python
+#: code:addons/fieldservice_size/models/fsm_size.py:0
+msgid ""
+"Order type %(type)s already has an order size: %(size)s. Untick 'Is the "
+"Order Size?' on one of them."
 msgstr ""

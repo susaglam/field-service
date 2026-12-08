@@ -17,12 +17,6 @@ msgstr ""
 "X-Generator: Weblate 4.14.1\n"
 
 #. module: fieldservice_recurring
-#. odoo-python
-#: code:addons/fieldservice_recurring/models/fsm_frequency.py:0
-msgid "'Day of Month must be between 1 and 31"
-msgstr "'El día del mes debe ser entre 1 y 31"
-
-#. module: fieldservice_recurring
 #: model_terms:ir.ui.view,arch_db:fieldservice_recurring.view_fsm_order_form
 msgid "<span class=\"o_stat_text\">Recurring Order</span>"
 msgstr "<span class=\"o_stat_text\">Pedido Recurrente</span>"
@@ -674,12 +668,6 @@ msgid ""
 " Cancelled orders do not count toward Maximum Orders, and Suspend cancels "
 "the ones not yet closed."
 msgstr ""
-
-#. module: fieldservice_recurring
-#. odoo-python
-#: code:addons/fieldservice_recurring/models/fsm_frequency.py:0
-msgid "Position must be between -366 and 366"
-msgstr "La posición debe estar entre -366 y 366"
 
 #. module: fieldservice_recurring
 #: model:ir.model.fields,field_description:fieldservice_recurring.field_fsm_frequency__rating_ids
@@ -1405,3 +1393,31 @@ msgstr "Icono de Material Symbols, por ejemplo, checklist"
 #: model:ir.model.fields,help:fieldservice_recurring.field_fsm_recurring__state
 msgid "State. Current state of the record."
 msgstr "Estado. Estado actual del registro."
+
+#. module: fieldservice_recurring
+#: model_terms:ir.actions.act_window,help:fieldservice_recurring.action_recurring_list
+msgid ""
+"A recurring order creates work orders on a schedule, e.g. a yearly boiler "
+"check. The recurring orders of this team are listed here."
+msgstr ""
+
+#. module: fieldservice_recurring
+#. odoo-python
+#: code:addons/fieldservice_recurring/models/fsm_frequency.py:0
+msgid ""
+"By Position must be between -365 and 365, e.g. 1 for the first matching day "
+"of the period and -1 for the last; it is %(position)s."
+msgstr ""
+
+#. module: fieldservice_recurring
+#. odoo-python
+#: code:addons/fieldservice_recurring/models/fsm_frequency.py:0
+msgid ""
+"Day of Month must be between 1 and 31; it is %(day)s. A month without that "
+"day is skipped (31 runs in seven months only)."
+msgstr ""
+
+#. module: fieldservice_recurring
+#: model_terms:ir.actions.act_window,help:fieldservice_recurring.action_recurring_list
+msgid "No recurring orders for this team yet"
+msgstr ""

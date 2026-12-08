@@ -34,9 +34,7 @@ class TestFSMSize(TransactionCase):
                     "is_order_size": True,
                 }
             )
-        self.assertEqual(
-            e.exception.args[0], "Only one default order size per type is allowed."
-        )
+        self.assertIn("already has an order size", e.exception.args[0])
 
     def test_order_onchange_location(self):
         self.Location_size.create(
@@ -79,3 +77,21 @@ class TestFSMSize(TransactionCase):
             ]
         )
         self.assertEqual(orders.mapped("size_value"), [24.5, 12.0])
+
+    def test_order_sizes_of_several_types_at_once(self):
+        """Saving the order sizes of two types in one go is allowed; the check
+        read self as one record and raised "Expected singleton"."""
+        type_b = self.env["fsm.order.type"].create({"name": "Type B"})
+        type_c = self.env["fsm.order.type"].create({"name": "Type C"})
+        sizes = self.Size.create(
+            [
+                {
+                    "name": f"Size {order_type.name}",
+                    "type_id": order_type.id,
+                    "uom_id": self.UOM.id,
+                    "is_order_size": True,
+                }
+                for order_type in type_b | type_c
+            ]
+        )
+        self.assertEqual(len(sizes), 2)

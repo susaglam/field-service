@@ -116,12 +116,6 @@ msgid "Name"
 msgstr "Ad"
 
 #. module: fieldservice_size
-#. odoo-python
-#: code:addons/fieldservice_size/models/fsm_size.py:0
-msgid "Only one default order size per type is allowed."
-msgstr "Tür başına yalnızca bir varsayılan sipariş büyüklüğüne izin verilir."
-
-#. module: fieldservice_size
 #: model:ir.model.fields,help:fieldservice_size.field_fsm_size__parent_id
 msgid ""
 "Optional broader size this one belongs under, to keep a long list of sizes "
@@ -395,3 +389,13 @@ msgstr ""
 "Bu satırın hangi büyüklüğü ölçtüğü, Yapılandırma, Büyüklükler listesinden "
 "seçilir; birim ve sipariş türü o büyüklükten gelir. Her büyüklük bir konumda"
 " yalnızca bir kez olabilir."
+
+#. module: fieldservice_size
+#. odoo-python
+#: code:addons/fieldservice_size/models/fsm_size.py:0
+msgid ""
+"Order type %(type)s already has an order size: %(size)s. Untick 'Is the "
+"Order Size?' on one of them."
+msgstr ""
+"%(type)s sipariş türünün zaten bir sipariş büyüklüğü var: %(size)s. Birinde "
+"'Sipariş Büyüklüğü mü?' işaretini kaldırın."

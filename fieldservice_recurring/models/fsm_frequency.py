@@ -243,7 +243,14 @@ class FSMFrequency(models.Model):
         for rec in self:
             if rec.use_setpos:
                 if not (-366 < rec.set_pos < 366):
-                    raise UserError(self.env._("Position must be between -366 and 366"))
+                    raise UserError(
+                        self.env._(
+                            "By Position must be between -365 and 365, e.g. 1 for the "
+                            "first matching day of the period and -1 for the last; "
+                            "it is %(position)s.",
+                            position=rec.set_pos,
+                        )
+                    )
 
     @api.constrains("month_day")
     def _check_month_day(self):
@@ -251,7 +258,12 @@ class FSMFrequency(models.Model):
             if rec.use_bymonthday:
                 if not (1 <= rec.month_day <= 31):
                     raise UserError(
-                        self.env._("'Day of Month must be between 1 and 31")
+                        self.env._(
+                            "Day of Month must be between 1 and 31; it is %(day)s. "
+                            "A month without that day is skipped (31 runs in seven "
+                            "months only).",
+                            day=rec.month_day,
+                        )
                     )
 
     def _get_rrule(self, dtstart=None, until=None, tz=None):

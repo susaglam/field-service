@@ -33,5 +33,10 @@
         <field name="res_model">fsm.order.type</field>
         <field name="view_id" ref="fsm_order_type_list_view" />
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an order type</p>
+            <p
+            >An order type sorts work orders by the kind of work, e.g. Installation, Repair or Maintenance. Its Type decides which built-in flow the orders follow.</p>
+        </field>
     </record>
 </odoo>

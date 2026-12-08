@@ -3,7 +3,7 @@
 
 {
     "name": "Fieldservice Availability",
-    "version": "20.0.1.0.1",
+    "version": "20.0.1.0.2",
     "summary": "Provides models for defining blackout days, stress days, "
     "and delivery time ranges for FSM availability management.",
     "category": "Field Service",

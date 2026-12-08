@@ -5,6 +5,13 @@
         <field name="context">{}</field>
         <field name="view_mode">list,form</field>
         <field name="domain">[('team_id', '=', active_id)]</field>
+        <field name="help" type="html">
+            <p
+                class="o_view_nocontent_smiling_face"
+            >No recurring orders for this team yet</p>
+            <p
+            >A recurring order creates work orders on a schedule, e.g. a yearly boiler check. The recurring orders of this team are listed here.</p>
+        </field>
     </record>
     <record model="ir.ui.view" id="view_team_kanban_recurring">
         <field name="model">fsm.team</field>

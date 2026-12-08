@@ -4,7 +4,7 @@
 {
     "name": "Field Service Recurring Work Orders",
     "summary": "Manage recurring Field Service orders",
-    "version": "20.0.1.2.5",
+    "version": "20.0.1.2.6",
     "category": "Field Service",
     "author": "Brian McMaster, "
     "Open Source Integrators, "

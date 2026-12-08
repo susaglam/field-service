@@ -236,7 +236,14 @@ class SaleOrder(models.Model):
             for sol in self.order_line.filtered(lambda x: not x.display_type)
         ):
             if not self.fsm_location_id:
-                raise ValidationError(self.env._("FSM Location must be set"))
+                raise ValidationError(
+                    self.env._(
+                        "%(order)s has products that create field service orders, "
+                        "but no Service Location. Set the Service Location (under "
+                        "the delivery address) and confirm again.",
+                        order=self.name,
+                    )
+                )
             self._field_service_generation_as_system()
         return result
 

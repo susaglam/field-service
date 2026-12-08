@@ -5,6 +5,11 @@
         <field name="view_mode">kanban,list,form,calendar</field>
         <field name="context">{'default_team_id': active_id}</field>
         <field name="domain">[('team_id', '=', active_id)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No orders for this team yet</p>
+            <p
+            >Orders assigned to this team are listed here. An order created here is assigned to the team.</p>
+        </field>
     </record>
     <record id="view_team_form" model="ir.ui.view">
         <field name="name">fsm.team.form</field>
@@ -252,6 +257,11 @@
         <field name="res_model">fsm.team</field>
         <field name="view_mode">kanban,form</field>
         <field name="view_id" ref="view_team_kanban" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a team</p>
+            <p
+            >A team groups the work of one crew, e.g. Plumbing Crew A. Its card counts the team's open orders by state; click a number to open them.</p>
+        </field>
     </record>
     <record id="action_team_settings" model="ir.actions.act_window">
         <field name="name">Teams</field>

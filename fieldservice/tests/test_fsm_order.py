@@ -85,7 +85,7 @@ class TestFSMOrder(TransactionCase):
             }
         )
         with self.assertRaisesRegex(
-            ValidationError, "You must create an FSM team first."
+            ValidationError, "There is no field service team for this company"
         ):
             Form(self.Order.with_company(company), view=view_id)
 
@@ -363,7 +363,7 @@ class TestFSMOrder(TransactionCase):
         Instead, it should go through the "Complete" button (action_complete).
         """
         # Can't move to completed directly
-        with self.assertRaisesRegex(UserError, "Cannot move to completed from Kanban"):
+        with self.assertRaisesRegex(UserError, "Complete an order with its Complete"):
             self.order.stage_id = self.stage1
         # Instead, it should go through the "Complete" button (action_complete).
         self.order.action_complete()

@@ -444,12 +444,6 @@ msgid "Team"
 msgstr "Team"
 
 #. module: fieldservice_route
-#. odoo-python
-#: code:addons/fieldservice_route/models/fsm_route_dayroute.py:0
-msgid "The day route is exceeding the maximum number of orders of the route."
-msgstr "De dagroute overschrijdt het maximum aantal orders van de route."
-
-#. module: fieldservice_route
 #: model:ir.model.fields,help:fieldservice_route.field_fsm_stage__stage_type
 msgid ""
 "The kind of record this stage is for: orders, equipment, locations or "
@@ -459,12 +453,6 @@ msgstr ""
 "Voor welk soort record deze fase is: werkbonnen, apparatuur, locaties of "
 "medewerkers; Buitendienst - Routes voegt dagroutes toe. Elk soort heeft zijn"
 " eigen reeks fases."
-
-#. module: fieldservice_route
-#. odoo-python
-#: code:addons/fieldservice_route/models/fsm_route_dayroute.py:0
-msgid "The route %(route_name)s does not run on %(name)s!"
-msgstr "De route %(route_name)s rijdt niet op %(name)s!"
 
 #. module: fieldservice_route
 #: model:ir.model.fields,help:fieldservice_route.field_fsm_location__fsm_route_id
@@ -551,12 +539,6 @@ msgstr ""
 "Waar deze dagroute eindigt, bijv. terug bij het magazijn. Ter referentie bij"
 " het plannen: Odoo gebruikt het niet om de stops te sorteren of reistijd te "
 "berekenen."
-
-#. module: fieldservice_route
-#. odoo-python
-#: code:addons/fieldservice_route/models/fsm_route_dayroute.py:0
-msgid "You must create a FSM team first."
-msgstr "U moet eerst een buitendienstteam aanmaken."
 
 #. module: fieldservice_route
 #: model_terms:ir.ui.view,arch_db:fieldservice_route.fsm_route_form
@@ -723,3 +705,51 @@ msgid ""
 msgstr ""
 "Hoeveel werkbonnen deze dagroute mag bevatten, overgenomen van 'Maximum "
 "orders' van de route; 0 betekent geen limiet."
+
+#. module: fieldservice_route
+#: model_terms:ir.actions.act_window,help:fieldservice_route.action_fsm_route_dayroute_dash
+msgid ""
+"A day route is one worker's round on one date. It is made by itself when an "
+"order at a location on a route gets a worker and a scheduled start."
+msgstr ""
+"Een dagroute is de ronde van één medewerker op één datum. Hij ontstaat "
+"vanzelf zodra een order op een locatie aan een route een medewerker en een "
+"geplande start krijgt."
+
+#. module: fieldservice_route
+#. odoo-python
+#: code:addons/fieldservice_route/models/fsm_route_dayroute.py:0
+msgid ""
+"Day route %(dayroute)s would hold %(count)s orders; its route allows %(max)s"
+" (Maximum Orders). Plan the order on another day or worker, or raise the "
+"route's Maximum Orders (0 means no limit)."
+msgstr ""
+"Dagroute %(dayroute)s zou %(count)s orders bevatten; de route staat er "
+"%(max)s toe (Maximum orders). Plan de order op een andere dag of bij een "
+"andere medewerker, of verhoog het Maximum orders van de route (0 betekent "
+"geen limiet)."
+
+#. module: fieldservice_route
+#: model_terms:ir.actions.act_window,help:fieldservice_route.action_fsm_route_dayroute_dash
+msgid "No day routes yet"
+msgstr "Nog geen dagroutes"
+
+#. module: fieldservice_route
+#. odoo-python
+#: code:addons/fieldservice_route/models/fsm_route_dayroute.py:0
+msgid ""
+"Route %(route_name)s does not run on %(name)s. Pick a date on one of its "
+"days, or add %(name)s to the route's days."
+msgstr ""
+"Route %(route_name)s rijdt niet op %(name)s. Kies een datum op een van haar "
+"dagen, of voeg %(name)s toe aan de dagen van de route."
+
+#. module: fieldservice_route
+#. odoo-python
+#: code:addons/fieldservice_route/models/fsm_route_dayroute.py:0
+msgid ""
+"There is no field service team for this company yet, and every order needs "
+"one. Create a team under Field Service > Configuration > Teams."
+msgstr ""
+"Dit bedrijf heeft nog geen buitendienstteam, en elke order heeft er een "
+"nodig. Maak een team aan onder Buitendienst > Configuratie > Teams."

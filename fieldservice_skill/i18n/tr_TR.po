@@ -237,24 +237,6 @@ msgstr ""
 "bazında özetler."
 
 #. module: fieldservice_skill
-#. odoo-python
-#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
-msgid ""
-"The skill '%(skill)s'                         and skill type '%(skilltype)s'"
-" doesn't match"
-msgstr "'%(skill)s' becerisi ile '%(skilltype)s' beceri türü eşleşmiyor"
-
-#. module: fieldservice_skill
-#. odoo-python
-#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
-msgid ""
-"The skill level '%(skilllevel)s'                         is not valid for "
-"skill type: '%(skilltype)s' "
-msgstr ""
-"'%(skilllevel)s' beceri seviyesi '%(skilltype)s' beceri türü için geçerli "
-"değil "
-
-#. module: fieldservice_skill
 #: model:ir.actions.act_window,name:fieldservice_skill.action_fsm_person_skill_report
 #: model:ir.ui.menu,name:fieldservice_skill.menu_fsm_person_skill_reporting
 #: model_terms:ir.ui.view,arch_db:fieldservice_skill.fsm_person_skill_form
@@ -437,3 +419,25 @@ msgstr "Saha servis çalışanlarınızın becerilerini yönetin"
 #: model:ir.model.constraint,message:fieldservice_skill.constraint_fsm_person_skill_person_skill_uniq
 msgid "This person already has that skill!"
 msgstr "Bu kişi bu beceriye zaten sahip!"
+
+#. module: fieldservice_skill
+#. odoo-python
+#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
+msgid ""
+"Level %(skilllevel)s is not a level of skill type %(skilltype)s. Pick one of"
+" that type's levels."
+msgstr ""
+"%(skilllevel)s seviyesi %(skilltype)s beceri türünün bir seviyesi değil. O "
+"türün seviyelerinden birini seçin."
+
+#. module: fieldservice_skill
+#. odoo-python
+#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
+msgid ""
+"Skill %(skill)s is not one of the skills of skill type %(skilltype)s. Pick a"
+" skill of that type, or add the skill to the type under Employees > "
+"Configuration > Skill Types."
+msgstr ""
+"%(skill)s becerisi %(skilltype)s beceri türünün becerilerinden biri değil. O"
+" türden bir beceri seçin ya da beceriyi Çalışanlar > Ayarlar > Yetenek Türü "
+"altında türe ekleyin."

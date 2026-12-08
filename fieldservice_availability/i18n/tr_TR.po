@@ -242,12 +242,6 @@ msgstr ""
 "siparişler bu günlere planlanamaz. Bir gün birden fazla grupta yer alabilir."
 
 #. module: fieldservice_availability
-#. odoo-python
-#: code:addons/fieldservice_availability/models/fsm_delivery_time_range.py:0
-msgid "The start time must be earlier than the end time."
-msgstr "Başlangıç saati bitiş saatinden önce olmalıdır."
-
-#. module: fieldservice_availability
 #: model:ir.module.module,description:base.module_fieldservice_availability
 msgid ""
 ".. image:: https://odoo-community.org/readme-banner-image\n"
@@ -407,3 +401,13 @@ msgstr ""
 "Bu teslimat aralığının bittiği saat, ör. 08:00 - 12:00 sabah aralığı için "
 "12:00, 12:00 - 17:00 öğleden sonra aralığı için 17:00. Başlangıç saatinden "
 "sonra olmalıdır; aralıklar çakışabilir."
+
+#. module: fieldservice_availability
+#. odoo-python
+#: code:addons/fieldservice_availability/models/fsm_delivery_time_range.py:0
+msgid ""
+"A delivery time range starts before it ends, e.g. 08:00 to 12:00; %(range)s "
+"does not."
+msgstr ""
+"Teslimat zaman aralığı bitmeden önce başlar, örn. 08:00 - 12:00; %(range)s "
+"böyle değil."

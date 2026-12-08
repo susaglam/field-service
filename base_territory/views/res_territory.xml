@@ -50,5 +50,10 @@
         <field name="res_model">res.territory</field>
         <field name="view_id" ref="res_territory_tree_view" />
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a territory</p>
+            <p
+            >A territory is the area a team or a worker serves, e.g. Utrecht, defined by ZIP codes or countries. Service locations and workers are assigned to territories.</p>
+        </field>
     </record>
 </odoo>

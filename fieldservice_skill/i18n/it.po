@@ -207,26 +207,6 @@ msgid ""
 msgstr ""
 
 #. module: fieldservice_skill
-#. odoo-python
-#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
-msgid ""
-"The skill '%(skill)s'                         and skill type '%(skilltype)s'"
-" doesn't match"
-msgstr ""
-"L'abilità '%(skill)s'                         e il tipo abilità "
-"'%(skilltype)s' non corrispondono"
-
-#. module: fieldservice_skill
-#. odoo-python
-#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
-msgid ""
-"The skill level '%(skilllevel)s'                         is not valid for "
-"skill type: '%(skilltype)s' "
-msgstr ""
-"Il livello abilità '%(skilllevel)s'                         inon è valido "
-"per il tipo abilità: '%(skilltype)s' "
-
-#. module: fieldservice_skill
 #: model:ir.model.constraint,message:fieldservice_skill.constraint_fsm_person_skill_person_skill_uniq
 msgid "This person already has that skill!"
 msgstr "Questa persona ha già questa abilità!"
@@ -409,3 +389,20 @@ msgstr "Assistenza sul campo - Competenze"
 #: model:ir.module.module,summary:base.module_fieldservice_skill
 msgid "Manage your Field Service workers skills"
 msgstr "Gestisci le competenze dei tuoi lavoratori di assistenza sul campo"
+
+#. module: fieldservice_skill
+#. odoo-python
+#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
+msgid ""
+"Level %(skilllevel)s is not a level of skill type %(skilltype)s. Pick one of"
+" that type's levels."
+msgstr ""
+
+#. module: fieldservice_skill
+#. odoo-python
+#: code:addons/fieldservice_skill/models/fsm_person_skill.py:0
+msgid ""
+"Skill %(skill)s is not one of the skills of skill type %(skilltype)s. Pick a"
+" skill of that type, or add the skill to the type under Employees > "
+"Configuration > Skill Types."
+msgstr ""

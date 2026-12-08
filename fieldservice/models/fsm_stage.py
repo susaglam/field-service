@@ -1,6 +1,8 @@
 # Copyright (C) 2018 - TODAY, Open Source Integrators
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+import re
+
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -129,11 +131,16 @@ class FSMStage(models.Model):
 
     @api.constrains("custom_color")
     def _check_custom_color_hex_code(self):
-        if (
-            self.custom_color
-            and not self.custom_color.startswith("#")
-            or len(self.custom_color) != 7
-        ):
-            raise ValidationError(
-                self.env._("Color code should be Hex Code. Ex:-#FFFFFF")
-            )
+        # Per stage, and an empty colour is allowed: the old check ran
+        # len(False) when the colour was cleared (TypeError) and read self as
+        # one record.
+        for stage in self:
+            color = stage.custom_color
+            if color and not re.fullmatch(r"#[0-9A-Fa-f]{6}", color):
+                raise ValidationError(
+                    self.env._(
+                        "%(color)s is not a colour code. Use # and six hexadecimal "
+                        "digits, e.g. #FF8800 for orange.",
+                        color=color,
+                    )
+                )

@@ -43,7 +43,13 @@ class FSMOrder(models.Model):
         )
         if stage:
             return stage
-        raise ValidationError(self.env._("You must create an FSM order stage first."))
+        raise ValidationError(
+            self.env._(
+                "No field service order stage is the default one for this company, "
+                "so a new order has no stage to start in. Tick 'Is a default stage' "
+                "on an order stage under Field Service > Configuration > Stages."
+            )
+        )
 
     def _default_team_id(self):
         team = self.env["fsm.team"].search(
@@ -53,7 +59,13 @@ class FSMOrder(models.Model):
         )
         if team:
             return team
-        raise ValidationError(self.env._("You must create an FSM team first."))
+        raise ValidationError(
+            self.env._(
+                "There is no field service team for this company yet, and every "
+                "order needs one. Create a team under Field Service > "
+                "Configuration > Teams."
+            )
+        )
 
     @api.depends(
         "location_id",
@@ -441,7 +453,14 @@ class FSMOrder(models.Model):
             and stage_id == self.env.ref("fieldservice.fsm_stage_completed").id
             and not self._may_complete_by_write()
         ):
-            raise UserError(self.env._("Cannot move to completed from Kanban"))
+            raise UserError(
+                self.env._(
+                    "Complete an order with its Complete button. Moving it to "
+                    "Completed on the board or in the status bar would skip the "
+                    "checks that run on completion (required activities, stock "
+                    "transfers)."
+                )
+            )
         if len(self) > 1 and any(key in vals for key in SCHEDULE_FIELDS):
             # The part of the schedule that is not written (end, start or
             # duration) comes from each order's own values, so a schedule
@@ -464,8 +483,14 @@ class FSMOrder(models.Model):
     def _unlink_except_not_new(self):
         # E8140: raise from an ondelete hook, not from unlink() itself; same
         # rule (only orders still in the default stage), skipped on uninstall.
-        if not all(order.can_unlink() for order in self):
-            raise ValidationError(self.env._("You cannot delete this order."))
+        if blocked := self.filtered(lambda order: not order.can_unlink()):
+            raise ValidationError(
+                self.env._(
+                    "Only an order still in its first stage can be deleted; "
+                    "%(orders)s already moved on. Cancel it instead.",
+                    orders=", ".join(blocked.mapped("name")),
+                )
+            )
 
     def _calc_scheduled_dates(self, vals):
         """Calculate scheduled dates and duration"""

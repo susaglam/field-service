@@ -42,10 +42,22 @@ class FSMSize(models.Model):
 
     @api.constrains("is_order_size", "type_id")
     def _one_size_per_type(self):
-        size_count = self.search_count(
-            [("type_id", "=", self.type_id.id), ("is_order_size", "=", True)]
-        )
-        if size_count >= 2:
-            raise ValidationError(
-                self.env._("Only one default order size per type is allowed.")
+        # per size: the old check read self as one record (Expected
+        # singleton when several sizes were saved at once)
+        for size in self.filtered("is_order_size"):
+            others = self.search(
+                [
+                    ("type_id", "=", size.type_id.id),
+                    ("is_order_size", "=", True),
+                    ("id", "!=", size.id),
+                ]
             )
+            if others:
+                raise ValidationError(
+                    self.env._(
+                        "Order type %(type)s already has an order size: %(size)s. "
+                        "Untick 'Is the Order Size?' on one of them.",
+                        type=size.type_id.display_name,
+                        size=", ".join(others.mapped("name")),
+                    )
+                )
