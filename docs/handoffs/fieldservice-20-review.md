@@ -1,6 +1,6 @@
 # Devam noktası — fieldservice-20-review
 
-updated: 2026-12-08 · branch: 20.0 · written: by hand
+updated: 2026-12-10 · branch: 20.0 · written: by hand
 
 **State (2026-12-08):** owner orders "P1'i 20.0'a al ve push'la sonra sırayla devam et",
 then "tamam ocanin yeni ozelliklerini alabilirsin".
@@ -27,10 +27,10 @@ then "tamam ocanin yeni ozelliklerini alabilirsin".
 fieldservice_route_account change in the main checkout (fixes the 3 TestDayrouteAccount
 tests: payment counted when the wizard reconciles).
 
-**Next single step:** plan item F4 — deploy fieldservice 5.8.0, fieldservice_sale 1.4.0
-and fieldservice_sale_stock 1.1.2 to erp once the owner says yes (rehearse on a copy
-first, recipe in memory note deploy-field-service-fork.md). Second erp deploy done
-2026-12-08 13:00; erp runs b0ca7edcc for every installed fork module until then.
+**Next single step:** none pending in this lane. Third erp deploy done 2026-12-10 17:18
+(owner "canliya al"): fieldservice 5.8.0, \_sale 1.4.0, \_sale_stock 1.1.2 from
+e764437c0, rehearsed on a copy, 0 ERROR, 0 5xx. The other installed fork modules run
+b0ca7edcc (no change since).
 
 **Open owner decisions:**
 
@@ -38,8 +38,11 @@ first, recipe in memory note deploy-field-service-fork.md). Second erp deploy do
   T2.9.6(b)): install fieldservice_purchase + fieldservice_substatus on erp when the
   first real fitter starts working there, not now (0 workers, 0 orders).
 - Port fieldservice_timeline (needs OCA web_timeline 20.0 in the addons bundle).
-- Deploy F1 + F2 to erp (needs the owner's yes). The appointment confirmation module
-  stays off erp while cs_appointment_fieldservice confirms the home visits (two links).
+- The appointment confirmation module stays off erp while cs_appointment_fieldservice
+  confirms the home visits (two links to the customer).
+- The "Orders on Holidays" setting has no effect on erp: cs_fieldservice_base turns the
+  refusal off for good (it warns instead). Recommended to the cs lane: ship the setting
+  on instead of the override.
 - 20.0 rights: saving a location or worker writes its res.partner, which needs "Contact
   Creation" (base.group_partner_manager); the fork's dispatcher / manager groups do not
   imply it. Recommended: make group_fsm_dispatcher imply it, after checking erp's users.

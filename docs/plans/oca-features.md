@@ -1,7 +1,7 @@
 ---
 plan: fieldservice-oca-features
-status: active
-updated: 2026-12-08
+status: done
+updated: 2026-12-10
 superseded_by:
 ---
 
@@ -33,8 +33,12 @@ from `upstream/18.0` (rule: memory note oca-upstream-selective-port). Branch
       while `cs_appointment_fieldservice` confirms the home visits there (two links to
       the customer). Proof: `TEST_TAGS=/fieldservice_appointment_confirmation` —
       3dd4d8f59
-- [ ] F4 Live: deploy F1 + F2 to erp.badkamertien.nl after the owner says yes; F3 is not
-      installed.
+- [x] F4 Live: F1 + F2 deployed to erp.badkamertien.nl 2026-12-10 17:18 (owner: "canliya
+      al"), commit e764437c0: rehearsed on a copy (-u 26 s, 0 ERROR, SYNC RESULT: OK; on
+      the copy: Dutch note on the cancelled order, new order on re-confirmation,
+      signature and equipment on the report), then safe_update_module.sh RC=0;
+      post_verify 0 ERROR/CRITICAL, 0 5xx, 0 modules half-way, external /web/login 200.
+      F3 is not installed.
 
 ## Değişiklik kaydı
 
@@ -44,3 +48,4 @@ from `upstream/18.0` (rule: memory note oca-upstream-selective-port). Branch
   tests, only the 3 known fieldservice_route_account failures (another session's fix);
   the new tests fail on the old code (7 of them; the sale_stock one raises "Expected
   singleton" with the new sale code and the old sale_stock).
+- 2026-12-10 · F4 done, plan closed · owner: "canliya al".
